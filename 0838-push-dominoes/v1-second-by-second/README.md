@@ -1,0 +1,64 @@
+# 838. Push Dominoes — v1: Second by second
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Two Pointers &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/push-dominoes/)
+
+## Problem
+
+`L` and `R` are dominoes pushed to the left or right at the same time, `.` stands upright. Falling dominoes push their neighbours second by second; if one is hit from both sides at once, it stays upright. Return the final state.
+
+**Example**
+```
+"RR.L"           → "RR.L"
+".L.R...LR..L.." → "LL.RR.LLRRLL.."
+```
+
+**Constraints**
+* `1 <= n <= 10^5`
+
+## Approach: Second by second
+
+> Simulate the falling until nothing changes.
+
+**Simulation.** In each second, an upright domino falls if exactly one neighbour that is falling pushes it. All changes happen at once, so read from the old state and write to a new one.
+
+* Time: **O(n²)** — up to `n` seconds.
+* Space: **O(n)** — two states.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/push_dominoes.hpp` | Solution |
+| `tests/push_dominoes_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-fill-between-two-pushes](../v2-fill-between-two-pushes/README.md): Fill between two pushes (`O(n)` time, `O(n)` space)

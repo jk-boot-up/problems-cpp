@@ -1,0 +1,64 @@
+# 715. Range Module — v1: List of ranges
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Design &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/range-module/)
+
+## Problem
+
+Track half-open ranges of numbers: `addRange(l, r)` tracks `[l, r)`, `removeRange(l, r)` stops tracking it, and `queryRange(l, r)` returns whether every number in `[l, r)` is tracked.
+
+**Example**
+```
+addRange(10, 20), removeRange(14, 16)
+queryRange(10, 14) → true, queryRange(13, 15) → false, queryRange(16, 17) → true
+```
+
+**Constraints**
+* `1 <= l < r <= 10^9`, up to `10^4` calls
+
+## Approach: List of ranges
+
+> Rebuild the sorted list of ranges for every change.
+
+**Linear scan.** To add, collect all overlapping ranges into one; to remove, split every range into the parts left and right of the hole.
+
+* Time: **O(n)** — per call.
+* Space: **O(n)** — the list.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/range_module.hpp` | Solution |
+| `tests/range_module_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-disjoint-ranges-in-a-sorted-map](../v2-disjoint-ranges-in-a-sorted-map/README.md): Disjoint ranges in a sorted map (`O(k log n)` time, `O(n)` space)

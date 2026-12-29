@@ -1,0 +1,22 @@
+#pragma once
+
+#include <vector>
+
+class NiceSubarrays {
+public:
+    int numberOfSubarrays(const std::vector<int>& nums, int k) {
+        int left = 0, odd = 0, starts = 0, total = 0;
+        for (int x : nums) {
+            if (x % 2 == 1) {
+                ++odd;
+                starts = 0;
+            }
+            while (odd == k) {
+                ++starts;
+                if (nums[left++] % 2 == 1) --odd;
+            }
+            total += starts;
+        }
+        return total;
+    }
+};

@@ -1,0 +1,68 @@
+# 538. Convert BST to Greater Tree — v1: Collect the nodes in order
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Search Tree &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/convert-bst-to-greater-tree/)
+
+## Problem
+
+Change every node's value in a BST to the sum of its original value and all values **greater** than it.
+
+**Example**
+```
+[4,1,6,0,2,5,7,null,null,null,3,null,null,null,8]
+  → [30,36,21,36,35,26,15,null,null,null,33,null,null,null,8]
+[0,null,1] → [1,null,1]
+```
+
+**Constraints**
+* `0 <= n <= 10^4`; values are unique
+
+## Approach: Collect the nodes in order
+
+> Put all nodes into a sorted list and add from the end.
+
+**Two steps.** After the in-order traversal, all larger values stand behind a node in the list. Going backwards, each node gets its own value plus the new value of its successor.
+
+* Time: **O(n)** — traversal and one pass.
+* Space: **O(n)** — references to all nodes.
+
+Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/bst_to_greater_tree.hpp` | Solution |
+| `src/tree_node.hpp` | Binary tree node |
+| `tests/bst_to_greater_tree_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-reverse-in-order-with-a-running-sum](../v2-reverse-in-order-with-a-running-sum/README.md): Reverse in-order with a running sum (`O(n)` time, `O(h)` space)

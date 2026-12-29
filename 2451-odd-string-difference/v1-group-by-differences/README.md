@@ -1,0 +1,69 @@
+# 2451. Odd String Difference — v1: Group by differences
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Strings &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/odd-string-difference/)
+
+## Problem
+
+All words have equal length. The differences between neighbouring letters are the same for all words except one. Return this word.
+
+**Example**
+```
+["adc","wzy","abc"]       → "abc"
+["aaa","bob","ccc","ddd"] → "bob"
+```
+
+**Constraints**
+* `3 <= words.length <= 100`, words of `2` to `20` letters
+
+## Approach: Group by differences
+
+> Write the differences as a text key and look for the key that occurs once.
+
+**Hash map.** The map stores the last index and the count for each key. The key with count 1 belongs to the answer.
+
+* Time: **O(n · m)** — one key per word.
+* Space: **O(m)** — only two different keys, of length `m`.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/odd_string.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/odd_string_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-the-first-three-decide](../v2-the-first-three-decide/README.md): The first three decide (`O(n · m)` time, `O(1)` space)

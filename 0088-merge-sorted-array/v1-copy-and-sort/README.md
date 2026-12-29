@@ -1,0 +1,76 @@
+# 88. Merge Sorted Array — v1: Copy and sort
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Array / String &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/merge-sorted-array/)
+
+## Problem
+
+You get two integer arrays `nums1` and `nums2`, both sorted in non-decreasing order, plus two counts `m` and `n`.
+Only the first `m` values of `nums1` are real; its last `n` slots hold `0` as placeholders. `nums2` holds exactly `n` values.
+
+Merge `nums2` into `nums1` **in place** so that `nums1` becomes one sorted array of length `m + n`. The method returns nothing.
+
+**Example 1**
+```
+Input:  nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3
+Output: nums1 = [1,2,2,3,5,6]
+```
+
+**Example 2**
+```
+Input:  nums1 = [0], m = 0, nums2 = [1], n = 1
+Output: nums1 = [1]
+```
+
+**Constraints**
+* `nums1.length == m + n`, `nums2.length == n`
+* `0 <= m, n <= 200`, `1 <= m + n <= 200`
+* `-10^9 <= nums1[i], nums2[j] <= 10^9`
+
+## Approach: Copy and sort
+
+> Copy nums2 into the empty tail of nums1, then sort the whole array.
+
+**Copy, then sort.** The last `n` slots of `nums1` are free, so copy `nums2` there and call `std::sort`.
+Simple and correct, but it ignores that both inputs are already sorted.
+
+* Time: **O((m + n) log(m + n))** — the sort dominates.
+* Space: **O(log(m + n))** — the recursion stack of the sort on primitives.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/merge_sorted_array.hpp` | Solution |
+| `tests/merge_sorted_array_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-three-pointers-from-the-back](../v2-three-pointers-from-the-back/README.md): Three pointers from the back (`O(m + n)` time, `O(1)` space)

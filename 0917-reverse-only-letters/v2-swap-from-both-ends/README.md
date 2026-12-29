@@ -1,0 +1,65 @@
+# 917. Reverse Only Letters — v2: Swap from both ends
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Two Pointers &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/reverse-only-letters/)
+
+## Problem
+
+Reverse the letters of `s`; all other characters keep their places.
+
+**Example**
+```
+"ab-cd"                → "dc-ba"
+"a-bC-dEf-ghIj"        → "j-Ih-gfE-dCba"
+"Test1ng-Leet=code-Q!" → "Qedo1ct-eeLg=ntse-T!"
+```
+
+**Constraints**
+* `1 <= s.length <= 100`
+
+## Approach: Swap from both ends
+
+> Both pointers skip everything that is not a letter.
+
+**Two pointers.** If the left character is not a letter, move right; if the right one is not a letter, move left. Otherwise swap both.
+
+* Time: **O(n)** — each position is passed once.
+* Space: **O(n)** — the character array.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/reverse_only_letters.hpp` | Solution |
+| `tests/reverse_only_letters_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-stack-of-letters](../v1-stack-of-letters/README.md): Stack of letters (`O(n)` time, `O(n)` space)

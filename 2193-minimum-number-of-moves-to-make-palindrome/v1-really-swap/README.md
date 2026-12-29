@@ -1,0 +1,64 @@
+# 2193. Minimum Number of Moves to Make Palindrome — v1: Really swap
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Fenwick Tree &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/minimum-number-of-moves-to-make-palindrome/)
+
+## Problem
+
+In one move, two neighbouring characters are swapped. Return the fewest moves that turn `s` into a palindrome (always possible).
+
+**Example**
+```
+"aabb"   → 2
+"letelt" → 2
+```
+
+**Constraints**
+* `1 <= s.length <= 2000`, lowercase letters
+
+## Approach: Really swap
+
+> Bring the partner of the first character to the end, then shrink the text.
+
+**Greedy with two pointers.** Search from the right for the partner of the left character and move it outwards step by step. If there is none, the character belongs in the middle: add its distance to the middle, but leave it where it is and continue with the next one.
+
+* Time: **O(n²)** — a search and shifts for every pair.
+* Space: **O(n)** — the characters.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/palindrome_moves.hpp` | Solution |
+| `tests/palindrome_moves_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-target-positions-and-inversions](../v2-target-positions-and-inversions/README.md): Target positions and inversions (`O(n log n)` time, `O(n)` space)

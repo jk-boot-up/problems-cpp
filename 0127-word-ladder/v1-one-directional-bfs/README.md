@@ -1,0 +1,77 @@
+# 127. Word Ladder — v1: One-directional BFS
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Graph BFS &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/word-ladder/)
+
+## Problem
+
+A **transformation sequence** from `beginWord` to `endWord` changes one letter at a time, and every word after the first must be in
+`wordList`. Return the number of words in the **shortest** such sequence, or `0` if none exists.
+
+**Example 1**
+```
+Input:  beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log","cog"]
+Output: 5   (hit → hot → dot → dog → cog)
+```
+
+**Example 2**
+```
+Input:  same, but without "cog"
+Output: 0
+```
+
+**Constraints**
+* `1 <= beginWord.length <= 10`; `1 <= wordList.length <= 5000`; lowercase letters.
+
+## Approach: One-directional BFS
+
+> BFS from the begin word, one level per transformation, until the end word appears.
+
+**Plain BFS.** Level by level, generate every one-letter change of every word in the queue; keep those in the word set (removing
+them to mark as visited).
+
+* Time: **O(N·L·26)** — each word is dequeued once.
+* Space: **O(N)** — the word set and the queue.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/word_ladder.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/word_ladder_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-bidirectional-bfs](../v2-bidirectional-bfs/README.md): Bidirectional BFS (`O(N·L·26)` time, `O(N)` space)

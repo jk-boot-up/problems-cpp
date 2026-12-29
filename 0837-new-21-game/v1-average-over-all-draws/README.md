@@ -1,0 +1,65 @@
+# 837. New 21 Game — v1: Average over all draws
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Sliding Window &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/new-21-game/)
+
+## Problem
+
+Alice starts with 0 points and draws numbers from `1` to `maxPts`, all equally likely, while she has fewer than `k` points. Return the probability that she ends with at most `n` points.
+
+**Example**
+```
+n = 10, k = 1, maxPts = 10  → 1.0
+n = 6, k = 1, maxPts = 10   → 0.6
+n = 21, k = 17, maxPts = 10 → 0.73278
+```
+
+**Constraints**
+* `0 <= k <= n <= 10^4`, `1 <= maxPts <= 10^4`
+
+## Approach: Average over all draws
+
+> Go backwards and try every possible next number.
+
+**Direct DP.** `win[p]` is the probability of a good end with `p` points. For `p >= k`, it is 1 or 0. For fewer points, it is the average of the next `maxPts` values.
+
+* Time: **O(k · maxPts)** — all draws for each state.
+* Space: **O(k + maxPts)** — all reachable numbers of points.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/twenty_one_game.hpp` | Solution |
+| `tests/twenty_one_game_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-sum-of-the-last-probabilities](../v2-sum-of-the-last-probabilities/README.md): Sum of the last probabilities (`O(n)` time, `O(n)` space)

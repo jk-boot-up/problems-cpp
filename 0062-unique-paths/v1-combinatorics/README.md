@@ -1,0 +1,63 @@
+# 62. Unique Paths — v1: Combinatorics
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/unique-paths/)
+
+## Problem
+
+A robot on an `m × n` grid starts at the top-left and moves only right or down. How many unique paths reach the bottom-right corner?
+
+**Example**
+```
+m = 3, n = 7 → 28,   m = 3, n = 2 → 3
+```
+
+**Constraints**
+* `1 <= m, n <= 100`; the answer fits in 32 bits.
+
+## Approach: Combinatorics
+
+> Every path is a sequence of (m−1) downs and (n−1) rights: choose where the downs go.
+
+**Binomial coefficient.** The answer is `C(m + n - 2, m - 1)`; compute it incrementally with `long long` to avoid overflow.
+
+* Time: **O(min(m, n))** — one multiplication per step.
+* Space: **O(1)** — one `long long`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/unique_paths.hpp` | Solution |
+| `tests/unique_paths_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-one-rolling-row](../v2-one-rolling-row/README.md): One rolling row (`O(m·n)` time, `O(n)` space)

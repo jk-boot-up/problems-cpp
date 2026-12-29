@@ -1,0 +1,64 @@
+# 480. Sliding Window Median — v2: Two balanced halves
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Heap &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/sliding-window-median/)
+
+## Problem
+
+A window of size `k` slides over `nums` one step at a time. Return the median of each window (for even `k`, the mean of the two middle values).
+
+**Example**
+```
+[1,3,-1,-3,5,3,6,7], k = 3   → [1,-1,-1,3,5,6]
+[1,2,3,4,2,3,1,4,2], k = 3   → [2,3,3,3,2,3,2]
+```
+
+**Constraints**
+* `1 <= k <= nums.length <= 10^5`
+
+## Approach: Two balanced halves
+
+> Keep the smaller half and the larger half of the window in two sorted sets; the median sits where they meet.
+
+**Removable heaps.** A normal heap cannot delete an arbitrary element quickly, but a `std::set` of indices ordered by value can. `low` holds the smaller half and may have one element more than `high`. After adding and removing, move one element to restore the sizes. Use `long long` for the mean, to avoid overflow.
+
+* Time: **O(n log k)** — a constant number of set operations per step.
+* Space: **O(k)** — both sets.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/sliding_window_median.hpp` | Solution |
+| `tests/sliding_window_median_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-sorted-window](../v1-sorted-window/README.md): Sorted window (`O(n · k)` time, `O(k)` space)

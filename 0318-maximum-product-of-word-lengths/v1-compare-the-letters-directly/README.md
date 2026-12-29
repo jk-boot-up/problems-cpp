@@ -1,0 +1,65 @@
+# 318. Maximum Product of Word Lengths — v1: Compare the letters directly
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Bit Manipulation &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/maximum-product-of-word-lengths/)
+
+## Problem
+
+Return the maximum value of `length(a) * length(b)` over two words of `words` that share **no** letters. Return 0 if no such pair exists.
+
+**Example**
+```
+["abcw","baz","foo","bar","xtfn","abcdef"] → 16   ("abcw", "xtfn")
+["a","ab","abc","d","cd","bcd","abcd"]     → 4    ("ab", "cd")
+["a","aa","aaa","aaaa"]                    → 0
+```
+
+**Constraints**
+* `2 <= words.length <= 1000`, lower-case words of length at most 1000
+
+## Approach: Compare the letters directly
+
+> Search for a common letter in every pair of words.
+
+**Brute force.** Pairs whose product cannot beat the best one are skipped. For the others, each letter of one word is searched in the other one.
+
+* Time: **O(L²)** — for words with `L` letters in total.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/max_product_word_lengths.hpp` | Solution |
+| `tests/max_product_word_lengths_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-letter-bitmasks](../v2-letter-bitmasks/README.md): Letter bitmasks (`O(L + n²)` time, `O(n)` space)

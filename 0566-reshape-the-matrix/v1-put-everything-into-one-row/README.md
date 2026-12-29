@@ -1,0 +1,64 @@
+# 566. Reshape the Matrix — v1: Put everything into one row
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Matrix &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/reshape-the-matrix/)
+
+## Problem
+
+Reshape an `m × n` matrix into `r × c`, filling row by row in the original row-major order. If `r × c != m × n`, return the original matrix.
+
+**Example**
+```
+mat = [[1,2],[3,4]], r = 1, c = 4 → [[1,2,3,4]]
+mat = [[1,2],[3,4]], r = 2, c = 4 → [[1,2],[3,4]]
+```
+
+**Constraints**
+* `1 <= m, n <= 100`
+
+## Approach: Put everything into one row
+
+> Write the matrix into a flat array and cut it into new rows.
+
+**Two steps.** The flat array has the reading order of the old matrix. Each new row is a part of length `c`. The index formula of the next version makes the array unnecessary.
+
+* Time: **O(m · n)** — each number is copied twice.
+* Space: **O(m · n)** — flat array and result.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/reshape_matrix.hpp` | Solution |
+| `tests/reshape_matrix_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-row-major-index-mapping](../v2-row-major-index-mapping/README.md): Row-major index mapping (`O(m·n)` time, `O(m·n)` space)

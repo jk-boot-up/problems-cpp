@@ -1,0 +1,65 @@
+# 2241. Design an ATM Machine — v1: One note after the other
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Design &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/design-an-atm-machine/)
+
+## Problem
+
+A machine holds notes of 20, 50, 100, 200 and 500 dollars. `deposit(banknotesCount)` adds notes in this order. `withdraw(amount)` always prefers larger notes and returns the number of notes of each kind, or `[-1]` if this does not work out; then no notes are taken.
+
+**Example**
+```
+deposit([0,0,1,2,1]), withdraw(600) → [0,0,1,0,1]
+deposit([0,1,0,1,1]), withdraw(600) → [-1]
+withdraw(550) → [0,1,0,0,1]
+```
+
+**Constraints**
+* up to `5000` calls, counts and amounts up to `10^9`
+
+## Approach: One note after the other
+
+> Take single notes as long as they fit.
+
+**Simulation.** The same rule without a division. For large amounts, this takes many steps.
+
+* Time: **O(A / 20)** — `A` is the amount; one step per note.
+* Space: **O(1)** — five counters.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/atm.hpp` | Solution |
+| `tests/atm_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-divide-by-each-note](../v2-divide-by-each-note/README.md): Divide by each note (`O(1)` time, `O(1)` space)

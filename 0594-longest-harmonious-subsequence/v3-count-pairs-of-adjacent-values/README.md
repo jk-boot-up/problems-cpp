@@ -1,0 +1,71 @@
+# 594. Longest Harmonious Subsequence — v3: Count pairs of adjacent values
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Arrays & Hashing &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/longest-harmonious-subsequence/)
+
+## Problem
+
+A **harmonious** array has a difference of exactly 1 between its maximum and minimum. Return the length of the longest harmonious
+subsequence of `nums`.
+
+**Example**
+```
+[1,3,2,2,5,2,3,7] → 5 ([3,2,2,2,3]),   [1,2,3,4] → 2,   [1,1,1,1] → 0
+```
+
+**Constraints**
+* `1 <= nums.length <= 2 * 10^4`
+
+## Approach: Count pairs of adjacent values
+
+> A harmonious subsequence uses only two values x and x + 1; count values and try every x.
+
+**Counting.** Count each value in a `MyHashMap`. For each value `x` that also has `x + 1`, the subsequence of all `x` and `x + 1` has length
+`count[x] + count[x+1]`.
+
+* Time: **O(n)** — counting and one pass over the keys.
+* Space: **O(n)** — the map.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/longest_harmonious_subsequence.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/longest_harmonious_subsequence_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-try-each-number-as-the-smaller-one](../v1-try-each-number-as-the-smaller-one/README.md): Try each number as the smaller one (`O(n²)` time, `O(1)` space)
+* [v2-sort-and-slide-a-window](../v2-sort-and-slide-a-window/README.md): Sort and slide a window (`O(n log n)` time, `O(1)` space)

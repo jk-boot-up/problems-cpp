@@ -1,0 +1,64 @@
+# 1534. Count Good Triplets — v2: Prefix counts for the first element
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Enumeration &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/count-good-triplets/)
+
+## Problem
+
+Count the triples `i < j < k` with `|arr[i] - arr[j]| <= a`, `|arr[j] - arr[k]| <= b` and `|arr[i] - arr[k]| <= c`.
+
+**Example**
+```
+[3,0,1,1,9,7], a = 7, b = 2, c = 3 → 4
+[1,1,2,2,3], a = 0, b = 0, c = 1   → 0
+```
+
+**Constraints**
+* `3 <= arr.length <= 100`, values and limits up to `1000`
+
+## Approach: Prefix counts for the first element
+
+> For fixed j and k, the possible values of the first element form an interval.
+
+**Intersect two intervals.** `arr[i]` must lie in `[arr[j] - a, arr[j] + a]` and in `[arr[k] - c, arr[k] + c]`. `upTo[v]` tells how many earlier elements are at most `v`, so the number in the intersection is one subtraction. After each `j`, add `arr[j]` to the table.
+
+* Time: **O(n² + n · V)** — all pairs, plus an update of the table with `V = 1000` values per element.
+* Space: **O(V)** — the table.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/good_triplets.hpp` | Solution |
+| `tests/good_triplets_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-three-loops](../v1-three-loops/README.md): Three loops (`O(n³)` time, `O(1)` space)

@@ -1,0 +1,10 @@
+#pragma once
+
+class CountOddsInRange {
+public:
+    int countOdds(int low, int high) {
+        int count = 0;
+        for (int x = low | 1; x <= high; x += 2) ++count;
+        return count;
+    }
+};

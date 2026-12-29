@@ -1,0 +1,64 @@
+# 1876. Substrings of Size Three with Distinct Characters — v1: Window with letter counts
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Sliding Window &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/substrings-of-size-three-with-distinct-characters/)
+
+## Problem
+
+Return how many substrings of length three have no repeated letter; equal substrings at different places count separately.
+
+**Example**
+```
+"xyzzaz"    → 1
+"aababcabc" → 4
+```
+
+**Constraints**
+* `1 <= s.length <= 100`
+
+## Approach: Window with letter counts
+
+> Keep the counts of the window and the number of different letters.
+
+**General form.** This works for any window length: add the new letter, drop the old one, and compare the number of different letters with the length.
+
+* Time: **O(n)** — each letter enters and leaves once.
+* Space: **O(1)** — 26 counters.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/good_substrings_of_three.hpp` | Solution |
+| `tests/good_substrings_of_three_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-compare-three-letters](../v2-compare-three-letters/README.md): Compare three letters (`O(n)` time, `O(1)` space)

@@ -1,0 +1,65 @@
+# 611. Valid Triangle Number — v1: Test all triplets
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Two Pointers &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/valid-triangle-number/)
+
+## Problem
+
+Return the number of index triplets of `nums` whose values can be the sides of a triangle.
+
+**Example**
+```
+[2,2,3,4] → 3
+[4,2,3,4] → 4
+```
+
+**Constraints**
+* `1 <= nums.length <= 1000`, `0 <= nums[i] <= 1000`
+
+## Approach: Test all triplets
+
+> Try every three sides after sorting.
+
+**Brute force.** Three nested loops with the condition `a + b > c`.
+
+* Time: **O(n³)** — all triplets.
+* Space: **O(1)** — besides sorting.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/valid_triangle_number.hpp` | Solution |
+| `tests/valid_triangle_number_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-binary-search-for-the-third-side](../v2-binary-search-for-the-third-side/README.md): Binary search for the third side (`O(n² log n)` time, `O(1)` space)
+* [v3-fix-the-longest-side](../v3-fix-the-longest-side/README.md): Fix the longest side (`O(n²)` time, `O(1)` space)

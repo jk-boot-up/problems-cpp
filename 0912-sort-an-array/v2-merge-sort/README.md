@@ -1,0 +1,63 @@
+# 912. Sort an Array — v2: Merge sort
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Sorting &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/sort-an-array/)
+
+## Problem
+
+Sort `nums` in ascending order **without** built-in sort functions, in O(n log n) time and with as little extra space as possible.
+
+**Example**
+```
+[5,2,3,1] → [1,2,3,5],   [5,1,1,2,0,0] → [0,0,1,1,2,5]
+```
+
+**Constraints**
+* `1 <= nums.length <= 5 * 10^4`
+
+## Approach: Merge sort
+
+> Merge sort: split in half, sort both halves, merge them; always O(n log n).
+
+**Top-down merge sort** with one shared buffer: sort `[lo, mid]` and `[mid+1, hi]`, then merge them through the buffer.
+
+* Time: **O(n log n)** — log n levels of linear merges.
+* Space: **O(n)** — the buffer.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/sort_an_array.hpp` | Solution |
+| `tests/sort_an_array_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-heap-sort-in-place](../v1-heap-sort-in-place/README.md): Heap sort (in place) (`O(n log n)` time, `O(1)` space)

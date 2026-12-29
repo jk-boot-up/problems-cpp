@@ -1,0 +1,64 @@
+# 1711. Count Good Meals — v1: Test all pairs
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Hash Map &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/count-good-meals/)
+
+## Problem
+
+Two different items form a good meal if the sum of their values is a power of two. Return the number of good meals modulo `10^9 + 7`; items with equal values count separately.
+
+**Example**
+```
+[1,3,5,7,9]     → 4
+[1,1,1,3,3,3,7] → 15
+```
+
+**Constraints**
+* `1 <= n <= 10^5`, values from `0` to `2^20`
+
+## Approach: Test all pairs
+
+> Add up each pair and test for a power of two.
+
+**Brute force.** A positive number is a power of two if `sum & (sum - 1)` is 0, because then only one bit is set.
+
+* Time: **O(n²)** — all pairs.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/good_meals.hpp` | Solution |
+| `tests/good_meals_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-look-up-every-power-of-two](../v2-look-up-every-power-of-two/README.md): Look up every power of two (`O(22 · n)` time, `O(n)` space)

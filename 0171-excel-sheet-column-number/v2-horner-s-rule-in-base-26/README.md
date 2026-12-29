@@ -1,0 +1,65 @@
+# 171. Excel Sheet Column Number — v2: Horner's rule in base 26
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/excel-sheet-column-number/)
+
+## Problem
+
+Given a column title as shown in a spreadsheet, return its column number (`A → 1`, `Z → 26`, `AA → 27`, …).
+
+**Example**
+```
+"A"  → 1
+"AB" → 28
+"ZY" → 701
+```
+
+**Constraints**
+* `1 <= columnTitle.length <= 7`, upper-case letters, value at most `2^31 - 1`
+
+## Approach: Horner's rule in base 26
+
+> Read the title like a base-26 number whose digits are A = 1 … Z = 26.
+
+**Horner's rule.** Scan left to right: `result = result * 26 + (letter - 'A' + 1)`.
+
+* Time: **O(n)** — one step per letter.
+* Space: **O(1)**.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/excel_column_number.hpp` | Solution |
+| `tests/excel_column_number_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-place-values-from-the-right](../v1-place-values-from-the-right/README.md): Place values from the right (`O(n)` time, `O(1)` space)

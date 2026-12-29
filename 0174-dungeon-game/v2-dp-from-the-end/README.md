@@ -1,0 +1,64 @@
+# 174. Dungeon Game — v2: DP from the end
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/dungeon-game/)
+
+## Problem
+
+A knight walks from the top-left to the bottom-right room, only right or down. Each room changes his health by `dungeon[r][c]`. His health must always stay at 1 or more. Return the smallest starting health that is enough.
+
+**Example**
+```
+[[-2,-3,3],[-5,-10,1],[10,30,-5]] → 7
+[[0]]                             → 1
+```
+
+**Constraints**
+* `1 <= m, n <= 200`, `-1000 <= dungeon[r][c] <= 1000`
+
+## Approach: DP from the end
+
+> Ask how much health is needed on entering a room, working backwards from the princess.
+
+**Backwards.** Going forwards, both the sum and the lowest point matter. Backwards one number is enough: `need` in a room is the smaller need of the two next rooms minus the room's value, but at least 1. A single row is enough to store it.
+
+* Time: **O(m · n)** — each room once.
+* Space: **O(n)** — one row.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/dungeon_game.hpp` | Solution |
+| `tests/dungeon_game_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-binary-search-the-starting-health](../v1-binary-search-the-starting-health/README.md): Binary search the starting health (`O(m · n · log V)` time, `O(n)` space)

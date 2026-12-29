@@ -1,0 +1,64 @@
+# 1689. Partitioning Into Minimum Number Of Deci-Binary Numbers — v2: Largest digit
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Greedy &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/partitioning-into-minimum-number-of-deci-binary-numbers/)
+
+## Problem
+
+A deci-binary number has only the digits 0 and 1 and no leading zeros. Return the smallest count of such numbers with the sum `n` (given as text).
+
+**Example**
+```
+"32"    → 3   (10 + 11 + 11)
+"82734" → 8
+```
+
+**Constraints**
+* up to `10^5` digits
+
+## Approach: Largest digit
+
+> Each deci-binary number adds at most 1 to every place, so the largest digit decides.
+
+**Lower limit that is reached.** A digit `d` needs at least `d` numbers with a 1 in this place. With as many numbers as the largest digit, all places can be filled independently: number `i` has a 1 wherever the digit is at least `i`.
+
+* Time: **O(n)** — one pass.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/deci_binary_partition.hpp` | Solution |
+| `tests/deci_binary_partition_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-subtract-the-numbers-really](../v1-subtract-the-numbers-really/README.md): Subtract the numbers really (`O(n)` time, `O(n)` space)

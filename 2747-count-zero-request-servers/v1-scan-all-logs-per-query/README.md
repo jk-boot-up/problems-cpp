@@ -1,0 +1,64 @@
+# 2747. Count Zero Request Servers — v1: Scan all logs per query
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Sliding Window &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/count-zero-request-servers/)
+
+## Problem
+
+`logs[i] = [server, time]` is a request. For each query time `q`, return how many of the servers `1 … n` received no request from `q - x` to `q` inclusive.
+
+**Example**
+```
+n = 3, logs = [[1,3],[2,6],[1,5]], x = 5, queries = [10,11]      → [1,2]
+n = 3, logs = [[2,4],[2,1],[1,2],[3,1]], x = 2, queries = [3,4]  → [0,1]
+```
+
+**Constraints**
+* up to `10^5` servers, logs and queries
+
+## Approach: Scan all logs per query
+
+> Mark the servers with a request in the window for each query.
+
+**Direct.** Each query starts with empty marks and reads all logs.
+
+* Time: **O(q · (l + n))** — all logs for each query.
+* Space: **O(n)** — the marks.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/zero_request_servers.hpp` | Solution |
+| `tests/zero_request_servers_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-queries-in-order-of-time](../v2-queries-in-order-of-time/README.md): Queries in order of time (`O(l log l + q log q + n)` time, `O(n + l + q)` space)

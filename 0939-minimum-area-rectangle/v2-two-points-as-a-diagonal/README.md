@@ -1,0 +1,69 @@
+# 939. Minimum Area Rectangle — v2: Two points as a diagonal
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Hashmap &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/minimum-area-rectangle/)
+
+## Problem
+
+Return the smallest area of a rectangle with sides parallel to the axes whose four corners are in `points`, or 0 if there is none.
+
+**Example**
+```
+[[1,1],[1,3],[3,1],[3,3],[2,2]]       → 4
+[[1,1],[1,3],[3,1],[3,3],[4,1],[4,3]] → 2
+```
+
+**Constraints**
+* up to `500` points, `0 <= x, y <= 4 * 10^4`
+
+## Approach: Two points as a diagonal
+
+> Two points with different x and y fix a rectangle; look up the other two corners in a set.
+
+**Diagonals.** Store all points in a hash set as one number. For each pair that differs in both coordinates, the missing corners are `(x1, y2)` and `(x2, y1)`. If both exist, compare the area.
+
+* Time: **O(n²)** — all pairs, with two lookups each.
+* Space: **O(n)** — the set.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/minimum_area_rectangle.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/minimum_area_rectangle_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-column-by-column](../v1-column-by-column/README.md): Column by column (`O(n²)` time, `O(n²)` space)

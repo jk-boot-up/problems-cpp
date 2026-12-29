@@ -1,0 +1,63 @@
+# 747. Largest Number At Least Twice of Others — v2: Track the top two
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Arrays & Hashing &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/largest-number-at-least-twice-of-others/)
+
+## Problem
+
+The largest value in `nums` is unique. Return its index if it is at least twice every other value, otherwise `-1`.
+
+**Example**
+```
+[3,6,1,0] → 1,   [1,2,3,4] → -1
+```
+
+**Constraints**
+* `2 <= nums.length <= 50`
+
+## Approach: Track the top two
+
+> Only the second-largest value needs checking: largest ≥ 2 × second largest.
+
+**Top two.** One pass tracks the largest (and its index) and the second largest; compare `largest >= 2 × second`.
+
+* Time: **O(n)** — one pass.
+* Space: **O(1)** — three variables.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/largest_at_least_twice.hpp` | Solution |
+| `tests/largest_at_least_twice_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-test-each-number](../v1-test-each-number/README.md): Test each number (`O(n²)` time, `O(1)` space)

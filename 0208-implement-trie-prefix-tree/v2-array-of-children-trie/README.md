@@ -1,0 +1,70 @@
+# 208. Implement Trie (Prefix Tree) — v2: Array-of-children trie
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Trie &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/implement-trie-prefix-tree/)
+
+## Problem
+
+Implement a **trie** (prefix tree) of lowercase words:
+* `insert(word)`
+* `search(word)`: `true` if `word` was inserted
+* `startsWith(prefix)`: `true` if some inserted word starts with `prefix`
+
+**Example**
+```
+insert("apple"); search("apple") → true; search("app") → false;
+startsWith("app") → true; insert("app"); search("app") → true
+```
+
+**Constraints**
+* `1 <= word.length, prefix.length <= 2000`; at most `3 * 10^4` calls.
+
+## Approach: Array-of-children trie
+
+> Each node has 26 child slots; a word is a path from the root, with an end-of-word flag on its last node.
+
+**Fixed child arrays.** Each node holds 26 child pointers and a boolean `end`. `insert` walks the letters, creating missing nodes,
+and marks the last node. `search` and `startsWith` walk the same path; `search` also needs `end`.
+
+* Time: **O(L)** — per operation, L being the word length.
+* Space: **O(total letters)** — at most one node per inserted letter.
+
+Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/trie.hpp` | Solution |
+| `tests/trie_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-sorted-set-of-words](../v1-sorted-set-of-words/README.md): Sorted set of words (`O(L · log n)` time, `O(total letters)` space)

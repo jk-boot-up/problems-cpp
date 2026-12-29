@@ -1,0 +1,69 @@
+# 2034. Stock Price Fluctuation — v1: Two heaps with lazy removal
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Design &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/stock-price-fluctuation/)
+
+## Problem
+
+Records `(timestamp, price)` arrive in any order; a later record for the same timestamp corrects the earlier one. Support `update`, `current()` (price at the latest timestamp), `maximum()` and `minimum()`.
+
+**Example**
+```
+update(1,10), update(2,5), current() → 5, maximum() → 10
+update(1,3), maximum() → 5, update(4,2), minimum() → 2
+```
+
+**Constraints**
+* up to `10^5` calls
+
+## Approach: Two heaps with lazy removal
+
+> Leave outdated records in the heaps and skip them when they reach the top.
+
+**Check on reading.** Every update adds the record to a max-heap and a min-heap. When reading, remove records from the top whose price is no longer the one in the map.
+
+* Time: **O(log n)** — amortized; each record is removed at most once per heap.
+* Space: **O(u)** — all `u` updates stay in the heaps until they surface.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/stock_price.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/stock_price_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-sorted-map-of-prices-with-counters](../v2-sorted-map-of-prices-with-counters/README.md): Sorted map of prices with counters (`O(log n)` time, `O(n)` space)

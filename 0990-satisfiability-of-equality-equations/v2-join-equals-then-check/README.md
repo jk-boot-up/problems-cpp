@@ -1,0 +1,64 @@
+# 990. Satisfiability of Equality Equations — v2: Join equals, then check
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Union Find &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/satisfiability-of-equality-equations/)
+
+## Problem
+
+Each equation is `"x==y"` or `"x!=y"` with single letters. Return whether numbers can be assigned to the letters so that all equations hold.
+
+**Example**
+```
+["a==b","b!=a"] → false
+["b==a","a==b"] → true
+```
+
+**Constraints**
+* `1 <= equations.length <= 500`
+
+## Approach: Join equals, then check
+
+> All == equations form groups; a != within a group is a contradiction.
+
+**Order matters.** First process all equalities with union-find. Then check the inequalities: both letters must have different roots. Otherwise, give each group its own number.
+
+* Time: **O(n)** — two passes; the chains have at most 26 letters.
+* Space: **O(1)** — 26 parents.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/equations_possible.hpp` | Solution |
+| `tests/equations_possible_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-color-the-groups](../v1-color-the-groups/README.md): Color the groups (`O(n)` time, `O(n)` space)

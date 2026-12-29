@@ -1,0 +1,64 @@
+# 201. Bitwise AND of Numbers Range — v3: Remove the lowest ones
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Bit Manipulation &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/bitwise-and-of-numbers-range/)
+
+## Problem
+
+Return the bitwise AND of all integers in the inclusive range `[left, right]`.
+
+**Example**
+```
+[5, 7] → 4,   [0, 0] → 0,   [1, 2147483647] → 0
+```
+
+**Constraints**
+* `0 <= left <= right <= 2^31 - 1`
+
+## Approach: Remove the lowest ones
+
+> Clear the last 1 of the right number until it is not larger than the left one.
+
+**Skip many numbers at once.** `right & (right - 1)` removes the lowest 1. This number still lies in the range as long as it is not below `left`, so its missing bits are 0 in the result anyway. What is left is the common beginning.
+
+* Time: **O(1)** — at most 31 steps, one per 1 of `right`.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/range_bitwise_and.hpp` | Solution |
+| `tests/range_bitwise_and_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-combine-all-numbers](../v1-combine-all-numbers/README.md): Combine all numbers (`O(n)` time, `O(1)` space)
+* [v2-common-prefix-by-shifting](../v2-common-prefix-by-shifting/README.md): Common prefix by shifting (`O(1)` time, `O(1)` space)

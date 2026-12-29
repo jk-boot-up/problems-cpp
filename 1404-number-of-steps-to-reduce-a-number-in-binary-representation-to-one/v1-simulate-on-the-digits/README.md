@@ -1,0 +1,65 @@
+# 1404. Number of Steps to Reduce a Number in Binary Representation to One — v1: Simulate on the digits
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Bit Manipulation &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/)
+
+## Problem
+
+`s` is a number in binary. If it is even, divide it by 2; if it is odd, add 1. Return the number of steps until it is 1.
+
+**Example**
+```
+"1101" → 6   (13, 14, 7, 8, 4, 2, 1)
+"10"   → 1
+"1"    → 0
+```
+
+**Constraints**
+* `1 <= s.length <= 500`
+
+## Approach: Simulate on the digits
+
+> Apply both rules directly to the binary string.
+
+**Do what the task says.** An even number loses its last character. For an odd one, add 1 with the usual carry through the trailing ones.
+
+* Time: **O(n²)** — each addition may touch all digits.
+* Space: **O(n)** — the changing number.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/steps_to_one.hpp` | Solution |
+| `tests/steps_to_one_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-count-with-a-carry](../v2-count-with-a-carry/README.md): Count with a carry (`O(n)` time, `O(1)` space)

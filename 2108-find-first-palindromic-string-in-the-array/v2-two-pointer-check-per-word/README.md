@@ -1,0 +1,65 @@
+# 2108. Find First Palindromic String in the Array — v2: Two-pointer check per word
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Two Pointers &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/find-first-palindromic-string-in-the-array/)
+
+## Problem
+
+Return the first string in `words` that is a palindrome, or `""` if there is none.
+
+**Example**
+```
+["abc","car","ada","racecar","cool"] → "ada"
+["notapalindrome","racecar"]         → "racecar"
+["def","ghi"]                        → ""
+```
+
+**Constraints**
+* `1 <= words.length <= 100`, `1 <= words[i].length <= 100`
+
+## Approach: Two-pointer check per word
+
+> Check each word with two pointers moving inward; return the first that passes.
+
+**Scan.** For each word, compare characters from both ends moving inward; stop at the first mismatch. Return the first word with none.
+
+* Time: **O(total length)** — each letter is compared at most once.
+* Space: **O(1)**.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/first_palindrome.hpp` | Solution |
+| `tests/first_palindrome_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-compare-with-the-reversed-word](../v1-compare-with-the-reversed-word/README.md): Compare with the reversed word (`O(L)` time, `O(w)` space)

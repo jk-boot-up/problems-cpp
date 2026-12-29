@@ -1,0 +1,65 @@
+# 172. Factorial Trailing Zeroes — v1: Count the fives of each number
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/factorial-trailing-zeroes/)
+
+## Problem
+
+Return the number of trailing zeroes in `n!`.
+
+**Example**
+```
+3 → 0 (6),   5 → 1 (120),   0 → 0,   25 → 6
+```
+
+**Constraints**
+* `0 <= n <= 10^4`
+
+**Follow-up:** logarithmic time.
+
+## Approach: Count the fives of each number
+
+> Look at every fifth number and count how often 5 divides it.
+
+**Follow the definition.** Each zero at the end needs a factor 10 = 2 · 5. There are always enough twos, so only the fives count. 25 contains two of them, 125 three.
+
+* Time: **O(n)** — `n / 5` numbers; the inner loop runs 1.25 times on average.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/factorial_trailing_zeroes.hpp` | Solution |
+| `tests/factorial_trailing_zeroes_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-count-factors-of-five](../v2-count-factors-of-five/README.md): Count factors of five (`O(log n)` time, `O(1)` space)

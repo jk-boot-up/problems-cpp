@@ -1,0 +1,65 @@
+# 448. Find All Numbers Disappeared in an Array — v1: Mark the numbers in a table
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Arrays & Hashing &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/)
+
+## Problem
+
+`nums` has `n` values in `[1, n]`. Return every number in `[1, n]` that does not appear.
+
+**Example**
+```
+[4,3,2,7,8,2,3,1] → [5,6],   [1,1] → [2]
+```
+
+**Constraints**
+* `1 <= n <= 10^5`
+
+**Follow-up:** no extra space (the output does not count).
+
+## Approach: Mark the numbers in a table
+
+> Write down which numbers occur and collect the others.
+
+**Presence table.** The numbers lie between 1 and `n`, so a `bool` array is enough.
+
+* Time: **O(n)** — two passes.
+* Space: **O(n)** — the table.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/find_disappeared_numbers.hpp` | Solution |
+| `tests/find_disappeared_numbers_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-sign-marking-in-place](../v2-sign-marking-in-place/README.md): Sign marking in place (`O(n)` time, `O(1)` space)

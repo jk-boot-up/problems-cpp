@@ -1,0 +1,64 @@
+# 664. Strange Printer — v1: Recursion without a table
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/strange-printer/)
+
+## Problem
+
+A printer can print a run of one character per turn, anywhere, over what is already there. Return the minimum number of turns to print `s`.
+
+**Example**
+```
+"aaabbb" → 2
+"aba"    → 2
+```
+
+**Constraints**
+* `1 <= s.length <= 100`
+
+## Approach: Recursion without a table
+
+> The same choice, solved again for every interval that comes up.
+
+**Plain recursion.** The cost of an interval is the best over printing the first letter alone or sharing with any equal letter. The same intervals are computed many times.
+
+* Time: **O(3^n)** — two smaller intervals for every split point.
+* Space: **O(n)** — recursion depth.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/strange_printer.hpp` | Solution |
+| `tests/strange_printer_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-interval-dp](../v2-interval-dp/README.md): Interval DP (`O(n³)` time, `O(n²)` space)

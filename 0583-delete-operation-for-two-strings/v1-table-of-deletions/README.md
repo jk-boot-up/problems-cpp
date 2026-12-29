@@ -1,0 +1,64 @@
+# 583. Delete Operation for Two Strings — v1: Table of deletions
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Dynamic Programming &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/delete-operation-for-two-strings/)
+
+## Problem
+
+Return the minimum number of single-character deletions (from either string) needed to make `word1` and `word2` equal.
+
+**Example**
+```
+"sea", "eat"       → 2   (delete 's' and 't')
+"leetcode", "etco" → 4
+```
+
+**Constraints**
+* `1 <= length <= 500`, lower-case letters
+
+## Approach: Table of deletions
+
+> Store the number of deletions for each pair of beginnings.
+
+**Like the edit distance.** Equal last letters cost nothing. Otherwise, delete the last letter of one of the words, whichever is better. A beginning compared with the empty word loses all of its letters.
+
+* Time: **O(m · n)** — one step per pair.
+* Space: **O(m · n)** — the table.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/delete_operation_two_strings.hpp` | Solution |
+| `tests/delete_operation_two_strings_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-longest-common-subsequence](../v2-longest-common-subsequence/README.md): Longest common subsequence (`O(mn)` time, `O(n)` space)

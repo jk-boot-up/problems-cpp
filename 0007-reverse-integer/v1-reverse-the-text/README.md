@@ -1,0 +1,64 @@
+# 7. Reverse Integer — v1: Reverse the text
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/reverse-integer/)
+
+## Problem
+
+Reverse the digits of a signed 32-bit integer `x`. If the result overflows the 32-bit range, return 0. Assume no 64-bit integers are
+available.
+
+**Example**
+```
+123 → 321,   -123 → -321,   120 → 21,   1534236469 → 0
+```
+
+**Constraints**
+* `-2^31 <= x <= 2^31 - 1`
+
+## Approach: Reverse the text
+
+> Turn the digits around as text and check the range with a larger type.
+
+**Conversion.** Take the absolute value as a `long long`, since `-2147483648` has no positive counterpart in `int`. Reverse its text, parse it, and restore the sign. This breaks the rule of the original problem that no 64-bit numbers may be used, but it is easy to understand.
+
+* Time: **O(log x)** — one step per digit.
+* Space: **O(log x)** — the text.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/reverse_integer.hpp` | Solution |
+| `tests/reverse_integer_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-digit-popping-with-overflow-check](../v2-digit-popping-with-overflow-check/README.md): Digit popping with overflow check (`O(log x)` time, `O(1)` space)

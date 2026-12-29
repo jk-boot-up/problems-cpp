@@ -1,0 +1,66 @@
+# 1353. Maximum Number of Events That Can Be Attended — v1: Next free day with union–find
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Heap &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/)
+
+## Problem
+
+`events[i] = [start, end]` can be attended on any single day from `start` to `end`. You can attend one event per day. Return the maximum number of events
+you can attend.
+
+**Example**
+```
+[[1,2],[2,3],[3,4]]       → 3
+[[1,2],[2,3],[3,4],[1,2]] → 4
+```
+
+**Constraints**
+* `1 <= events.length <= 10^5`, `1 <= start <= end <= 10^5`
+
+## Approach: Next free day with union–find
+
+> Sort by end day and book the first free day at or after each start; a union–find skips over booked days.
+
+**Book the earliest free day.** Handle events in order of end day. `next[d]` leads to the first free day `>= d`. If that day is within the event, book it and link
+it to the following day. Path compression keeps lookups short.
+
+* Time: **O(n log n + D)** — sorting, plus near-constant lookups over `D` days.
+* Space: **O(D)** — one link per day.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/max_events_attended.hpp` | Solution |
+| `tests/max_events_attended_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-day-by-day-with-a-min-heap](../v2-day-by-day-with-a-min-heap/README.md): Day by day with a min-heap (`O(n log n)` time, `O(n)` space)

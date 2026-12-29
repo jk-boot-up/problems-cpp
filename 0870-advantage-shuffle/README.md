@@ -1,0 +1,26 @@
+# 870. Advantage Shuffle
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Greedy &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/advantage-shuffle/)
+
+## Problem
+
+Rearrange `nums1` so that as many indices as possible have `nums1[i] > nums2[i]`. Return any best arrangement.
+
+**Example**
+```
+[2,7,11,15], [1,10,4,11]   → [2,11,7,15]
+[12,24,8,32], [13,25,32,11] → [24,32,8,12]
+```
+
+**Constraints**
+* `1 <= n <= 10^5`
+
+## Solutions
+
+Each folder below is a separate, self-contained C++ project, ordered from the simplest idea to the most efficient one.
+Open any of them on its own: it has its own build files, README, tests and animation.
+
+| Project | Approach | Time | Space | Animation |
+|---------|----------|------|-------|-----------|
+| [v1-smallest-winner-from-a-sorted-multiset](v1-smallest-winner-from-a-sorted-multiset/README.md) | Smallest winner from a sorted multiset | `O(n log n)` | `O(n)` | [▶ animation](v1-smallest-winner-from-a-sorted-multiset/animation/index.html) |
+| [v2-strongest-against-strongest](v2-strongest-against-strongest/README.md) | Strongest against strongest | `O(n log n)` | `O(n)` | [▶ animation](v2-strongest-against-strongest/animation/index.html) |

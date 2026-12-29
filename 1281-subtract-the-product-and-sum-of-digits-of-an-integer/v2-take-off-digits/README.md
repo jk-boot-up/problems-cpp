@@ -1,0 +1,64 @@
+# 1281. Subtract the Product and Sum of Digits of an Integer — v2: Take off digits
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/)
+
+## Problem
+
+Return the product of the digits of `n` minus their sum.
+
+**Example**
+```
+234  → 15   (24 − 9)
+4421 → 21
+```
+
+**Constraints**
+* `1 <= n <= 10^5`
+
+## Approach: Take off digits
+
+> Read the digits with modulo 10 and update product and sum together.
+
+**One loop.** `n % 10` is the last digit and `n / 10` removes it.
+
+* Time: **O(log n)** — one step per digit.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/product_minus_sum.hpp` | Solution |
+| `tests/product_minus_sum_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-work-on-the-text](../v1-work-on-the-text/README.md): Work on the text (`O(log n)` time, `O(log n)` space)

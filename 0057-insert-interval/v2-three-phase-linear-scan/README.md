@@ -1,0 +1,72 @@
+# 57. Insert Interval — v2: Three-phase linear scan
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Intervals &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/insert-interval/)
+
+## Problem
+
+`intervals` is sorted by start and non-overlapping. Insert `newInterval` and merge where needed, so the result is still
+sorted and non-overlapping. Return the result.
+
+**Example 1**
+```
+Input:  intervals = [[1,3],[6,9]], newInterval = [2,5]
+Output: [[1,5],[6,9]]
+```
+
+**Example 2**
+```
+Input:  intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval = [4,8]
+Output: [[1,2],[3,10],[12,16]]
+```
+
+**Constraints**
+* `0 <= intervals.length <= 10^4`; `0 <= start <= end <= 10^5`
+
+## Approach: Three-phase linear scan
+
+> Copy intervals ending before the new one, merge every interval that overlaps it, then copy the rest.
+
+**Three phases.** (1) Copy intervals whose end is before the new start. (2) While an interval starts at or before the new end,
+merge it in: `start = min`, `end = max`. Add the merged interval. (3) Copy the rest.
+
+* Time: **O(n)** — one pass.
+* Space: **O(n)** — the output.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/insert_interval.hpp` | Solution |
+| `tests/insert_interval_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-append-sort-and-merge](../v1-append-sort-and-merge/README.md): Append, sort and merge (`O(n log n)` time, `O(n)` space)

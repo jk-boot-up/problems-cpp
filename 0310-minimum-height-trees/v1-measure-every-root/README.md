@@ -1,0 +1,64 @@
+# 310. Minimum Height Trees — v1: Measure every root
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Graph BFS &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/minimum-height-trees/)
+
+## Problem
+
+A tree with `n` nodes can be rooted at any node. Return all roots that give the smallest height.
+
+**Example**
+```
+n = 4, [[1,0],[1,2],[1,3]]             → [1]
+n = 6, [[3,0],[3,1],[3,2],[3,4],[5,4]] → [3,4]
+```
+
+**Constraints**
+* `1 <= n <= 2 * 10^4`
+
+## Approach: Measure every root
+
+> Compute the height for each node as the root and keep the smallest.
+
+**Brute force.** A depth-first search from every node gives its height.
+
+* Time: **O(n²)** — one search per root.
+* Space: **O(n)** — neighbour lists and recursion.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/minimum_height_trees.hpp` | Solution |
+| `tests/minimum_height_trees_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-peel-leaves-to-the-centre](../v2-peel-leaves-to-the-centre/README.md): Peel leaves to the centre (`O(n)` time, `O(n)` space)

@@ -1,0 +1,74 @@
+# 86. Partition List — v1: Collect the values
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Linked List &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/partition-list/)
+
+## Problem
+
+Given the head of a linked list and a value `x`, rearrange it so that all nodes **less than** `x` come before nodes greater than or
+equal to `x`. Keep the original relative order inside each part.
+
+**Example 1**
+```
+Input:  1 → 4 → 3 → 2 → 5 → 2, x = 3
+Output: 1 → 2 → 2 → 4 → 3 → 5
+```
+
+**Example 2**
+```
+Input:  2 → 1, x = 2
+Output: 1 → 2
+```
+
+**Constraints**
+* `0 <= n <= 200`; `-100 <= Node.val <= 100`; `-200 <= x <= 200`
+
+## Approach: Collect the values
+
+> Write the small values first and the others afterwards.
+
+**Two passes with a list.** Walk through the nodes twice: first for the values below `x`, then for the rest. The order inside both groups stays. At the end, the values are written back into the nodes.
+
+* Time: **O(n)** — three walks.
+* Space: **O(n)** — the values.
+
+Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/partition_list.hpp` | Solution |
+| `src/list_node.hpp` | Linked list node |
+| `tests/partition_list_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-two-chains](../v2-two-chains/README.md): Two chains (`O(n)` time, `O(1)` space)

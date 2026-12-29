@@ -1,0 +1,70 @@
+# 697. Degree of an Array — v2: First index and count per value
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Hashmap &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/degree-of-an-array/)
+
+## Problem
+
+The degree of an array is the highest number of times any value occurs. Return the length of the shortest contiguous subarray of `nums` with the same degree as `nums`.
+
+**Example**
+```
+[1,2,2,3,1]      → 2
+[1,2,2,3,1,4,2]  → 6
+```
+
+**Constraints**
+* `1 <= nums.length <= 50000`, `0 <= nums[i] < 50000`
+
+## Approach: First index and count per value
+
+> The shortest subarray with the full degree runs from the first to the last copy of a most frequent value.
+
+**First to last copy.** A subarray with the same degree must hold every copy of one of the most frequent values, so its shortest form starts at the first copy and ends at the last. Record the first index and count while
+scanning; whenever a value sets a new highest count, or ties it with a shorter span, update the answer.
+
+* Time: **O(n)** — one pass.
+* Space: **O(n)** — two maps.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/degree_of_array.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/degree_of_array_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-measure-every-subarray](../v1-measure-every-subarray/README.md): Measure every subarray (`O(n²)` time, `O(n)` space)

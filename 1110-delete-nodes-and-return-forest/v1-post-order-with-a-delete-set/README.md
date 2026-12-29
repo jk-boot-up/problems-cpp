@@ -1,0 +1,74 @@
+# 1110. Delete Nodes And Return Forest — v1: Post-order with a delete set
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Tree DFS &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/delete-nodes-and-return-forest/)
+
+## Problem
+
+Delete every node whose value is in `to_delete`. The remaining nodes form a forest; return the roots of its trees, in any order.
+
+**Example**
+```
+root = [1,2,3,4,5,6,7], to_delete = [3,5] → [[1,2,null,4],[6],[7]]
+root = [1,2,4,null,3],  to_delete = [3]   → [[1,2,4]]
+```
+
+**Constraints**
+* `1 <= n <= 1000`, distinct values
+
+## Approach: Post-order with a delete set
+
+> Post-order: when a node is deleted, its surviving children become new roots.
+
+**Children first.** Put `to_delete` in a `MyHashSet`. Recurse with a flag saying whether the node's parent was deleted (or it is the root).
+A kept node with that flag set is a new root. Process children before deciding, and return `nullptr` for a deleted node so its parent
+unlinks it.
+
+* Time: **O(n + d)** — every node is visited once, plus `d` values for the set.
+* Space: **O(h + d)** — recursion and the set.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/delete_nodes_forest.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `src/tree_node.hpp` | Binary tree node |
+| `tests/delete_nodes_forest_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-level-by-level](../v2-level-by-level/README.md): Level by level (`O(n + d)` time, `O(n + d)` space)

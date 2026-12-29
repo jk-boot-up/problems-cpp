@@ -1,0 +1,65 @@
+# 1005. Maximize Sum Of Array After K Negations — v2: Counting sort by value
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Greedy &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/maximize-sum-of-array-after-k-negations/)
+
+## Problem
+
+Choose an element and negate it, exactly `k` times (the same one may be chosen repeatedly). Return the largest possible sum.
+
+**Example**
+```
+[4,2,3], k = 1       → 5
+[3,-1,0,2], k = 3    → 6
+[2,-3,-1,5,-4], k = 2 → 13
+```
+
+**Constraints**
+* `1 <= nums.length <= 10^4`, `-100 <= nums[i] <= 100`
+
+## Approach: Counting sort by value
+
+> Flip the smallest negative numbers first; a remaining odd flip costs the smallest absolute value.
+
+**Buckets for values.** Go through the values from -100 to -1 and flip as many copies as `k` allows. If flips are left, all numbers are non-negative now: an even number of flips cancels out; an odd one makes the smallest number negative, which lowers the sum by twice its value.
+
+* Time: **O(n)** — plus 201 buckets.
+* Space: **O(1)** — 201 counters.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/sum_after_negations.hpp` | Solution |
+| `tests/sum_after_negations_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-sort-and-flip](../v1-sort-and-flip/README.md): Sort and flip (`O(n log n)` time, `O(n)` space)

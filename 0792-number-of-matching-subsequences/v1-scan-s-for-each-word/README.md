@@ -1,0 +1,65 @@
+# 792. Number of Matching Subsequences — v1: Scan s for each word
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Strings &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/number-of-matching-subsequences/)
+
+## Problem
+
+Return how many of the `words` are subsequences of `s`.
+
+**Example**
+```
+"abcde", ["a","bb","acd","ace"]                          → 3
+"dsahjpjauf", ["ahjpjau","ja","ahbwzgqnuk","tnmlanowax"] → 2
+```
+
+**Constraints**
+* `s.length <= 5 * 10^4`, up to `5000` words with up to `50` letters
+
+## Approach: Scan s for each word
+
+> Use two pointers for every word.
+
+**One word at a time.** Walk through `s` and move on in the word whenever the letters match.
+
+* Time: **O(w · |s|)** — `w` words, one scan each.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/matching_subsequences.hpp` | Solution |
+| `tests/matching_subsequences_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-binary-search-in-letter-positions](../v2-binary-search-in-letter-positions/README.md): Binary search in letter positions (`O(|s| + L log |s|)` time, `O(|s|)` space)
+* [v3-words-waiting-for-a-letter](../v3-words-waiting-for-a-letter/README.md): Words waiting for a letter (`O(|s| + L)` time, `O(w)` space)

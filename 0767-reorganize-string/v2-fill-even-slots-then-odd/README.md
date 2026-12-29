@@ -1,0 +1,66 @@
+# 767. Reorganize String — v2: Fill even slots, then odd
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Greedy &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/reorganize-string/)
+
+## Problem
+
+Rearrange `s` so that no two adjacent characters are equal. Return any valid arrangement, or `""` if none exists.
+
+**Example**
+```
+"aab"  → "aba"
+"aaab" → ""
+```
+
+**Constraints**
+* `1 <= s.length <= 500`, lower-case letters
+
+## Approach: Fill even slots, then odd
+
+> Place the most frequent letter on the even positions first, then fill the remaining slots in order.
+
+**Even slots first.** If some letter appears more than `(n + 1) / 2` times it is impossible. Otherwise write the most frequent letter at
+positions `0, 2, 4, …`, then continue with every other letter, wrapping from the even positions to `1, 3, 5, …`. Equal letters are written
+two apart, and the only way a letter could meet itself after the wrap is ruled out because the most frequent letter went first.
+
+* Time: **O(n)** — counting and one write per letter; the alphabet has a fixed size.
+* Space: **O(n)** — the output (26 counters otherwise).
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/reorganize_string.hpp` | Solution |
+| `tests/reorganize_string_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-heap-of-letters](../v1-heap-of-letters/README.md): Heap of letters (`O(n log 26)` time, `O(1)` space)

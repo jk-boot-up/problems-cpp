@@ -1,0 +1,66 @@
+# 24. Swap Nodes in Pairs — v1: Recursion
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Linked List &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/swap-nodes-in-pairs/)
+
+## Problem
+
+Swap every two adjacent nodes of a linked list and return its head. Change the links, not the values.
+
+**Example**
+```
+1 → 2 → 3 → 4 becomes 2 → 1 → 4 → 3,   1 stays 1,   (empty) stays empty
+```
+
+**Constraints**
+* `0 <= n <= 100`
+
+## Approach: Recursion
+
+> Swap the first two nodes and let a call handle the rest.
+
+**Pair plus solved rest.** The second node becomes the new head and points to the first. The first one points to the result for everything behind the pair. With fewer than two nodes, nothing changes.
+
+* Time: **O(n)** — one call per pair.
+* Space: **O(n)** — recursion depth `n / 2`.
+
+Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/swap_nodes_in_pairs.hpp` | Solution |
+| `src/list_node.hpp` | Linked list node |
+| `tests/swap_nodes_in_pairs_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-iterative-re-linking](../v2-iterative-re-linking/README.md): Iterative re-linking (`O(n)` time, `O(1)` space)

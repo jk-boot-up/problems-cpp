@@ -1,0 +1,64 @@
+# 2962. Count Subarrays Where Max Element Appears at Least K Times — v1: List of the positions
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Sliding Window &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/count-subarrays-where-max-element-appears-at-least-k-times/)
+
+## Problem
+
+Return the number of subarrays that contain the maximum of the whole array at least `k` times.
+
+**Example**
+```
+[1,3,2,3,3], k = 2 → 6
+[1,4,2,1], k = 3   → 0
+```
+
+**Constraints**
+* `1 <= nums.length <= 10^5`
+
+## Approach: List of the positions
+
+> Store where the maximum occurs and read the k-th last position.
+
+**Direct access.** If the maximum occurred `c >= k` times up to index `i`, the start must not be after `positions[c - k]`. This gives `positions[c - k] + 1` valid starts.
+
+* Time: **O(n)** — two passes.
+* Space: **O(n)** — the positions.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/maximum_at_least_k.hpp` | Solution |
+| `tests/maximum_at_least_k_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-count-the-valid-starts](../v2-count-the-valid-starts/README.md): Count the valid starts (`O(n)` time, `O(1)` space)

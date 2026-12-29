@@ -1,0 +1,66 @@
+# 871. Minimum Number of Refueling Stops — v2: Refuel in hindsight
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Heap &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/minimum-number-of-refueling-stops/)
+
+## Problem
+
+A car starts with `startFuel` litres and uses one per mile. Station `[position, fuel]` lies on the way; a stop takes all its fuel. Return the fewest stops needed to reach `target` miles, or -1.
+
+**Example**
+```
+target = 100, startFuel = 10, [[10,60],[20,30],[30,30],[60,40]] → 2
+target = 100, startFuel = 1,  [[10,100]]                        → -1
+target = 1,   startFuel = 1,  []                                → 0
+```
+
+**Constraints**
+* up to 500 stations, sorted by position
+
+## Approach: Refuel in hindsight
+
+> Drive on until the tank is empty, then use the biggest station already passed.
+
+**Decide later.** Put the fuel of every station passed into a max-heap without counting a stop. When the fuel does not reach the next station (or the target), take the largest amount from the heap: that is one stop. If the heap is empty, the car is
+stranded.
+
+* Time: **O(n log n)** — each station enters and leaves the heap once.
+* Space: **O(n)** — the heap.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/refueling_stops.hpp` | Solution |
+| `tests/refueling_stops_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-dp-over-the-number-of-stops](../v1-dp-over-the-number-of-stops/README.md): DP over the number of stops (`O(n²)` time, `O(n)` space)

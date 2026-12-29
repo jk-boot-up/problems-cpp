@@ -1,0 +1,69 @@
+# 349. Intersection of Two Arrays — v3: Hash sets
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Arrays & Hashing &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/intersection-of-two-arrays/)
+
+## Problem
+
+Return the distinct values present in both `nums1` and `nums2`, in any order.
+
+**Example**
+```
+[1,2,2,1], [2,2] → [2],   [4,9,5], [9,4,9,8,4] → [9,4]
+```
+
+**Constraints**
+* `1 <= length <= 1000`
+
+## Approach: Hash sets
+
+> Put one array in a hash set; collect the other's values that are in it, each once.
+
+**Set membership.** Load `nums1` into a `MyHashSet`. For each value of `nums2`, if `remove` succeeds, it is common and reported once.
+
+* Time: **O(m + n)** — linear set operations.
+* Space: **O(m)** — the set.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/intersection_of_two_arrays.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/intersection_of_two_arrays_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-compare-everything](../v1-compare-everything/README.md): Compare everything (`O(m · n)` time, `O(1)` space)
+* [v2-sort-and-walk-together](../v2-sort-and-walk-together/README.md): Sort and walk together (`O(m log m + n log n)` time, `O(m + n)` space)

@@ -1,0 +1,65 @@
+# 2484. Count Palindromic Subsequences — v1: Range DP by palindrome length
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/count-palindromic-subsequences/)
+
+## Problem
+
+Given a string of digits `s`, return the number of its palindromic subsequences of length 5, modulo `10^9 + 7`. Different positions count separately.
+
+**Example**
+```
+"103301"      → 2
+"0000000"     → 21
+"9999900000"  → 2
+```
+
+**Constraints**
+* `1 <= s.length <= 10^4`
+
+## Approach: Range DP by palindrome length
+
+> Count palindromes of length 1, 3 and 5 inside every range.
+
+**Ends must match.** For a target length, `f(len, i, j)` counts palindromic subsequences of that length in `s[i..j]`. Leave out one end or the other, subtract what was counted twice, and if the ends are equal, add those of length `len - 2` in between.
+
+* Time: **O(n²)** — with the fixed number of lengths; every range once for each.
+* Space: **O(n²)** — the tables.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/count_palindromic_subsequences.hpp` | Solution |
+| `tests/count_palindromic_subsequences_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-pairs-before-and-after-the-middle](../v2-pairs-before-and-after-the-middle/README.md): Pairs before and after the middle (`O(100 · n)` time, `O(100)` space)

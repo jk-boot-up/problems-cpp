@@ -1,0 +1,64 @@
+# 2560. House Robber IV — v1: DP over houses and count
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Search &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/house-robber-iv/)
+
+## Problem
+
+A robber never robs two neighbouring houses and takes at least `k` houses. The capability is the largest amount taken from a single house. Return the smallest possible capability.
+
+**Example**
+```
+[2,3,5,9], k = 2   → 5
+[2,7,9,3,1], k = 2 → 2
+```
+
+**Constraints**
+* `1 <= nums.length <= 10^5`, `1 <= nums[i] <= 10^9`, `k <= (n + 1) / 2`
+
+## Approach: DP over houses and count
+
+> Compute the smallest capability for every number of houses.
+
+**Rob or skip.** `best[j]` for the first `i` houses is the smaller of skipping house `i`, and robbing it: the larger of its amount and `best[j - 1]` two houses earlier.
+
+* Time: **O(n · k)** — each house and count.
+* Space: **O(k)** — three rows.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/house_robber_four.hpp` | Solution |
+| `tests/house_robber_four_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-search-the-capability](../v2-search-the-capability/README.md): Search the capability (`O(n log V)` time, `O(1)` space)

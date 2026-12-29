@@ -1,0 +1,15 @@
+#include "../src/cherry_pickup_two.hpp"
+
+#include "check.hpp"
+
+static CherryPickupTwo solution;
+
+TEST(examples) {
+    expectEqual(24, solution.cherryPickup({{3, 1, 1}, {2, 5, 1}, {1, 5, 5}, {2, 1, 1}}));
+    expectEqual(28, solution.cherryPickup({{1, 0, 0, 0, 0, 0, 1},
+                                           {2, 0, 0, 0, 0, 3, 0},
+                                           {2, 0, 9, 0, 0, 0, 0},
+                                           {0, 3, 0, 5, 4, 0, 0},
+                                           {1, 0, 2, 3, 0, 0, 6}}));
+    expectEqual(2, solution.cherryPickup({{1, 1}, {0, 0}}));
+}

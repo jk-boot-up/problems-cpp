@@ -1,0 +1,65 @@
+# 31. Next Permutation — v2: Pivot, swap, reverse
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Two Pointers &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/next-permutation/)
+
+## Problem
+
+Rearrange `nums` **in place** into the next lexicographically greater permutation. If it is the largest permutation, rearrange it
+into the smallest (ascending) one.
+
+**Example**
+```
+[1,2,3] → [1,3,2],   [3,2,1] → [1,2,3],   [1,1,5] → [1,5,1]
+```
+
+**Constraints**
+* `1 <= nums.length <= 100`
+
+## Approach: Pivot, swap, reverse
+
+> Find the rightmost ascent, swap its left value with the next larger value to its right, then reverse the tail.
+
+**Three steps.** (1) From the right, find the first `i` with `nums[i] < nums[i+1]` (the pivot); the tail after it is non-increasing.
+(2) If found, swap `nums[i]` with the rightmost value in the tail that is larger than it. (3) Reverse the tail, making it ascending.
+
+* Time: **O(n)** — at most three linear scans.
+* Space: **O(1)** — in place.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/next_permutation.hpp` | Solution |
+| `tests/next_permutation_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-search-the-last-possible-improvement](../v1-search-the-last-possible-improvement/README.md): Search the last possible improvement (`O(n²)` time, `O(1)` space)

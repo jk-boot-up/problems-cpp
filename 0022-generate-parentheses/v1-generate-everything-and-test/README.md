@@ -1,0 +1,64 @@
+# 22. Generate Parentheses — v1: Generate everything and test
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Backtracking &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/generate-parentheses/)
+
+## Problem
+
+Given `n` pairs of parentheses, generate all combinations of **well-formed** parentheses.
+
+**Example**
+```
+Input:  n = 3
+Output: ["((()))","(()())","(())()","()(())","()()()"]
+```
+
+**Constraints**
+* `1 <= n <= 8`
+
+## Approach: Generate everything and test
+
+> Build all strings of 2n brackets and keep the balanced ones.
+
+**Brute force.** At each place, try both brackets. Only complete strings are tested: the balance must never be negative and must end at 0. Almost all strings fail.
+
+* Time: **O(4ⁿ · n)** — all strings of length `2n`, each tested once.
+* Space: **O(n)** — the current string, besides the result.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/generate_parentheses.hpp` | Solution |
+| `tests/generate_parentheses_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-backtracking-with-open-close-counts](../v2-backtracking-with-open-close-counts/README.md): Backtracking with open/close counts (`O(4ⁿ / √n)` time, `O(n)` space)

@@ -1,0 +1,64 @@
+# 802. Find Eventual Safe States — v2: DFS with three colours
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Graph DFS &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/find-eventual-safe-states/)
+
+## Problem
+
+A node of a directed graph is safe if every path from it ends at a node without outgoing edges. Return all safe nodes in increasing order.
+
+**Example**
+```
+[[1,2],[2,3],[5],[0],[5],[],[]]  → [2,4,5,6]
+[[1,2,3,4],[1,2],[3,4],[0,4],[]] → [4]
+```
+
+**Constraints**
+* `1 <= n <= 10^4`, up to `4 * 10^4` edges
+
+## Approach: DFS with three colours
+
+> A node on the current path that is met again lies on a cycle; everything leading to it is unsafe.
+
+**White, grey, black.** A node is grey while its search is running. Meeting a grey node means a cycle, so the node stays grey for ever, and so does everyone who reaches it. If all neighbours are safe, the node becomes black. Each node is examined once.
+
+* Time: **O(n + e)** — each node and edge once.
+* Space: **O(n)** — colours and recursion.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/eventual_safe_states.hpp` | Solution |
+| `tests/eventual_safe_states_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-peel-from-the-end](../v1-peel-from-the-end/README.md): Peel from the end (`O(n + e)` time, `O(n + e)` space)

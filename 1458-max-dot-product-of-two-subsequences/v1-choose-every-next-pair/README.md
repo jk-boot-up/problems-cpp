@@ -1,0 +1,65 @@
+# 1458. Max Dot Product of Two Subsequences — v1: Choose every next pair
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/max-dot-product-of-two-subsequences/)
+
+## Problem
+
+Choose non-empty subsequences of equal length from `nums1` and `nums2`. Return the largest possible dot product.
+
+**Example**
+```
+[2,1,-2,5], [3,0,-6] → 18   (2·3 + (-2)·(-6))
+[3,-2], [2,-6,7]     → 21
+[-1,-1], [1,1]       → -1
+```
+
+**Constraints**
+* up to `500` numbers each, from `-1000` to `1000`
+
+## Approach: Choose every next pair
+
+> Take any later pair as the next one and try all of them.
+
+**Recursion.** From positions `i` and `j`, each pair further to the right can come next; stopping is allowed after the first pair.
+
+* Time: **O(2^(n+m))** — all pairs of subsequences of equal length.
+* Space: **O(n)** — recursion depth, for the shorter array.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/max_dot_product.hpp` | Solution |
+| `tests/max_dot_product_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-pairs-of-prefixes](../v2-pairs-of-prefixes/README.md): Pairs of prefixes (`O(n · m)` time, `O(m)` space)

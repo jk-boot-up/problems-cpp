@@ -1,0 +1,64 @@
+# 3195. Find the Minimum Area to Cover All Ones I — v1: Remove empty border lines
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Matrix &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/find-the-minimum-area-to-cover-all-ones-i/)
+
+## Problem
+
+Return the smallest area of a rectangle with horizontal and vertical sides that contains all ones of the binary grid. There is at least one 1.
+
+**Example**
+```
+[[0,1,0],[1,0,1]] → 6
+[[1,0],[0,0]]     → 1
+```
+
+**Constraints**
+* up to `1000 × 1000` cells
+
+## Approach: Remove empty border lines
+
+> Shrink the grid from all four sides until each side touches a one.
+
+**From outside to inside.** Remove empty rows at the top and the bottom, then empty columns at the left and the right. With many ones near the border, only a few cells are read.
+
+* Time: **O(m · n)** — each cell at most twice.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/area_covering_ones.hpp` | Solution |
+| `tests/area_covering_ones_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-bounding-box](../v2-bounding-box/README.md): Bounding box (`O(m · n)` time, `O(1)` space)

@@ -1,0 +1,64 @@
+# 682. Baseball Game — v2: Array with a pointer
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Stack &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/baseball-game/)
+
+## Problem
+
+Process operations: an integer records that score; `"+"` records the sum of the previous two scores; `"D"` records double the previous score;
+`"C"` removes the previous score. Return the sum of the remaining scores.
+
+**Example**
+```
+["5","2","C","D","+"] → 30,   ["5","-2","4","C","D","9","+","+"] → 27
+```
+
+**Constraints**
+* `1 <= operations.length <= 1000`
+
+## Approach: Array with a pointer
+
+> Keep the scores and the total in plain variables.
+
+**Without a second pass.** The number of operations limits the number of scores, so an array is large enough. The total is updated with every operation.
+
+* Time: **O(n)** — one step per operation.
+* Space: **O(n)** — the array.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/baseball_game.hpp` | Solution |
+| `tests/baseball_game_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-score-stack](../v1-score-stack/README.md): Score stack (`O(n)` time, `O(n)` space)

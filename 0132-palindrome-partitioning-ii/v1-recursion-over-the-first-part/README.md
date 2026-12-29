@@ -1,0 +1,63 @@
+# 132. Palindrome Partitioning II — v1: Recursion over the first part
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/palindrome-partitioning-ii/)
+
+## Problem
+
+Return the minimum number of cuts needed to partition `s` so that every piece is a palindrome.
+
+**Example**
+```
+"aab" → 1 ("aa" | "b"),   "a" → 0,   "ab" → 1
+```
+
+**Constraints**
+* `1 <= s.length <= 2000`
+
+## Approach: Recursion over the first part
+
+> Cut off every palindrome at the front and solve the rest.
+
+**Direct translation.** The number of cuts is 1 plus the best result for the rest, or 0 if the whole rest is a palindrome. The same rests are solved many times.
+
+* Time: **O(n · 2ⁿ)** — all ways to cut, each with palindrome tests.
+* Space: **O(n)** — recursion depth.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/palindrome_partitioning_ii.hpp` | Solution |
+| `tests/palindrome_partitioning_ii_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-centre-expansion-cut-dp](../v2-centre-expansion-cut-dp/README.md): Centre expansion + cut DP (`O(n²)` time, `O(n)` space)

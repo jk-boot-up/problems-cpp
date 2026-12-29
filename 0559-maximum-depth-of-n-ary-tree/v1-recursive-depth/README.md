@@ -1,0 +1,65 @@
+# 559. Maximum Depth of N-ary Tree — v1: Recursive depth
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Tree &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/maximum-depth-of-n-ary-tree/)
+
+## Problem
+
+Return the maximum depth (number of nodes on the longest root-to-leaf path) of an n-ary tree.
+
+The tree uses `NaryMaxDepth.Node`, which has `val` and `children`.
+
+**Example**
+```
+1 → (3 → 5, 6), 2, 4   → 3
+```
+
+**Constraints**
+* `0 <= n <= 10^4`, height at most 1000
+
+## Approach: Recursive depth
+
+> The depth of a node is one more than the deepest of its children.
+
+**Recursion.** An empty tree has depth 0. Otherwise the depth is `1 + max(depth(child))` over the children (0 if there are none).
+
+* Time: **O(n)** — one call per node.
+* Space: **O(h)** — recursion depth.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/nary_max_depth.hpp` | Solution |
+| `tests/nary_max_depth_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-level-by-level](../v2-level-by-level/README.md): Level by level (`O(n)` time, `O(w)` space)

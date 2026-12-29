@@ -1,0 +1,15 @@
+#pragma once
+
+class EliminationGame {
+public:
+    int lastRemaining(int n) {
+        int first = 1, step = 1;
+        bool fromLeft = true;
+        for (int count = n; count > 1; count /= 2) {
+            if (fromLeft || count % 2 == 1) first += step;
+            step *= 2;
+            fromLeft = !fromLeft;
+        }
+        return first;
+    }
+};

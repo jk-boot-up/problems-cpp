@@ -1,0 +1,65 @@
+# 1406. Stone Game III — v2: Best lead from the end
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Dynamic Programming &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/stone-game-iii/)
+
+## Problem
+
+Stones with values (also negative ones) lie in a row. Alice and Bob take turns, Alice first; each takes 1, 2 or 3 stones from the front. Both play as well as possible. Return `"Alice"`, `"Bob"` or `"Tie"`.
+
+**Example**
+```
+[1,2,3,7]  → "Bob"
+[1,2,3,-9] → "Alice"
+[1,2,3,6]  → "Tie"
+```
+
+**Constraints**
+* `1 <= n <= 5 * 10^4`
+
+## Approach: Best lead from the end
+
+> For each position, compute how far ahead the player to move can get.
+
+**Difference instead of two scores.** `lead(i)` is the best difference for the player who moves at stone `i`. After taking some stones, the opponent has `lead(j)`, which counts against you: `taken - lead(j)`. Only the next three values are needed.
+
+* Time: **O(n)** — three choices per position.
+* Space: **O(1)** — three values.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/stone_game_three.hpp` | Solution |
+| `tests/stone_game_three_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-plain-recursion](../v1-plain-recursion/README.md): Plain recursion (`O(3^n)` time, `O(n)` space)

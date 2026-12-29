@@ -1,0 +1,64 @@
+# 2574. Left and Right Sum Differences — v2: One running difference
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Prefix Sum &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/left-and-right-sum-differences/)
+
+## Problem
+
+`leftSum[i]` is the sum of all numbers left of `i`, `rightSum[i]` the sum of all to its right. Return `|leftSum[i] - rightSum[i]|` for each index.
+
+**Example**
+```
+[10,4,8,3] → [15,1,11,22]
+[1]        → [0]
+```
+
+**Constraints**
+* up to `1000` numbers
+
+## Approach: One running difference
+
+> Going one step further moves a number from the right sum to the left sum.
+
+**Two sums.** At first, everything is on the right. At index `i`, remove the number from the right sum, write the difference, then add it to the left sum.
+
+* Time: **O(n)** — two passes.
+* Space: **O(1)** — besides the result.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/left_right_differences.hpp` | Solution |
+| `tests/left_right_differences_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-two-arrays](../v1-two-arrays/README.md): Two arrays (`O(n)` time, `O(n)` space)

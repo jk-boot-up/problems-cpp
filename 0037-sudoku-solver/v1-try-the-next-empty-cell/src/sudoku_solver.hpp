@@ -1,0 +1,31 @@
+#pragma once
+
+#include <string>
+#include <vector>
+
+class SudokuSolver {
+public:
+    void solveSudoku(std::vector<std::string>& board) { solve(board, 0); }
+
+private:
+    bool solve(std::vector<std::string>& board, int cell) {
+        if (cell == 81) return true;
+        int r = cell / 9, c = cell % 9;
+        if (board[r][c] != '.') return solve(board, cell + 1);
+        for (char digit = '1'; digit <= '9'; ++digit) {
+            if (!fits(board, r, c, digit)) continue;
+            board[r][c] = digit;
+            if (solve(board, cell + 1)) return true;
+            board[r][c] = '.';
+        }
+        return false;
+    }
+
+    bool fits(const std::vector<std::string>& board, int r, int c, char digit) {
+        for (int k = 0; k < 9; ++k) {
+            if (board[r][k] == digit || board[k][c] == digit) return false;
+            if (board[r / 3 * 3 + k / 3][c / 3 * 3 + k % 3] == digit) return false;
+        }
+        return true;
+    }
+};

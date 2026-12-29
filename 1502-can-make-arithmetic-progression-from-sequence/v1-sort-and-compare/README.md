@@ -1,0 +1,64 @@
+# 1502. Can Make Arithmetic Progression From Sequence — v1: Sort and compare
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Array &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence/)
+
+## Problem
+
+Return whether the numbers can be reordered so that all neighbours have the same difference.
+
+**Example**
+```
+[3,5,1] → true
+[1,2,4] → false
+```
+
+**Constraints**
+* `2 <= arr.length <= 1000`
+
+## Approach: Sort and compare
+
+> In a progression, the sorted order has equal differences.
+
+**Direct solution.** Sort a copy and compare each difference with the first one.
+
+* Time: **O(n log n)** — sorting.
+* Space: **O(n)** — the copy.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/arithmetic_progression.hpp` | Solution |
+| `tests/arithmetic_progression_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-put-each-number-at-its-place](../v2-put-each-number-at-its-place/README.md): Put each number at its place (`O(n)` time, `O(1)` space)

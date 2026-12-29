@@ -1,0 +1,64 @@
+# 74. Search a 2D Matrix — v2: Binary search on the flattened index
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Search &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/search-a-2d-matrix/)
+
+## Problem
+
+In an `m × n` matrix, each row is sorted ascending and the first value of each row is greater than the last value of the previous row.
+Return `true` if `target` is in the matrix. Run in O(log(m·n)).
+
+**Example**
+```
+matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]]:  target 3 → true,  target 13 → false
+```
+
+**Constraints**
+* `1 <= m, n <= 100`
+
+## Approach: Binary search on the flattened index
+
+> Rows are sorted and each row starts after the previous one ends, so the matrix is one sorted list in disguise.
+
+**One virtual array.** Index `k` in `[0, m·n)` maps to `matrix[k / n][k % n]`. Run an ordinary binary search on `k`.
+
+* Time: **O(log(m·n))** — standard binary search over m·n cells.
+* Space: **O(1)** — a few indices.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/search2_d_matrix.hpp` | Solution |
+| `tests/search2_d_matrix_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-staircase-from-the-corner](../v1-staircase-from-the-corner/README.md): Staircase from the corner (`O(m + n)` time, `O(1)` space)

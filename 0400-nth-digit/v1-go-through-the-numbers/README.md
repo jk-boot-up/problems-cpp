@@ -1,0 +1,64 @@
+# 400. Nth Digit — v1: Go through the numbers
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/nth-digit/)
+
+## Problem
+
+Return the `n`-th digit of the sequence `1, 2, 3, …, 9, 10, 11, …` written without gaps.
+
+**Example**
+```
+3  → 3
+11 → 0   (the 0 of 10)
+```
+
+**Constraints**
+* `1 <= n <= 2^31 - 1`
+
+## Approach: Go through the numbers
+
+> Subtract the length of each number until the digit is reached.
+
+**Simulation.** Keep the current number of digits and raise it when a power of ten is passed.
+
+* Time: **O(n)** — up to about `n / 9` numbers for large `n`.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/nth_digit.hpp` | Solution |
+| `tests/nth_digit_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-skip-blocks-of-equal-length](../v2-skip-blocks-of-equal-length/README.md): Skip blocks of equal length (`O(log n)` time, `O(1)` space)

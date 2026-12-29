@@ -1,0 +1,64 @@
+# 153. Find Minimum in Rotated Sorted Array — v2: Binary search against the right end
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Search &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/)
+
+## Problem
+
+A sorted array of **unique** values was rotated between 1 and n times. Return its minimum element in O(log n).
+
+**Example**
+```
+[3,4,5,1,2] → 1,  [4,5,6,7,0,1,2] → 0,  [11,13,15,17] → 11
+```
+
+**Constraints**
+* `1 <= n <= 5000`; values are unique.
+
+## Approach: Binary search against the right end
+
+> Compare mid with the right end: if mid is bigger, the drop (and the minimum) is to its right.
+
+**Look for the drop.** If `nums[mid] > nums[hi]`, the rotation point is right of `mid`: `lo = mid + 1`. Otherwise `mid..hi` is sorted,
+so the minimum is at `mid` or to its left: `hi = mid`.
+
+* Time: **O(log n)** — the range halves each step.
+* Space: **O(1)** — two indices.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/find_minimum_rotated.hpp` | Solution |
+| `tests/find_minimum_rotated_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-look-for-the-break](../v1-look-for-the-break/README.md): Look for the break (`O(n)` time, `O(1)` space)

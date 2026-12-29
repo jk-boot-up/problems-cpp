@@ -1,0 +1,64 @@
+# 349. Intersection of Two Arrays — v1: Compare everything
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Arrays & Hashing &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/intersection-of-two-arrays/)
+
+## Problem
+
+Return the distinct values present in both `nums1` and `nums2`, in any order.
+
+**Example**
+```
+[1,2,2,1], [2,2] → [2],   [4,9,5], [9,4,9,8,4] → [9,4]
+```
+
+**Constraints**
+* `1 <= length <= 1000`
+
+## Approach: Compare everything
+
+> Search each number of the first array in the second and skip repeated results.
+
+**Brute force.** Before adding a number, check that it is not in the result yet.
+
+* Time: **O(m · n)** — one search per number.
+* Space: **O(1)** — besides the result.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/intersection_of_two_arrays.hpp` | Solution |
+| `tests/intersection_of_two_arrays_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-sort-and-walk-together](../v2-sort-and-walk-together/README.md): Sort and walk together (`O(m log m + n log n)` time, `O(m + n)` space)
+* [v3-hash-sets](../v3-hash-sets/README.md): Hash sets (`O(m + n)` time, `O(m)` space)

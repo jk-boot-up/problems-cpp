@@ -1,0 +1,71 @@
+# 815. Bus Routes — v1: Relax the cost of every stop
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Graph BFS &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/bus-routes/)
+
+## Problem
+
+`routes[i]` lists the stops that bus `i` repeats forever. Starting at stop `source`, return the fewest buses you must take to reach stop `target`,
+or `-1`.
+
+**Example**
+```
+routes = [[1,2,7],[3,6,7]], source = 1, target = 6                          → 2
+routes = [[7,12],[4,5,15],[6],[15,19],[9,12,13]], source = 15, target = 12  → -1
+```
+
+**Constraints**
+* up to `500` routes, `sum(routes[i].length) <= 10^5`
+
+## Approach: Relax the cost of every stop
+
+> Repeat: for each bus, its cheapest stop plus one bus is an upper bound for all its stops, until nothing changes.
+
+**Bellman–Ford style.** Keep `cost[stop]`, the fewest buses to get there. For each route, find the cheapest stop on it; every other stop on the
+route costs at most one bus more. Repeat full rounds until no cost drops. There can be at most one round per bus.
+
+* Time: **O(B · L)** — `B` rounds over all `L` route entries.
+* Space: **O(L)** — a cost per stop.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/bus_routes.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/bus_routes_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-bfs-over-buses](../v2-bfs-over-buses/README.md): BFS over buses (`O(L)` time, `O(L)` space)

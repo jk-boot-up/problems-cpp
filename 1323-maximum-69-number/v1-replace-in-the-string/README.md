@@ -1,0 +1,65 @@
+# 1323. Maximum 69 Number — v1: Replace in the string
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Greedy &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/maximum-69-number/)
+
+## Problem
+
+`num` consists of the digits 6 and 9. Change at most one digit (6 to 9 or 9 to 6) to get the largest number.
+
+**Example**
+```
+9669 → 9969
+9996 → 9999
+9999 → 9999
+```
+
+**Constraints**
+* `1 <= num <= 10^4`
+
+## Approach: Replace in the string
+
+> Convert to text and replace the first 6.
+
+**Library call.** `find` gives the position of the leftmost 6, and only this digit is changed.
+
+* Time: **O(log n)** — the number of digits.
+* Space: **O(log n)** — the text.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/maximum69_number.hpp` | Solution |
+| `tests/maximum69_number_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-raise-the-first-6](../v2-raise-the-first-6/README.md): Raise the first 6 (`O(log n)` time, `O(1)` space)

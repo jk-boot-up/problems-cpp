@@ -1,0 +1,69 @@
+# 805. Split Array With Same Average — v1: Meet in the middle
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Dynamic Programming &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/split-array-with-same-average/)
+
+## Problem
+
+Split `nums` into two non-empty arrays with the same average. Return whether this is possible.
+
+**Example**
+```
+[1,2,3,4,5,6,7,8] → true   ([1,4,5,8] and [2,3,6,7])
+[3,1]             → false
+```
+
+**Constraints**
+* `1 <= nums.length <= 30`, `0 <= nums[i] <= 10^4`
+
+## Approach: Meet in the middle
+
+> Shift the numbers so that the average is 0, and combine the subset sums of both halves.
+
+**Independent of the size of the numbers.** Replace `x` by `n · x - total`; now a part with sum 0 is wanted that is neither empty nor everything. List the sums of all subsets of the left half and look for the opposite of each sum of the right half. Taking all elements on both sides is excluded.
+
+* Time: **O(2^(n/2))** — about 2 · 32768 subsets for 30 numbers.
+* Space: **O(2^(n/2))** — the sums of the left half.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/split_same_average.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/split_same_average_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-subset-sums-with-their-sizes](../v2-subset-sums-with-their-sizes/README.md): Subset sums with their sizes (`O(n · total)` time, `O(total)` space)

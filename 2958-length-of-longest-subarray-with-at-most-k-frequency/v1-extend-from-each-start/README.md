@@ -1,0 +1,70 @@
+# 2958. Length of Longest Subarray With at Most K Frequency — v1: Extend from each start
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Sliding Window &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/length-of-longest-subarray-with-at-most-k-frequency/)
+
+## Problem
+
+A subarray is good if no number occurs in it more than `k` times. Return the length of the longest good subarray.
+
+**Example**
+```
+[1,2,3,1,2,3,1,2], k = 2 → 6
+[1,2,1,2,1,2,1,2], k = 1 → 2
+[5,5,5,5,5,5,5], k = 4   → 4
+```
+
+**Constraints**
+* up to `10^5` numbers up to `10^9`
+
+## Approach: Extend from each start
+
+> Go to the right from every start until a number occurs too often.
+
+**Brute force.** Begin with an empty map for each start.
+
+* Time: **O(n²)** — all starts with up to `n` steps.
+* Space: **O(n)** — the map.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/at_most_k_frequency.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/at_most_k_frequency_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-shrink-until-the-count-fits](../v2-shrink-until-the-count-fits/README.md): Shrink until the count fits (`O(n)` time, `O(n)` space)

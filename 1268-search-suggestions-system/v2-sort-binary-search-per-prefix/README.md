@@ -1,0 +1,66 @@
+# 1268. Search Suggestions System — v2: Sort + binary search per prefix
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Search &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/search-suggestions-system/)
+
+## Problem
+
+As each character of `searchWord` is typed, suggest up to three products that start with the typed prefix, in lexicographic order.
+Return the list of suggestions after each character.
+
+**Example**
+```
+products = ["mobile","mouse","moneypot","monitor","mousepad"], searchWord = "mouse"
+→ [["mobile","moneypot","monitor"],["mobile","moneypot","monitor"],["mouse","mousepad"],["mouse","mousepad"],["mouse","mousepad"]]
+```
+
+**Constraints**
+* `1 <= products.length <= 1000`
+
+## Approach: Sort + binary search per prefix
+
+> Sort the products; for each typed prefix, binary-search where it would start and take up to three matches from there.
+
+**Lower bound.** Sort products. Products sharing a prefix are contiguous, so binary-search the first product `>= prefix` and take up to three
+that start with the prefix.
+
+* Time: **O(n log n + L·(log n + 3))** — sorting plus a search per prefix (string comparisons cost O(L)).
+* Space: **O(n)** — the sorted copy.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/search_suggestions.hpp` | Solution |
+| `tests/search_suggestions_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-test-all-products](../v1-test-all-products/README.md): Test all products (`O(n log n + L · n)` time, `O(n)` space)

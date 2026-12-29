@@ -1,0 +1,14 @@
+#include "../src/even_odd_tree.hpp"
+
+#include "../src/tree_node.hpp"
+#include "check.hpp"
+
+static EvenOddTree solution;
+
+TEST(examples) {
+    expectTrue(solution.isEvenOddTree(TreeNode::of({1, 10, 4, 3, null, 7, 9, 12, 8, 6, null, null, 2})));
+    expectFalse(solution.isEvenOddTree(TreeNode::of({5, 4, 2, 3, 3, 7})));
+    expectFalse(solution.isEvenOddTree(TreeNode::of({5, 9, 1, 3, 5, 7})));
+    expectTrue(solution.isEvenOddTree(TreeNode::of({1})));
+    expectTrue(solution.isEvenOddTree(TreeNode::of({11, 8, 6, 1, 3, 9, 11, 30, 20, 18, 16, 12, 10, 4, 2, 17})));
+}

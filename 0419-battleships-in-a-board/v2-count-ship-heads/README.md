@@ -1,0 +1,67 @@
+# 419. Battleships in a Board — v2: Count ship heads
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Matrix &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/battleships-in-a-board/)
+
+## Problem
+
+A board of `'X'` (ship) and `'.'` (water) holds straight horizontal or vertical ships, never touching each other. Count the ships in one
+pass, using O(1) extra memory and without modifying the board.
+
+**Example**
+```
+X . . X
+. . . X    → 2
+. . . X
+```
+
+**Constraints**
+* `1 <= m, n <= 200`
+
+## Approach: Count ship heads
+
+> Count only the top-left cell of each ship: an X with no X above it and no X to its left.
+
+**Heads only.** Every ship has exactly one cell with no ship cell directly above it or directly to its left: its top-left end. Count
+those cells.
+
+* Time: **O(mn)** — each cell looks only at its upper and left neighbour.
+* Space: **O(1)**.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/battleships_in_board.hpp` | Solution |
+| `tests/battleships_in_board_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-sink-each-ship](../v1-sink-each-ship/README.md): Sink each ship (`O(m · n)` time, `O(m · n)` space)

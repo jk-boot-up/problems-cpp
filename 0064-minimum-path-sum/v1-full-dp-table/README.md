@@ -1,0 +1,66 @@
+# 64. Minimum Path Sum — v1: Full DP table
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/minimum-path-sum/)
+
+## Problem
+
+Given an `m × n` grid of non-negative numbers, find a path from the top-left to the bottom-right, moving only **right** or **down**,
+that minimizes the sum of the numbers along it. Return that sum.
+
+**Example**
+```
+[[1,3,1],
+ [1,5,1],
+ [4,2,1]]  → 7   (1 → 3 → 1 → 1 → 1)
+```
+
+**Constraints**
+* `1 <= m, n <= 200`; `0 <= grid[i][j] <= 200`
+
+## Approach: Full DP table
+
+> dp[i][j] = grid[i][j] + min(dp[i-1][j], dp[i][j-1]) in a full m × n table.
+
+**2D table.** Same recurrence, storing every cell's best sum (also lets you rebuild the path).
+
+* Time: **O(m·n)** — each cell once.
+* Space: **O(m·n)** — the table.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/minimum_path_sum.hpp` | Solution |
+| `tests/minimum_path_sum_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-one-rolling-row](../v2-one-rolling-row/README.md): One rolling row (`O(m·n)` time, `O(n)` space)

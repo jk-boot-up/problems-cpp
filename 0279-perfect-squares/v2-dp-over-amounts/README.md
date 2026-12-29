@@ -1,0 +1,64 @@
+# 279. Perfect Squares — v2: DP over amounts
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** 1D DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/perfect-squares/)
+
+## Problem
+
+Return the least number of perfect squares (`1, 4, 9, 16, …`) that sum to `n`.
+
+**Example**
+```
+12 → 3 (4 + 4 + 4),   13 → 2 (4 + 9)
+```
+
+**Constraints**
+* `1 <= n <= 10^4`
+
+## Approach: DP over amounts
+
+> dp[n] = 1 + min over squares s ≤ n of dp[n − s]: the last square used, plus the best way to make the rest.
+
+**Coin change with square coins.** `dp[0] = 0`; for each `i`, try every square `j² <= i`: `dp[i] = min(dp[i], dp[i - j²] + 1)`.
+
+* Time: **O(n·√n)** — √n squares for each amount.
+* Space: **O(n)** — the dp array.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/perfect_squares.hpp` | Solution |
+| `tests/perfect_squares_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-recursion](../v1-recursion/README.md): Recursion (`O(√nⁿ)` time, `O(n)` space)
+* [v3-theorem-of-lagrange](../v3-theorem-of-lagrange/README.md): Theorem of Lagrange (`O(√n)` time, `O(1)` space)

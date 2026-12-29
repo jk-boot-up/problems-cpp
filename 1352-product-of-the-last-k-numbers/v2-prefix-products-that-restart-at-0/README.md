@@ -1,0 +1,64 @@
+# 1352. Product of the Last K Numbers — v2: Prefix products that restart at 0
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Design &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/product-of-the-last-k-numbers/)
+
+## Problem
+
+`add(num)` appends a number to a stream. `getProduct(k)` returns the product of the last `k` numbers.
+
+**Example**
+```
+add 3, 0, 2, 5, 4: getProduct(2) → 20, getProduct(3) → 40, getProduct(4) → 0
+add 8:             getProduct(2) → 32
+```
+
+**Constraints**
+* `0 <= num <= 100`, up to `4 * 10^4` calls, products fit in an `int`
+
+## Approach: Prefix products that restart at 0
+
+> A quotient of two prefix products gives any product; a zero wipes out everything before it.
+
+**Prefix products.** Each entry is the product of all numbers since the last zero, with a 1 in front. The product of the last `k` is the last entry divided by the one `k` places earlier. A zero clears the list; if `k` reaches back to or beyond it, the product is 0.
+
+* Time: **O(1)** — per call.
+* Space: **O(n)** — the prefix products.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/product_of_numbers.hpp` | Solution |
+| `tests/product_of_numbers_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-multiply-on-demand](../v1-multiply-on-demand/README.md): Multiply on demand (`O(k)` time, `O(n)` space)

@@ -1,0 +1,68 @@
+# 1171. Remove Zero Sum Consecutive Nodes from Linked List — v1: Search from each node
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Linked List &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/remove-zero-sum-consecutive-nodes-from-linked-list/)
+
+## Problem
+
+Repeatedly delete consecutive nodes whose sum is 0 until there are none. Return the head of the remaining list; any valid result is accepted.
+
+**Example**
+```
+[1,2,-3,3,1]  → [3,1]
+[1,2,3,-3,4]  → [1,2,4]
+[1,2,3,-3,-2] → [1]
+```
+
+**Constraints**
+* up to `1000` nodes
+
+## Approach: Search from each node
+
+> From each node, look for the farthest end of a sum of 0 and skip it.
+
+**Two loops.** For each node, add up the following values. Whenever the sum becomes 0, link past everything seen so far, then keep looking for a longer one.
+
+* Time: **O(n²)** — a scan for each remaining node.
+* Space: **O(1)**
+
+Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/remove_zero_sum_nodes.hpp` | Solution |
+| `src/list_node.hpp` | Linked list node |
+| `tests/remove_zero_sum_nodes_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-last-node-for-each-prefix-sum](../v2-last-node-for-each-prefix-sum/README.md): Last node for each prefix sum (`O(n)` time, `O(n)` space)

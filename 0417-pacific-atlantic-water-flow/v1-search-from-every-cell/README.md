@@ -1,0 +1,65 @@
+# 417. Pacific Atlantic Water Flow — v1: Search from every cell
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Graph General &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/pacific-atlantic-water-flow/)
+
+## Problem
+
+Rain flows from a cell to a 4-directional neighbour of **equal or lower** height. The Pacific touches the top and left edges, the
+Atlantic the bottom and right edges. Return all cells from which water can reach **both** oceans.
+
+**Example**
+```
+heights = [[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]
+→ [[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]
+```
+
+**Constraints**
+* `1 <= m, n <= 200`
+
+## Approach: Search from every cell
+
+> Let water flow from each cell and see which oceans it reaches.
+
+**Brute force.** A depth-first search follows neighbours that are not higher. If it reaches the upper or left border, the Pacific is reached; the lower or right border belongs to the Atlantic. Each start needs its own marks.
+
+* Time: **O((m · n)²)** — one search per cell.
+* Space: **O(m · n)** — marks and recursion.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/pacific_atlantic_water_flow.hpp` | Solution |
+| `tests/pacific_atlantic_water_flow_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-reverse-bfs-from-both-oceans](../v2-reverse-bfs-from-both-oceans/README.md): Reverse BFS from both oceans (`O(m·n)` time, `O(m·n)` space)

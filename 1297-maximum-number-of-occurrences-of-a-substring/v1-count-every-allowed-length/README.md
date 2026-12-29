@@ -1,0 +1,69 @@
+# 1297. Maximum Number of Occurrences of a Substring — v1: Count every allowed length
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Sliding Window &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/maximum-number-of-occurrences-of-a-substring/)
+
+## Problem
+
+Return how often the most frequent substring occurs that has at most `maxLetters` different letters and a length between `minSize` and `maxSize`. Occurrences may overlap.
+
+**Example**
+```
+"aababcaab", maxLetters = 2, minSize = 3, maxSize = 4 → 2
+"aaaa", maxLetters = 1, minSize = 3, maxSize = 3      → 2
+```
+
+**Constraints**
+* `1 <= s.length <= 10^5`, `1 <= minSize <= maxSize <= 26`
+
+## Approach: Count every allowed length
+
+> Go through all start positions and all lengths from minSize to maxSize.
+
+**Literal solution.** For each start, extend to `maxSize`, stop when there are too many different letters, and count every text of allowed length.
+
+* Time: **O(n · maxSize²)** — up to `maxSize` texts per start, each hashed.
+* Space: **O(n · maxSize²)** — all counted texts.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/max_substring_occurrences.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/max_substring_occurrences_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-only-the-smallest-size-matters](../v2-only-the-smallest-size-matters/README.md): Only the smallest size matters (`O(n · minSize)` time, `O(n · minSize)` space)

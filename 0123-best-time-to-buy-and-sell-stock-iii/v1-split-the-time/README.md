@@ -1,0 +1,67 @@
+# 123. Best Time to Buy and Sell Stock III — v1: Split the time
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Multidimensional DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/)
+
+## Problem
+
+`prices[i]` is the stock price on day `i`. You may complete **at most two** transactions (buy then sell), and must sell before buying
+again. Return the maximum profit.
+
+**Example**
+```
+[3,3,5,0,0,3,1,4] → 6   (buy 0 sell 3, buy 1 sell 4)
+[1,2,3,4,5]       → 4
+[7,6,4,3,1]       → 0
+```
+
+**Constraints**
+* `1 <= prices.length <= 10^5`; `0 <= prices[i] <= 10^5`
+
+## Approach: Split the time
+
+> Choose a day, trade once before it and once after it.
+
+**Brute force over the split.** Two trades never overlap, so some day separates them. For each day, solve the simple problem with one trade on both sides. One side may also bring no profit.
+
+* Time: **O(n²)** — two passes per split.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/best_time_to_buy_and_sell_stock_iii.hpp` | Solution |
+| `tests/best_time_to_buy_and_sell_stock_iii_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-best-trade-before-and-after](../v2-best-trade-before-and-after/README.md): Best trade before and after (`O(n)` time, `O(n)` space)
+* [v3-four-state-machine](../v3-four-state-machine/README.md): Four-state machine (`O(n)` time, `O(1)` space)

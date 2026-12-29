@@ -1,0 +1,13 @@
+#pragma once
+
+class HammingDistance {
+public:
+    int hammingDistance(int x, int y) {
+        int z = x ^ y, count = 0;
+        while (z != 0) {
+            z &= z - 1;
+            ++count;
+        }
+        return count;
+    }
+};

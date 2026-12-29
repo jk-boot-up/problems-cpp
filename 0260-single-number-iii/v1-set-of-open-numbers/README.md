@@ -1,0 +1,70 @@
+# 260. Single Number III — v1: Set of open numbers
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Bit Manipulation &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/single-number-iii/)
+
+## Problem
+
+In `nums`, exactly two elements appear once and every other element appears exactly twice. Return the two single elements, in any order,
+using O(1) extra space.
+
+**Example**
+```
+[1,2,1,3,2,5] → [3,5]
+[-1,0]        → [-1,0]
+```
+
+**Constraints**
+* `2 <= nums.length <= 3 * 10^4`
+
+## Approach: Set of open numbers
+
+> Put a number into the set at the first time and remove it at the second.
+
+**Hash set.** All pairs disappear, so only the two single numbers are left.
+
+* Time: **O(n)** — one set access per number.
+* Space: **O(n)** — up to half of the numbers wait for their partner.
+
+Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/single_number_iii.hpp` | Solution |
+| `src/my_hash_map.hpp` | Hash map written from scratch |
+| `src/my_hash_set.hpp` | Hash set on top of it |
+| `tests/single_number_iii_test.cpp` | Tests |
+| `tests/my_hash_map_test.cpp` | Tests of the hash table |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-xor-and-split-by-a-differing-bit](../v2-xor-and-split-by-a-differing-bit/README.md): XOR and split by a differing bit (`O(n)` time, `O(1)` space)

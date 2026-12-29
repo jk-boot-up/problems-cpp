@@ -1,0 +1,64 @@
+# 3186. Maximum Total Damage With Spell Casting — v2: Sorted values with a second pointer
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** 1D DP &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/maximum-total-damage-with-spell-casting/)
+
+## Problem
+
+If a spell with damage `d` is cast, no spell with damage `d - 2`, `d - 1`, `d + 1` or `d + 2` may be cast; equal ones are allowed. Return the largest total damage.
+
+**Example**
+```
+[1,1,3,4] → 6   (1 + 1 + 4)
+[7,1,6,6] → 13  (1 + 6 + 6)
+```
+
+**Constraints**
+* `1 <= power.length <= 10^5`, `1 <= power[i] <= 10^9`
+
+## Approach: Sorted values with a second pointer
+
+> Like House Robber over the different damage values, with a gap of more than 2.
+
+**Take or skip a value.** Sort and group equal values. `best[i]` uses the first `i` spells. For a group that ends at `i`, either skip it or take all its copies and add the best result from values smaller than `d - 2`. The pointer to these values only moves forward.
+
+* Time: **O(n log n)** — sorting; the DP is linear.
+* Space: **O(n)** — sorted copy and table.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/maximum_spell_damage.hpp` | Solution |
+| `tests/maximum_spell_damage_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-sorted-map-with-a-search](../v1-sorted-map-with-a-search/README.md): Sorted map with a search (`O(n log n)` time, `O(n)` space)

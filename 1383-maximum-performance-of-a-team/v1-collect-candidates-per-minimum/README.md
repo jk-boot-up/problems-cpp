@@ -1,0 +1,65 @@
+# 1383. Maximum Performance of a Team — v1: Collect candidates per minimum
+
+**Difficulty:** Hard &nbsp;|&nbsp; **Topic:** Heap &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/maximum-performance-of-a-team/)
+
+## Problem
+
+Choose at most `k` of `n` engineers. The performance is the sum of their speeds times the lowest efficiency among them. Return the largest performance modulo `10^9 + 7`.
+
+**Example**
+```
+speed = [2,10,3,1,5,8], efficiency = [5,4,3,9,7,2]
+k = 2 → 60   (speeds 10 and 5, efficiency 4)
+k = 3 → 68
+```
+
+**Constraints**
+* `1 <= k <= n <= 10^5`
+
+## Approach: Collect candidates per minimum
+
+> For each engineer as the minimum, sort the speeds of all who are at least as efficient.
+
+**Direct solution.** For the efficiency of engineer `i`, everybody with at least this value is allowed. Take the `k` highest speeds among them.
+
+* Time: **O(n² log n)** — a sort per engineer.
+* Space: **O(n)** — the candidates.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/max_team_performance.hpp` | Solution |
+| `tests/max_team_performance_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-fix-the-lowest-efficiency](../v2-fix-the-lowest-efficiency/README.md): Fix the lowest efficiency (`O(n log n)` time, `O(n)` space)

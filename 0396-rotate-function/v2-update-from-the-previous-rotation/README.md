@@ -1,0 +1,64 @@
+# 396. Rotate Function — v2: Update from the previous rotation
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Math &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/rotate-function/)
+
+## Problem
+
+Let `arr_k` be `nums` rotated by `k` positions clockwise, and `F(k) = 0 * arr_k[0] + 1 * arr_k[1] + ... + (n - 1) * arr_k[n - 1]`. Return the largest of `F(0), ..., F(n - 1)`.
+
+**Example**
+```
+[4,3,2,6] → 26   (F = 25, 16, 23, 26)
+[100]     → 0
+```
+
+**Constraints**
+* `1 <= n <= 10^5`
+
+## Approach: Update from the previous rotation
+
+> One rotation raises every factor by 1, except for the last element, whose factor falls to 0.
+
+**Difference between neighbours.** Going from `F(k - 1)` to `F(k)`, all elements get a factor one larger, which adds `sum`. The element that was last had factor `n - 1` and gets 0, so take off `n` times its value: `F(k) = F(k - 1) + sum - n * nums[n - k]`.
+
+* Time: **O(n)** — O(1) per rotation.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/rotate_function.hpp` | Solution |
+| `tests/rotate_function_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-compute-every-rotation](../v1-compute-every-rotation/README.md): Compute every rotation (`O(n²)` time, `O(1)` space)

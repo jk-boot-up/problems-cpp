@@ -1,0 +1,65 @@
+# 1202. Smallest String With Swaps — v1: DFS groups and sorting
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Union Find &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/smallest-string-with-swaps/)
+
+## Problem
+
+`pairs[i] = [a, b]` allows swapping the characters at positions `a` and `b`, any number of times. Return the smallest string (alphabetically) that can be reached.
+
+**Example**
+```
+"dcab", [[0,3],[1,2]]       → "bacd"
+"dcab", [[0,3],[1,2],[0,2]] → "abcd"
+"cba",  [[0,1],[1,2]]       → "abc"
+```
+
+**Constraints**
+* up to `10^5` characters and pairs
+
+## Approach: DFS groups and sorting
+
+> Find each connected group with a graph search, then sort its positions and letters.
+
+**Graph view.** Positions are nodes and pairs are edges. Collect a component, sort its indices and its letters, and match them in order.
+
+* Time: **O(n log n + p)** — sorting all groups.
+* Space: **O(n + p)** — neighbour lists.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/smallest_string_with_swaps.hpp` | Solution |
+| `tests/smallest_string_with_swaps_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-union-positions-sort-each-group](../v2-union-positions-sort-each-group/README.md): Union positions, sort each group (`O(n log n + p · α(n))` time, `O(n)` space)

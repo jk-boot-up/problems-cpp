@@ -1,0 +1,11 @@
+#include "../src/minimum_effort.hpp"
+
+#include "check.hpp"
+
+static MinimumEffort solution;
+
+TEST(examples) {
+    expectEqual(8, solution.minimumEffort({{1, 2}, {2, 4}, {4, 8}}));
+    expectEqual(32, solution.minimumEffort({{1, 3}, {2, 4}, {10, 11}, {10, 12}, {8, 9}}));
+    expectEqual(27, solution.minimumEffort({{1, 7}, {2, 8}, {3, 9}, {4, 10}, {5, 11}, {6, 12}}));
+}

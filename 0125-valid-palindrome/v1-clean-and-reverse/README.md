@@ -1,0 +1,77 @@
+# 125. Valid Palindrome — v1: Clean and reverse
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Two Pointers &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/valid-palindrome/)
+
+## Problem
+
+A phrase is a **palindrome** if, after lower-casing it and removing every non-alphanumeric character, it reads the same
+forward and backward. Return `true` if `s` is a palindrome.
+
+**Example 1**
+```
+Input:  s = "A man, a plan, a canal: Panama"
+Output: true
+```
+
+**Example 2**
+```
+Input:  s = "race a car"
+Output: false
+```
+
+**Example 3**
+```
+Input:  s = " "
+Output: true
+```
+
+**Constraints**
+* `1 <= s.length <= 2 * 10^5`, printable ASCII.
+
+## Approach: Clean and reverse
+
+> Build the text without other characters and compare it with its reverse.
+
+**Direct translation.** Keep only letters and digits in lower case. The rest is a comparison of two strings.
+
+* Time: **O(n)** — three passes.
+* Space: **O(n)** — the cleaned and the reversed text.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/valid_palindrome.hpp` | Solution |
+| `tests/valid_palindrome_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-two-pointers](../v2-two-pointers/README.md): Two pointers (`O(n)` time, `O(1)` space)

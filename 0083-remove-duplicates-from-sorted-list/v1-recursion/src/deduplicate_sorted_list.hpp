@@ -1,0 +1,12 @@
+#pragma once
+
+#include "list_node.hpp"
+
+class DeduplicateSortedList {
+public:
+    ListNode* deleteDuplicates(ListNode* head) {
+        if (head == nullptr || head->next == nullptr) return head;
+        head->next = deleteDuplicates(head->next);
+        return head->val == head->next->val ? head->next : head;
+    }
+};

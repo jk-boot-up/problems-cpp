@@ -1,0 +1,67 @@
+# 2196. Create Binary Tree From Descriptions — v1: Find the root, then search the children
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Binary Tree General &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/create-binary-tree-from-descriptions/)
+
+## Problem
+
+Each `descriptions[i] = [parent, child, isLeft]` says that `child` is the left (1) or right (0) child of `parent`. All values are unique. Build the binary tree and return its root.
+
+**Example**
+```
+[[20,15,1],[20,17,0],[50,20,1],[50,80,0],[80,19,1]] → [50,20,80,15,17,19]
+[[1,2,1],[2,3,0],[3,4,1]]                           → [1,2,null,null,3,4]
+```
+
+**Constraints**
+* up to `10^4` descriptions
+
+## Approach: Find the root, then search the children
+
+> Look for the root first, then find the children of each node by scanning the list.
+
+**Top down.** The root is the parent that is no child. Building a node searches all descriptions for its children and builds them recursively. Without a map, every node costs a scan.
+
+* Time: **O(n²)** — one scan per node.
+* Space: **O(n)** — recursion depth for a chain.
+
+Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/tree_from_descriptions.hpp` | Solution |
+| `src/tree_node.hpp` | Binary tree node |
+| `tests/tree_from_descriptions_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-map-from-value-to-node](../v2-map-from-value-to-node/README.md): Map from value to node (`O(n)` time, `O(n)` space)

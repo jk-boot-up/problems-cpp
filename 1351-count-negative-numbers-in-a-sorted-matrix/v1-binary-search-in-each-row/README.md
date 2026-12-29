@@ -1,0 +1,64 @@
+# 1351. Count Negative Numbers in a Sorted Matrix — v1: Binary search in each row
+
+**Difficulty:** Easy &nbsp;|&nbsp; **Topic:** Matrix &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/)
+
+## Problem
+
+A matrix is sorted in **non-increasing** order along every row and every column. Count its negative numbers.
+
+**Example**
+```
+[[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]] → 8
+[[3,2],[1,0]] → 0
+```
+
+**Constraints**
+* `1 <= m, n <= 100`
+
+## Approach: Binary search in each row
+
+> Find the first negative number of every row.
+
+**Sorted rows.** Every row decreases, so all numbers behind the first negative one are negative, too. This does not use that the columns are sorted as well.
+
+* Time: **O(m · log n)** — one search per row; the chart shows the next larger class.
+* Space: **O(1)**
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/count_negatives.hpp` | Solution |
+| `tests/count_negatives_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-staircase-walk](../v2-staircase-walk/README.md): Staircase walk (`O(m + n)` time, `O(1)` space)

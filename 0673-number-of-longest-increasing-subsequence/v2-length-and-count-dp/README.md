@@ -1,0 +1,66 @@
+# 673. Number of Longest Increasing Subsequence — v2: Length and count DP
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Dynamic Programming &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/number-of-longest-increasing-subsequence/)
+
+## Problem
+
+Return the number of **longest strictly increasing** subsequences of `nums`.
+
+**Example**
+```
+[1,3,5,4,7] → 2   ([1,3,4,7] and [1,3,5,7])
+[2,2,2,2,2] → 5   (each single element)
+```
+
+**Constraints**
+* `1 <= nums.length <= 2000`
+
+## Approach: Length and count DP
+
+> Alongside the LIS length ending at each index, keep how many subsequences achieve it.
+
+**Two arrays.** `len[i]` is the longest increasing subsequence ending at `i`, `cnt[i]` how many reach that length. For each `j < i` with
+`nums[j] < nums[i]`: a longer chain `len[j] + 1 > len[i]` replaces the count with `cnt[j]`; an equal one adds `cnt[j]`. Finally add up the
+counts of all positions whose length is the maximum.
+
+* Time: **O(n²)** — each number is compared with all numbers before it.
+* Space: **O(n)** — a length and a counter per number.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/number_of_lis.hpp` | Solution |
+| `tests/number_of_lis_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-try-all-subsequences](../v1-try-all-subsequences/README.md): Try all subsequences (`O(2ⁿ)` time, `O(n)` space)

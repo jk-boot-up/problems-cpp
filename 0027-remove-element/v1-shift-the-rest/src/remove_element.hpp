@@ -1,0 +1,20 @@
+#pragma once
+
+#include <iterator>
+#include <vector>
+
+class RemoveElement {
+public:
+    int removeElement(std::vector<int>& nums, int val) {
+        int size = std::ssize(nums), i = 0;
+        while (i < size) {
+            if (nums[i] != val) {
+                ++i;
+                continue;
+            }
+            for (int j = i + 1; j < size; ++j) nums[j - 1] = nums[j];
+            --size;
+        }
+        return size;
+    }
+};

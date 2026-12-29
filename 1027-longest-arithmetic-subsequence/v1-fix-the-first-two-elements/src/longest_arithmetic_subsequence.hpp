@@ -1,0 +1,24 @@
+#pragma once
+
+#include <algorithm>
+#include <iterator>
+#include <vector>
+
+class LongestArithmeticSubsequence {
+public:
+    int longestArithSeqLength(const std::vector<int>& nums) {
+        int best = 2;
+        for (int i = 0; i < std::ssize(nums); ++i) {
+            for (int j = i + 1; j < std::ssize(nums); ++j) {
+                int d = nums[j] - nums[i], expected = nums[j] + d, length = 2;
+                for (int k = j + 1; k < std::ssize(nums); ++k) {
+                    if (nums[k] != expected) continue;
+                    expected += d;
+                    ++length;
+                }
+                best = std::max(best, length);
+            }
+        }
+        return best;
+    }
+};

@@ -1,0 +1,66 @@
+# 313. Super Ugly Number — v1: Heap of candidates
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Dynamic Programming &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/super-ugly-number/)
+
+## Problem
+
+A **super ugly number** is a positive integer whose prime factors all appear in the array `primes`. Return the `n`-th super ugly number
+(1 is the first). The answer fits in a 32-bit signed integer.
+
+**Example**
+```
+n = 12, primes = [2,7,13,19] → 32
+   (1,2,4,7,8,13,14,16,19,26,28,32)
+n = 1,  primes = [2,3,5]     → 1
+```
+
+**Constraints**
+* `1 <= n <= 10^5`, `1 <= primes.length <= 100`, primes are distinct and sorted
+
+## Approach: Heap of candidates
+
+> Take the smallest number and add its products with all primes.
+
+**Priority queue.** Every super ugly number is a smaller one times a prime. The same product can be created in several ways, so equal numbers are removed together. Most of the products are never needed. They can exceed 32 bits, so use `long long`.
+
+* Time: **O(n · k · log(n · k))** — `k` products per number, each with a heap operation.
+* Space: **O(n · k)** — the heap.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/super_ugly_number.hpp` | Solution |
+| `tests/super_ugly_number_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v2-one-pointer-per-prime](../v2-one-pointer-per-prime/README.md): One pointer per prime (`O(n · k)` time, `O(n + k)` space)

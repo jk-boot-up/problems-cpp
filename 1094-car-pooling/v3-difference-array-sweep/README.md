@@ -1,0 +1,67 @@
+# 1094. Car Pooling — v3: Difference array sweep
+
+**Difficulty:** Medium &nbsp;|&nbsp; **Topic:** Prefix Sum &nbsp;|&nbsp; [LeetCode](https://leetcode.com/problems/car-pooling/)
+
+## Problem
+
+A car with `capacity` empty seats drives east only. `trips[i] = [passengers, from, to]` picks up passengers at `from` and drops them at
+`to`. Return whether every trip can be served.
+
+**Example**
+```
+trips = [[2,1,5],[3,3,7]], capacity = 4 → false
+trips = [[2,1,5],[3,3,7]], capacity = 5 → true
+```
+
+**Constraints**
+* `1 <= trips.length <= 1000`, `0 <= from < to <= 1000`
+
+## Approach: Difference array sweep
+
+> Record passenger changes at each pick-up and drop-off point, then sweep the road keeping a running load.
+
+**Difference array.** Add `passengers` at `from` and subtract at `to` (they leave before anyone boards there). Sweep positions `0..1000`
+keeping a running sum; if it ever exceeds `capacity`, return `false`.
+
+* Time: **O(n + L)** — `L = 1001` positions.
+* Space: **O(L)** — one entry per position of the road.
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `src/car_pooling.hpp` | Solution |
+| `tests/car_pooling_test.cpp` | Tests |
+| `tests/check.hpp` | Small test framework, no installation needed |
+| `animation/index.html` | Animated walkthrough with spoken narration |
+
+## Build and test
+
+This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
+
+```bash
+make            # builds and runs the tests
+make sanitize   # the same with the address and undefined behaviour sanitizers
+```
+
+Or with CMake:
+
+```bash
+cmake -B build && cmake --build build && ctest --test-dir build --output-on-failure
+```
+
+## Animation
+
+Open [`animation/index.html`](animation/index.html) in a browser. It has three tabs:
+
+* **Problem:** the statement and the key idea.
+* **Walkthrough:** pick a scenario and press **Play**. Each step is animated and read aloud by your browser's speech
+  engine (use the 🔊 *Narration* button to turn the voice on or off; a female voice, Amy when installed, is preferred). Keys: space = play/pause, ← / → = step, 1–9 = scenario.
+* **Complexity:** time and space cost, plotted against the common growth curves, and compared with the other approaches.
+
+Switch between Light, Medium and Dark themes in the header.
+
+## Other approaches
+
+* [v1-count-at-each-boarding](../v1-count-at-each-boarding/README.md): Count at each boarding (`O(n²)` time, `O(1)` space)
+* [v2-heap-of-running-trips](../v2-heap-of-running-trips/README.md): Heap of running trips (`O(n log n)` time, `O(n)` space)
