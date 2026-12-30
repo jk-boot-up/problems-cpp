@@ -25,7 +25,7 @@ head = [4,5,1,9], node = 1 → [4,5,9]
 * Time: **O(n)** — all nodes behind the given one.
 * Space: **O(1)**
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

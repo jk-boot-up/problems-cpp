@@ -24,7 +24,7 @@ Split a linked list into `k` consecutive parts whose lengths differ by at most o
 * Time: **O(n + k)** — two passes over the list.
 * Space: **O(1)** — besides the array of parts.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

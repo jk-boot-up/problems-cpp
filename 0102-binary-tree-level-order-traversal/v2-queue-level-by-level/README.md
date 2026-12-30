@@ -24,7 +24,7 @@ Output: [[3],[9,20],[15,7]]
 * Time: **O(n)** — each node is enqueued once.
 * Space: **O(w)** — the widest level (plus the output).
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

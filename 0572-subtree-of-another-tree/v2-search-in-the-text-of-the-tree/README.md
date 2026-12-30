@@ -25,7 +25,7 @@ root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2] → false
 * Time: **O(n · m)** — worst case of the library search; the texts take O(n + m).
 * Space: **O(n + m)** — both texts.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

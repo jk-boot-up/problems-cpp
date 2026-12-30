@@ -24,7 +24,7 @@ For each node of a linked list, find the value of the first later node with a st
 * Time: **O(n²)** — a falling list is searched to the end each time.
 * Space: **O(1)** — besides the result.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

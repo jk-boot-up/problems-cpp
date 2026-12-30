@@ -82,7 +82,7 @@ public:
         int lo = 1, hi = 0;
         for (int x : nums) hi = std::max(hi, x);
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2, houses = 0;
+            int mid = std::midpoint(lo, hi), houses = 0;
             for (int i = 0; i < std::ssize(nums); ++i) {
                 if (nums[i] > mid) continue;
                 ++houses;

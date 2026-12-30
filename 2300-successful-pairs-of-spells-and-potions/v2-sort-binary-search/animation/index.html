@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;algorithm&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class SuccessfulPairs {
@@ -249,7 +250,7 @@ public:
             long long need = (success + spells[i] - 1) / spells[i];
             int lo = 0, hi = std::ssize(p);
             while (lo &lt; hi) {
-                int mid = lo + (hi - lo) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (p[mid] &lt; need) lo = mid + 1;
                 else hi = mid;
             }

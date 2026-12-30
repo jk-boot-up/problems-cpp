@@ -24,7 +24,7 @@ n = 3 → [[0,0,0]]
 * Time: **O(2^n)** — the number of trees is a Catalan number; each takes constant time thanks to sharing.
 * Space: **O(2^n)** — one root per tree.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

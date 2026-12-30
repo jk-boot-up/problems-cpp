@@ -29,8 +29,6 @@ Rear() 3, isFull() true, deQueue() true, enQueue(4) true, Rear() 4
 * Time: **O(1)** — for every method.
 * Space: **O(k)** — one node per value.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

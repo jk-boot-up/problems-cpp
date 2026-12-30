@@ -78,25 +78,26 @@ there; the greatest depth is the answer.
             code=r"""
 class LongestCommonPrefixOfNumbers {
     struct Node {
-        std::vector<Node*> next = std::vector<Node*>(10);
+        std::array<std::unique_ptr<Node>, 10> next;
     };
 
 public:
     int longestCommonPrefix(const std::vector<int>& arr1, const std::vector<int>& arr2) {
-        Node* root = new Node();
+        Node root;
         for (int x : arr1) {
-            Node* at = root;
+            Node* at = &root;
             for (char c : std::to_string(x)) {
-                if (at->next[c - '0'] == nullptr) at->next[c - '0'] = new Node();
-                at = at->next[c - '0'];
+                std::unique_ptr<Node>& next = at->next[c - '0'];
+                if (next == nullptr) next = std::make_unique<Node>();
+                at = next.get();
             }
         }
         int best = 0;
         for (int y : arr2) {
-            Node* at = root;
+            Node* at = &root;
             int depth = 0;
             for (char c : std::to_string(y)) {
-                at = at->next[c - '0'];
+                at = at->next[c - '0'].get();
                 if (at == nullptr) break;
                 ++depth;
             }

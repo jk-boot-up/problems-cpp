@@ -31,7 +31,7 @@ Output: 0
 * Time: **O(m + n)** — one call per node.
 * Space: **O(m + n)** — the recursion depth.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

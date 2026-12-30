@@ -245,13 +245,13 @@ public:
     ListNode* modifiedList(const std::vector&lt;int&gt;&amp; nums, ListNode* head) {
         MyHashSet&lt;int&gt; remove;
         for (int x : nums) remove.insert(x);
-        ListNode* dummy = new ListNode(0);
-        dummy-&gt;next = head;
-        for (ListNode* node = dummy; node-&gt;next != nullptr;) {
+        ListNode dummy(0);
+        dummy.next = head;
+        for (ListNode* node = &amp;dummy; node-&gt;next != nullptr;) {
             if (remove.contains(node-&gt;next-&gt;val)) node-&gt;next = node-&gt;next-&gt;next;
             else node = node-&gt;next;
         }
-        return dummy-&gt;next;
+        return dummy.next;
     }
 };
 </code></pre></details>

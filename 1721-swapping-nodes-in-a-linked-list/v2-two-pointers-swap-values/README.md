@@ -25,7 +25,7 @@ is the last node; `slow` is now the `k`-th from the end. Swap the two values.
 * Time: **O(n)** — one pass.
 * Space: **O(1)**.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

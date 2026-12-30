@@ -28,8 +28,6 @@ and marks the last node. `search` and `startsWith` walk the same path; `search` 
 * Time: **O(L)** — per operation, L being the word length.
 * Space: **O(total letters)** — at most one node per inserted letter.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

@@ -241,16 +241,16 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 class RemoveZeroSumNodes {
 public:
     ListNode* removeZeroSumSublists(ListNode* head) {
-        ListNode* dummy = new ListNode(0);
-        dummy-&gt;next = head;
-        for (ListNode* before = dummy; before != nullptr; before = before-&gt;next) {
+        ListNode dummy(0);
+        dummy.next = head;
+        for (ListNode* before = &amp;dummy; before != nullptr; before = before-&gt;next) {
             int sum = 0;
             for (ListNode* n = before-&gt;next; n != nullptr; n = n-&gt;next) {
                 sum += n-&gt;val;
                 if (sum == 0) before-&gt;next = n-&gt;next;
             }
         }
-        return dummy-&gt;next;
+        return dummy.next;
     }
 };
 </code></pre></details>

@@ -43,16 +43,16 @@ TEST(examples) {
 class RemoveZeroSumNodes {
 public:
     ListNode* removeZeroSumSublists(ListNode* head) {
-        ListNode* dummy = new ListNode(0);
-        dummy->next = head;
-        for (ListNode* before = dummy; before != nullptr; before = before->next) {
+        ListNode dummy(0);
+        dummy.next = head;
+        for (ListNode* before = &dummy; before != nullptr; before = before->next) {
             int sum = 0;
             for (ListNode* n = before->next; n != nullptr; n = n->next) {
                 sum += n->val;
                 if (sum == 0) before->next = n->next;
             }
         }
-        return dummy->next;
+        return dummy.next;
     }
 };
 """,
@@ -78,14 +78,14 @@ A.scenario('Zero sum at the head', '[1,2,-3,3,1]', () => run([1, 2, -3, 3, 1]));
 class RemoveZeroSumNodes {
 public:
     ListNode* removeZeroSumSublists(ListNode* head) {
-        ListNode* dummy = new ListNode(0);
-        dummy->next = head;
+        ListNode dummy(0);
+        dummy.next = head;
         MyHashMap<int, ListNode*> last;
         int sum = 0;
-        for (ListNode* n = dummy; n != nullptr; n = n->next) last[sum += n->val] = n;
+        for (ListNode* n = &dummy; n != nullptr; n = n->next) last[sum += n->val] = n;
         sum = 0;
-        for (ListNode* n = dummy; n != nullptr; n = n->next) n->next = last.at(sum += n->val)->next;
-        return dummy->next;
+        for (ListNode* n = &dummy; n != nullptr; n = n->next) n->next = last.at(sum += n->val)->next;
+        return dummy.next;
     }
 };
 """,

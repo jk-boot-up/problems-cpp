@@ -1,6 +1,5 @@
 #pragma once
 
-#include <iterator>
 #include <queue>
 #include <utility>
 #include <vector>
@@ -16,7 +15,7 @@ class SortedArrayToBST {
 
 public:
     TreeNode* sortedArrayToBST(const std::vector<int>& nums) {
-        if (std::ssize(nums) == 0) return nullptr;
+        if (nums.empty()) return nullptr;
         TreeNode* root = new TreeNode(0);
         std::queue<Part> queue;
         queue.push(Part{root, 0, static_cast<int>(nums.size()) - 1});

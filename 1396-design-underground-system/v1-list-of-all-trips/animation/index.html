@@ -244,36 +244,30 @@ getAverageTime(&quot;Leyton&quot;,&quot;Waterloo&quot;) → 11.0</code></pre>
 
 class UndergroundSystem {
     struct Trip {
-        int id = 0;
-        int begin = 0;
-        int end = -1;
+        int id;
         std::string from;
+        int begin;
         std::string to;
+        int end = -1;  // still travelling
     };
 
-    std::vector&lt;Trip*&gt; trips;
+    std::vector&lt;Trip&gt; trips;
 
 public:
-    void checkIn(int id, const std::string&amp; stationName, int t) {
-        Trip* trip = new Trip();
-        trip-&gt;id = id;
-        trip-&gt;from = stationName;
-        trip-&gt;begin = t;
-        trips.push_back(trip);
-    }
+    void checkIn(int id, const std::string&amp; stationName, int t) { trips.push_back({id, stationName, t, &quot;&quot;, -1}); }
 
     void checkOut(int id, const std::string&amp; stationName, int t) {
         int i = std::ssize(trips) - 1;
-        while (trips[i]-&gt;id != id) --i;
-        trips[i]-&gt;to = stationName;
-        trips[i]-&gt;end = t;
+        while (trips[i].id != id) --i;
+        trips[i].to = stationName;
+        trips[i].end = t;
     }
 
     double getAverageTime(const std::string&amp; startStation, const std::string&amp; endStation) {
         long long total = 0, count = 0;
-        for (Trip* trip : trips) {
-            if (trip-&gt;end &lt; 0 || trip-&gt;from != startStation || trip-&gt;to != endStation) continue;
-            total += trip-&gt;end - trip-&gt;begin;
+        for (const Trip&amp; trip : trips) {
+            if (trip.end &lt; 0 || trip.from != startStation || trip.to != endStation) continue;
+            total += trip.end - trip.begin;
             ++count;
         }
         return static_cast&lt;double&gt;(total) / count;

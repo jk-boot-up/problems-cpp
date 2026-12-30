@@ -24,7 +24,7 @@ Return a balanced binary search tree with the same values: the depths of the two
 * Time: **O(n)** — each node once per step.
 * Space: **O(n)** — the list of nodes.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

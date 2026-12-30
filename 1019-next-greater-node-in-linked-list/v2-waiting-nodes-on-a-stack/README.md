@@ -24,7 +24,7 @@ For each node of a linked list, find the value of the first later node with a st
 * Time: **O(n)** — each index is pushed and popped at most once.
 * Space: **O(n)** — values and stack.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

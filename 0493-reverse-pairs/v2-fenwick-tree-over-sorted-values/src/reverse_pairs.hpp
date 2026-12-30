@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class ReversePairs {
@@ -23,7 +24,7 @@ private:
     int firstAbove(const std::vector<int>& sorted, long long x) {
         int lo = 0, hi = std::ssize(sorted);
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (sorted[mid] > x) hi = mid;
             else lo = mid + 1;
         }

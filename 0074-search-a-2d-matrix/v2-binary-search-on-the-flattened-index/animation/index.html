@@ -235,6 +235,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class Search2DMatrix {
@@ -242,7 +243,7 @@ public:
     bool searchMatrix(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; matrix, int target) {
         int m = std::ssize(matrix), n = std::ssize(matrix[0]), lo = 0, hi = m * n - 1;
         while (lo &lt;= hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             int v = matrix[mid / n][mid % n];
             if (v == target) return true;
             if (v &lt; target) lo = mid + 1;

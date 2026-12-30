@@ -26,8 +26,6 @@ Output: [[7,null],[13,0],[11,4],[10,2],[1,0]]   (a separate copy)
 * Time: **O(n)** — three linear passes.
 * Space: **O(1)** — apart from the copied nodes themselves.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

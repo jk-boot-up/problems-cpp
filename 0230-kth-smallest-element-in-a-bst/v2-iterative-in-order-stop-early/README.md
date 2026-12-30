@@ -31,7 +31,7 @@ push the left spine of its right child.
 * Time: **O(h + k)** — descend once, then pop k nodes.
 * Space: **O(h)** — the stack.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

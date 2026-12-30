@@ -242,15 +242,15 @@ nums = [1], [1,2,1,2,1,2]   → [2,2,2]</code></pre>
 class DeleteNodesInArray {
 public:
     ListNode* modifiedList(const std::vector&lt;int&gt;&amp; nums, ListNode* head) {
-        ListNode* dummy = new ListNode(0);
-        dummy-&gt;next = head;
-        for (ListNode* node = dummy; node-&gt;next != nullptr;) {
+        ListNode dummy(0);
+        dummy.next = head;
+        for (ListNode* node = &amp;dummy; node-&gt;next != nullptr;) {
             bool found = false;
             for (int x : nums) found |= x == node-&gt;next-&gt;val;
             if (found) node-&gt;next = node-&gt;next-&gt;next;
             else node = node-&gt;next;
         }
-        return dummy-&gt;next;
+        return dummy.next;
     }
 };
 </code></pre></details>

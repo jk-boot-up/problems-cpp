@@ -238,6 +238,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;algorithm&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class CountSmaller {
@@ -257,7 +258,7 @@ private:
     void sort(const std::vector&lt;int&gt;&amp; nums, std::vector&lt;int&gt;&amp; idx, std::vector&lt;int&gt;&amp; buf, std::vector&lt;int&gt;&amp; count,
               int lo, int hi) {
         if (lo &gt;= hi) return;
-        int mid = lo + (hi - lo) / 2;
+        int mid = std::midpoint(lo, hi);
         sort(nums, idx, buf, count, lo, mid);
         sort(nums, idx, buf, count, mid + 1, hi);
         int i = lo, j = mid + 1, k = lo;

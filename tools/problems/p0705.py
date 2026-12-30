@@ -98,10 +98,10 @@ absent and doubles the array once the number of keys exceeds 75% of the bucket c
 class DesignHashSet {
     struct Node {
         int key;
-        Node* next;
+        std::unique_ptr<Node> next;  // every node owns the next one in its bucket
     };
 
-    std::vector<Node*> buckets = std::vector<Node*>(16);
+    std::vector<std::unique_ptr<Node>> buckets{16};
     int size = 0;
 
     static std::size_t index(int key, std::size_t capacity) {
@@ -113,12 +113,12 @@ public:
     void add(int key) {
         if (contains(key)) return;
         std::size_t i = index(key, buckets.size());
-        buckets[i] = new Node{key, buckets[i]};
+        buckets[i].reset(new Node{key, std::move(buckets[i])});
         if (++size > std::ssize(buckets) * 3 / 4) resize();
     }
 
     bool contains(int key) {
-        for (Node* n = buckets[index(key, buckets.size())]; n != nullptr; n = n->next) {
+        for (Node* n = buckets[index(key, buckets.size())].get(); n != nullptr; n = n->next.get()) {
             if (n->key == key) return true;
         }
         return false;
@@ -126,11 +126,9 @@ public:
 
     void remove(int key) {
         // link is the pointer that leads to the current node: a bucket or some node's next
-        for (Node** link = &buckets[index(key, buckets.size())]; *link != nullptr; link = &(*link)->next) {
+        for (std::unique_ptr<Node>* link = &buckets[index(key, buckets.size())]; *link != nullptr; link = &(*link)->next) {
             if ((*link)->key == key) {
-                Node* removed = *link;
-                *link = removed->next;
-                delete removed;
+                *link = std::move((*link)->next);  // frees the removed node
                 --size;
                 return;
             }
@@ -139,15 +137,15 @@ public:
 
 private:
     void resize() {
-        std::vector<Node*> old = buckets;
-        buckets.assign(old.size() * 2, nullptr);
-        for (Node* head : old) {
-            for (Node* n = head; n != nullptr;) {
-                Node* next = n->next;
-                std::size_t i = index(n->key, buckets.size());
-                n->next = buckets[i];
-                buckets[i] = n;
-                n = next;
+        std::vector<std::unique_ptr<Node>> old(buckets.size() * 2);
+        std::swap(old, buckets);
+        for (std::unique_ptr<Node>& head : old) {
+            while (head != nullptr) {
+                std::unique_ptr<Node> n = std::move(head);
+                head = std::move(n->next);
+                std::unique_ptr<Node>& bucket = buckets[index(n->key, buckets.size())];
+                n->next = std::move(bucket);
+                bucket = std::move(n);
             }
         }
     }

@@ -103,7 +103,7 @@ public:
         int n = std::ssize(matrix);
         long long lo = matrix[0][0], hi = matrix[n - 1][n - 1];
         while (lo < hi) {
-            long long mid = lo + (hi - lo) / 2;  // rounds down, also for negative values
+            long long mid = std::midpoint(lo, hi);  // rounds down, also for negative values
             if (countAtMost(matrix, mid) < k) lo = mid + 1;
             else hi = mid;
         }

@@ -28,7 +28,7 @@ list [1,2,3]: getRandom() returns 1, 2 or 3, each with probability 1/3
 * Time: **O(1)** — per call, after O(n) setup.
 * Space: **O(n)** — the copy.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

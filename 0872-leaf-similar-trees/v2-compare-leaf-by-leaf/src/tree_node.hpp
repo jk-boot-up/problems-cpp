@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <memory>
 #include <optional>
 #include <queue>
 #include <vector>
@@ -8,13 +9,21 @@
 /** Marks a missing child in TreeNode::of({1, null, 2}). */
 inline constexpr std::nullopt_t null = std::nullopt;
 
-/** Binary tree node used by the LeetCode tree problems. As on LeetCode, nodes are plain and are not freed. */
+/** Binary tree node used by the LeetCode tree problems. */
 struct TreeNode {
     int val;
     TreeNode* left;
     TreeNode* right;
 
     explicit TreeNode(int v, TreeNode* l = nullptr, TreeNode* r = nullptr) : val(v), left(l), right(r) {}
+
+    // On LeetCode, nobody frees the nodes. Here every node is remembered and freed when the program ends, so the
+    // solutions can follow LeetCode's rules, and a leak check reports only real mistakes.
+    static void* operator new(std::size_t size) {
+        static std::vector<std::unique_ptr<std::byte[]>> nodes;
+        return nodes.emplace_back(std::make_unique<std::byte[]>(size)).get();
+    }
+    static void operator delete(void*) noexcept {}
 
     /** Builds a tree from LeetCode level-order notation, e.g. of({3, 9, 20, null, null, 15, 7}). */
     static TreeNode* of(const std::vector<std::optional<int>>& values) {

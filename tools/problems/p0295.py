@@ -57,7 +57,7 @@ public:
     void addNum(int num) {
         int lo = 0, hi = std::ssize(sorted);
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (sorted[mid] < num) lo = mid + 1;
             else hi = mid;
         }

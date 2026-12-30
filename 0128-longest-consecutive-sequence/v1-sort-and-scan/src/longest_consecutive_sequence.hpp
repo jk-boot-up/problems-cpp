@@ -7,7 +7,7 @@
 class LongestConsecutiveSequence {
 public:
     int longestConsecutive(const std::vector<int>& nums) {
-        if (std::ssize(nums) == 0) return 0;
+        if (nums.empty()) return 0;
         std::vector<int> a = nums;
         std::sort(a.begin(), a.end());
         int best = 1, run = 1;

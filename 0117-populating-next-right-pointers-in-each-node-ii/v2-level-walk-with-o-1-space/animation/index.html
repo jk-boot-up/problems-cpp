@@ -253,8 +253,8 @@ public:
     Node* connect(Node* root) {
         Node* levelStart = root;
         while (levelStart != nullptr) {
-            Node* dummy = new Node(0);
-            Node* tail = dummy;
+            Node dummy(0);
+            Node* tail = &amp;dummy;
             for (Node* n = levelStart; n != nullptr; n = n-&gt;next) {
                 if (n-&gt;left != nullptr) {
                     tail-&gt;next = n-&gt;left;
@@ -265,7 +265,7 @@ public:
                     tail = tail-&gt;next;
                 }
             }
-            levelStart = dummy-&gt;next;
+            levelStart = dummy.next;
         }
         return root;
     }

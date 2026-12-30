@@ -25,7 +25,7 @@ Return `true` if a singly linked list reads the same forward and backward.
 * Time: **O(n)** — one copy and half a comparison.
 * Space: **O(n)** — the array.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

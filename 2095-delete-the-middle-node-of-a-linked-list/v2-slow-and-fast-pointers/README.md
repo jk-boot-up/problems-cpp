@@ -24,7 +24,7 @@ When fast runs out, `slow->next` is the middle: skip it.
 * Time: **O(n)** — one pass.
 * Space: **O(1)** — two pointers.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

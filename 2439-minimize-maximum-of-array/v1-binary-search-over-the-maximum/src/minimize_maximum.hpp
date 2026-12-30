@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class MinimizeMaximum {
@@ -10,7 +11,7 @@ public:
         int lo = 0, hi = 0;
         for (int x : nums) hi = std::max(hi, x);
         while (lo < hi) {
-            int mid = (lo + hi) / 2;
+            int mid = std::midpoint(lo, hi);
             if (possible(nums, mid)) hi = mid;
             else lo = mid + 1;
         }

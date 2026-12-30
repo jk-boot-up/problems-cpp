@@ -243,7 +243,7 @@ class SimpleBankSystem {
     std::vector&lt;long long&gt; balance;
 
 public:
-    explicit SimpleBankSystem(const std::vector&lt;long long&gt;&amp; balance) { this-&gt;balance = balance; }
+    explicit SimpleBankSystem(const std::vector&lt;long long&gt;&amp; balance) : balance(balance) {}
 
     bool transfer(int account1, int account2, long long money) {
         return exists(account2) &amp;&amp; withdraw(account1, money) &amp;&amp; deposit(account2, money);

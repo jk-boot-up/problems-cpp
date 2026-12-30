@@ -33,7 +33,7 @@ the gap between them shrinks by one each step, so they must meet.
 * Time: **O(n)** — fast enters the cycle within n steps and catches slow within one lap.
 * Space: **O(1)** — two pointers.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

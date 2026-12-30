@@ -247,8 +247,8 @@ public:
         std::priority_queue&lt;ListNode*, std::vector&lt;ListNode*&gt;, decltype(heapOrder)&gt; heap(heapOrder);
         for (ListNode* l : lists)
             if (l != nullptr) heap.push(l);
-        ListNode* dummy = new ListNode(0);
-        ListNode* tail = dummy;
+        ListNode dummy(0);
+        ListNode* tail = &amp;dummy;
         while (!heap.empty()) {
             ListNode* n = heap.top();
             heap.pop();
@@ -256,7 +256,7 @@ public:
             tail = n;
             if (n-&gt;next != nullptr) heap.push(n-&gt;next);
         }
-        return dummy-&gt;next;
+        return dummy.next;
     }
 };
 </code></pre></details>

@@ -80,6 +80,7 @@ TEST(perfectTree) {
     expectTrue(n[6] == n[5]->next);
     expectTrue(n[7] == n[6]->next);
     expectTrue(n[7]->next == nullptr);
+    for (PopulatingNextRightPerfect::Node* node : n) delete node;
 }
 ```
 
@@ -90,6 +91,8 @@ This runs the same tests with the address and undefined behaviour sanitizers:
 ```bash
 make sanitize
 ```
+
+On Linux, this also reports memory that is never freed. On macOS, the sanitizers do not check for that.
 
 ## Step 7: Build in another way
 

@@ -236,43 +236,44 @@ search(&quot;pad&quot;) → false; search(&quot;bad&quot;) → true; search(&quo
     <div class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd>–<kbd>9</kbd> pick scenario · <kbd>N</kbd> narration on/off</div>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
+#include &lt;array&gt;
 #include &lt;iterator&gt;
+#include &lt;memory&gt;
 #include &lt;string&gt;
-#include &lt;vector&gt;
 
 class WordDictionary {
     struct Node {
-        std::vector&lt;Node*&gt; children = std::vector&lt;Node*&gt;(26);
+        std::array&lt;std::unique_ptr&lt;Node&gt;, 26&gt; children;
         bool end = false;
     };
 
-    Node* root = new Node();
+    Node root;
 
 public:
     void addWord(const std::string&amp; word) {
-        Node* n = root;
+        Node* n = &amp;root;
         for (char c : word) {
-            int i = c - &#x27;a&#x27;;
-            if (n-&gt;children[i] == nullptr) n-&gt;children[i] = new Node();
-            n = n-&gt;children[i];
+            std::unique_ptr&lt;Node&gt;&amp; child = n-&gt;children[c - &#x27;a&#x27;];
+            if (child == nullptr) child = std::make_unique&lt;Node&gt;();
+            n = child.get();
         }
         n-&gt;end = true;
     }
 
-    bool search(const std::string&amp; word) { return search(word, 0, root); }
+    bool search(const std::string&amp; word) const { return search(word, 0, root); }
 
 private:
-    bool search(const std::string&amp; word, int i, Node* n) {
-        if (i == std::ssize(word)) return n-&gt;end;
+    bool search(const std::string&amp; word, int i, const Node&amp; n) const {
+        if (i == std::ssize(word)) return n.end;
         char c = word[i];
         if (c == &#x27;.&#x27;) {
-            for (Node* child : n-&gt;children) {
-                if (child != nullptr &amp;&amp; search(word, i + 1, child)) return true;
+            for (const std::unique_ptr&lt;Node&gt;&amp; child : n.children) {
+                if (child != nullptr &amp;&amp; search(word, i + 1, *child)) return true;
             }
             return false;
         }
-        Node* child = n-&gt;children[c - &#x27;a&#x27;];
-        return child != nullptr &amp;&amp; search(word, i + 1, child);
+        const std::unique_ptr&lt;Node&gt;&amp; child = n.children[c - &#x27;a&#x27;];
+        return child != nullptr &amp;&amp; search(word, i + 1, *child);
     }
 };
 </code></pre></details>

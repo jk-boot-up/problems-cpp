@@ -236,45 +236,49 @@ Rear() 3, isFull() true, deQueue() true, enQueue(4) true, Rear() 4</code></pre>
     <div class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd>–<kbd>9</kbd> pick scenario · <kbd>N</kbd> narration on/off</div>
     <details class="code card"><summary>C++ solution (v1)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
+#include &lt;memory&gt;
+#include &lt;utility&gt;
+
 class MyCircularQueue {
     struct Node {
-        int value = 0;
-        Node* next = nullptr;
+        int value;
+        std::unique_ptr&lt;Node&gt; next;
 
         explicit Node(int value) : value(value) {}
     };
 
-    int capacity = 0;
-    Node* head = nullptr;
+    int capacity;
+    std::unique_ptr&lt;Node&gt; head;  // every node owns the next one
     Node* tail = nullptr;
     int size = 0;
 
 public:
-    explicit MyCircularQueue(int k) { capacity = k; }
+    explicit MyCircularQueue(int k) : capacity(k) {}
 
     bool enQueue(int value) {
         if (isFull()) return false;
-        Node* node = new Node(value);
-        if (size++ == 0) head = node;
-        else tail-&gt;next = node;
-        tail = node;
+        auto node = std::make_unique&lt;Node&gt;(value);
+        Node* last = node.get();
+        if (size++ == 0) head = std::move(node);
+        else tail-&gt;next = std::move(node);
+        tail = last;
         return true;
     }
 
     bool deQueue() {
         if (isEmpty()) return false;
-        head = head-&gt;next;
+        head = std::move(head-&gt;next);  // frees the old head
         --size;
         return true;
     }
 
-    int Front() { return isEmpty() ? -1 : head-&gt;value; }
+    int Front() const { return isEmpty() ? -1 : head-&gt;value; }
 
-    int Rear() { return isEmpty() ? -1 : tail-&gt;value; }
+    int Rear() const { return isEmpty() ? -1 : tail-&gt;value; }
 
-    bool isEmpty() { return size == 0; }
+    bool isEmpty() const { return size == 0; }
 
-    bool isFull() { return size == capacity; }
+    bool isFull() const { return size == capacity; }
 };
 </code></pre></details>
   </section>

@@ -25,8 +25,6 @@ erase(0) → false, erase(1) → true, search(1) → false
 * Time: **O(n)** — per call.
 * Space: **O(n)** — one link per node.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

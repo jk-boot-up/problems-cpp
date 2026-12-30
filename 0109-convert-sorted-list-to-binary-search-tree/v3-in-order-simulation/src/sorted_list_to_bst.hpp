@@ -1,5 +1,7 @@
 #pragma once
 
+#include <numeric>
+
 #include "list_node.hpp"
 #include "tree_node.hpp"
 
@@ -17,7 +19,7 @@ public:
 private:
     TreeNode* build(int lo, int hi) {
         if (lo > hi) return nullptr;
-        int mid = lo + (hi - lo) / 2;
+        int mid = std::midpoint(lo, hi);
         TreeNode* left = build(lo, mid - 1);
         TreeNode* root = new TreeNode(cur->val);
         cur = cur->next;

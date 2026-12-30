@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <div class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd>–<kbd>9</kbd> pick scenario · <kbd>N</kbd> narration on/off</div>
     <details class="code card"><summary>C++ solution (v3)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
+#include &lt;memory&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 
@@ -244,19 +245,19 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 class RemoveSubFolders {
     struct Node {
-        MyHashMap&lt;std::string, Node*&gt; children;
+        MyHashMap&lt;std::string, std::unique_ptr&lt;Node&gt;&gt; children;
         std::string path;  // empty unless a folder ends here
     };
 
 public:
     std::vector&lt;std::string&gt; removeSubfolders(const std::vector&lt;std::string&gt;&amp; folder) {
-        Node* root = new Node();
+        Node root;
         for (const std::string&amp; f : folder) {
-            Node* at = root;
+            Node* at = &amp;root;
             for (const std::string&amp; name : split(f.substr(1), &#x27;/&#x27;)) {
-                Node*&amp; child = at-&gt;children[name];
-                if (child == nullptr) child = new Node();
-                at = child;
+                std::unique_ptr&lt;Node&gt;&amp; child = at-&gt;children[name];
+                if (child == nullptr) child = std::make_unique&lt;Node&gt;();
+                at = child.get();
             }
             at-&gt;path = f;
         }
@@ -266,12 +267,12 @@ public:
     }
 
 private:
-    void collect(Node* node, std::vector&lt;std::string&gt;&amp; out) {
-        if (!node-&gt;path.empty()) {
-            out.push_back(node-&gt;path);
+    void collect(const Node&amp; node, std::vector&lt;std::string&gt;&amp; out) {
+        if (!node.path.empty()) {
+            out.push_back(node.path);
             return;
         }
-        for (const auto&amp; child : node-&gt;children) collect(child.value, out);
+        for (const auto&amp; child : node.children) collect(*child.value, out);
     }
 };
 </code></pre></details>

@@ -236,6 +236,7 @@ matrix = [[-5]], k = 1 → -5</code></pre>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class KthSmallestInMatrix {
@@ -244,7 +245,7 @@ public:
         int n = std::ssize(matrix);
         long long lo = matrix[0][0], hi = matrix[n - 1][n - 1];
         while (lo &lt; hi) {
-            long long mid = lo + (hi - lo) / 2;  // rounds down, also for negative values
+            long long mid = std::midpoint(lo, hi);  // rounds down, also for negative values
             if (countAtMost(matrix, mid) &lt; k) lo = mid + 1;
             else hi = mid;
         }

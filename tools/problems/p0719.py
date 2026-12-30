@@ -79,7 +79,7 @@ public:
         std::sort(nums.begin(), nums.end());
         int lo = 0, hi = nums.back() - nums[0];
         while (lo < hi) {
-            int limit = (lo + hi) / 2, pairs = 0;
+            int limit = std::midpoint(lo, hi), pairs = 0;
             for (int l = 0, r = 1; r < std::ssize(nums); ++r) {
                 while (nums[r] - nums[l] > limit) ++l;
                 pairs += r - l;

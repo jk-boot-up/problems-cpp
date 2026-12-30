@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <climits>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class MinimumSizeSubarraySum {
@@ -15,7 +16,7 @@ public:
         for (int i = 0; i < n; ++i) {
             int lo = i + 1, hi = n;
             while (lo < hi) {
-                int mid = lo + (hi - lo) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (pre[mid] - pre[i] >= target) hi = mid;
                 else lo = mid + 1;
             }

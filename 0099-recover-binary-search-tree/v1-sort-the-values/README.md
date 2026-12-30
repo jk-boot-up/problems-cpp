@@ -24,7 +24,7 @@ Exactly two nodes of a BST had their values swapped by mistake. Recover the tree
 * Time: **O(n log n)** — sorting; the walk takes O(n).
 * Space: **O(n)** — nodes and values.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

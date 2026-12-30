@@ -1,13 +1,17 @@
 #include "../src/nary_max_depth.hpp"
 
+#include <deque>
 #include <vector>
 
 #include "check.hpp"
 
 static NaryMaxDepth solution;
 
+/* The nodes live here, so nobody has to delete them; a deque never moves its elements. */
+static std::deque<NaryMaxDepth::Node> nodes;
+
 static NaryMaxDepth::Node* n(int v, const std::vector<NaryMaxDepth::Node*>& kids) {
-    return new NaryMaxDepth::Node(v, kids);
+    return &nodes.emplace_back(v, kids);
 }
 
 TEST(examples) {

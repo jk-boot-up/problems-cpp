@@ -1,5 +1,6 @@
 #pragma once
 
+#include <numeric>
 #include <vector>
 
 #include "tree_node.hpp"
@@ -13,7 +14,7 @@ public:
 private:
     TreeNode* build(const std::vector<int>& nums, int lo, int hi) {
         if (lo > hi) return nullptr;
-        int mid = lo + (hi - lo) / 2;
+        int mid = std::midpoint(lo, hi);
         return new TreeNode(nums[mid], build(nums, lo, mid - 1), build(nums, mid + 1, hi));
     }
 };

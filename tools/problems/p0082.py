@@ -52,15 +52,15 @@ public:
     ListNode* deleteDuplicates(ListNode* head) {
         MyHashMap<int, int> count;
         for (ListNode* node = head; node != nullptr; node = node->next) ++count[node->val];
-        ListNode* dummy = new ListNode(0);
-        ListNode* tail = dummy;
+        ListNode dummy(0);
+        ListNode* tail = &dummy;
         for (ListNode* node = head; node != nullptr; node = node->next) {
             if (count.at(node->val) > 1) continue;
             tail->next = node;
             tail = node;
         }
         tail->next = nullptr;
-        return dummy->next;
+        return dummy.next;
     }
 };
 """,
@@ -88,8 +88,8 @@ A.scenario('Repeats at the start', '1→1→1→2→3', () => run([1, 1, 1, 2, 3
 class RemoveDuplicatesListII {
 public:
     ListNode* deleteDuplicates(ListNode* head) {
-        ListNode* dummy = new ListNode(0, head);
-        ListNode* prev = dummy;
+        ListNode dummy(0, head);
+        ListNode* prev = &dummy;
         ListNode* cur = head;
         while (cur != nullptr) {
             if (cur->next != nullptr && cur->next->val == cur->val) {
@@ -101,7 +101,7 @@ public:
                 cur = cur->next;
             }
         }
-        return dummy->next;
+        return dummy.next;
     }
 };
 """,

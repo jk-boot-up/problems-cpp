@@ -30,7 +30,7 @@ Return whether the tree is Even-Odd.
 * Time: **O(n)** — one visit per node.
 * Space: **O(h)** — recursion and one value per level, up to `n`.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

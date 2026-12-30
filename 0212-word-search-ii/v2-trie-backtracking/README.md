@@ -28,8 +28,6 @@ Prune leaf nodes once they are exhausted.
 * Time: **O(m·n·3^L)** — from each cell, a path of length up to L branches into at most 3 new directions per step.
 * Space: **O(total letters)** — the trie (plus O(L) recursion).
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

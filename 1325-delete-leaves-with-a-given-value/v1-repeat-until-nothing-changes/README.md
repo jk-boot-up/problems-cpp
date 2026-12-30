@@ -25,7 +25,7 @@ Delete every leaf whose value is `target`. If deleting leaves turns a parent int
 * Time: **O(n · h)** — one pass per level in the worst case; O(n²) for a chain.
 * Space: **O(h)** — recursion depth, up to `n`.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

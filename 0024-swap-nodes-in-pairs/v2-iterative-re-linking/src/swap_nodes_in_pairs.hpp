@@ -5,8 +5,8 @@
 class SwapNodesInPairs {
 public:
     ListNode* swapPairs(ListNode* head) {
-        ListNode* dummy = new ListNode(0, head);
-        ListNode* prev = dummy;
+        ListNode dummy(0, head);
+        ListNode* prev = &dummy;
         while (prev->next != nullptr && prev->next->next != nullptr) {
             ListNode* a = prev->next;
             ListNode* b = a->next;
@@ -15,6 +15,6 @@ public:
             prev->next = b;
             prev = a;
         }
-        return dummy->next;
+        return dummy.next;
     }
 };

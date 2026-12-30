@@ -100,7 +100,7 @@ public:
 private:
     TreeNode* build(const std::vector<int>& values, int from, int to) {
         if (from > to) return nullptr;
-        int middle = (from + to) / 2;
+        int middle = std::midpoint(from, to);
         TreeNode* root = new TreeNode(values[middle]);
         root->left = build(values, from, middle - 1);
         root->right = build(values, middle + 1, to);
@@ -143,7 +143,7 @@ public:
 private:
     TreeNode* build(int lo, int hi) {
         if (lo > hi) return nullptr;
-        int mid = lo + (hi - lo) / 2;
+        int mid = std::midpoint(lo, hi);
         TreeNode* left = build(lo, mid - 1);
         TreeNode* root = new TreeNode(cur->val);
         cur = cur->next;

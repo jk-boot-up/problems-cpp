@@ -23,7 +23,7 @@ root1 = [1,3,2,5], root2 = [2,1,3,null,4,null,7] → [3,4,5,5,4,null,7]
 * Time: **O(min(n, m))** — only overlapping nodes are visited.
 * Space: **O(h)** — the recursion stack.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

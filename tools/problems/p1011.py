@@ -93,7 +93,7 @@ public:
             hi += w;
         }
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (daysNeeded(weights, mid) <= days) hi = mid;
             else lo = mid + 1;
         }

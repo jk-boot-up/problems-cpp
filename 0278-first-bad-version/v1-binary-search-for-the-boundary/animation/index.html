@@ -237,6 +237,7 @@ n = 1, first bad = 1 → 1</code></pre>
     <details class="code card"><summary>C++ solution (v1)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;functional&gt;
+#include &lt;numeric&gt;
 #include &lt;utility&gt;
 
 class FirstBadVersion {
@@ -248,7 +249,7 @@ public:
     int firstBadVersion(int n) {
         int lo = 1, hi = n;
         while (lo &lt; hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (isBadVersion(mid)) hi = mid;
             else lo = mid + 1;
         }

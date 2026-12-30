@@ -5,8 +5,8 @@
 class RemoveDuplicatesListII {
 public:
     ListNode* deleteDuplicates(ListNode* head) {
-        ListNode* dummy = new ListNode(0, head);
-        ListNode* prev = dummy;
+        ListNode dummy(0, head);
+        ListNode* prev = &dummy;
         ListNode* cur = head;
         while (cur != nullptr) {
             if (cur->next != nullptr && cur->next->val == cur->val) {
@@ -18,6 +18,6 @@ public:
                 cur = cur->next;
             }
         }
-        return dummy->next;
+        return dummy.next;
     }
 };

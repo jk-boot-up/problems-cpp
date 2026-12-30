@@ -1,6 +1,7 @@
 #pragma once
 
 #include <functional>
+#include <numeric>
 #include <utility>
 
 class FirstBadVersion {
@@ -12,7 +13,7 @@ public:
     int firstBadVersion(int n) {
         int lo = 1, hi = n;
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (isBadVersion(mid)) hi = mid;
             else lo = mid + 1;
         }

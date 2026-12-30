@@ -246,15 +246,15 @@ public:
     ListNode* deleteDuplicates(ListNode* head) {
         MyHashMap&lt;int, int&gt; count;
         for (ListNode* node = head; node != nullptr; node = node-&gt;next) ++count[node-&gt;val];
-        ListNode* dummy = new ListNode(0);
-        ListNode* tail = dummy;
+        ListNode dummy(0);
+        ListNode* tail = &amp;dummy;
         for (ListNode* node = head; node != nullptr; node = node-&gt;next) {
             if (count.at(node-&gt;val) &gt; 1) continue;
             tail-&gt;next = node;
             tail = node;
         }
         tail-&gt;next = nullptr;
-        return dummy-&gt;next;
+        return dummy.next;
     }
 };
 </code></pre></details>

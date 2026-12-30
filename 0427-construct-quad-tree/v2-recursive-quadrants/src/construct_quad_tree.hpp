@@ -25,7 +25,9 @@ private:
         Node *bl = build(g, r + h, c, h), *br = build(g, r + h, c + h, h);
         if (tl->isLeaf && tr->isLeaf && bl->isLeaf && br->isLeaf && tl->val == tr->val && tr->val == bl->val &&
             bl->val == br->val) {
-            return new Node{tl->val, true};
+            const bool val = tl->val;
+            for (Node* child : {tl, tr, bl, br}) delete child;  // one leaf replaces the four
+            return new Node{val, true};
         }
         return new Node{true, false, tl, tr, bl, br};
     }

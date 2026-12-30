@@ -24,7 +24,7 @@ The string lists the nodes of a binary tree in preorder; each value has as many 
 * Time: **O(n)** — each character is read once; each node is pushed and popped at most once.
 * Space: **O(h)** — the path, up to the height.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

@@ -242,14 +242,14 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 class RemoveZeroSumNodes {
 public:
     ListNode* removeZeroSumSublists(ListNode* head) {
-        ListNode* dummy = new ListNode(0);
-        dummy-&gt;next = head;
+        ListNode dummy(0);
+        dummy.next = head;
         MyHashMap&lt;int, ListNode*&gt; last;
         int sum = 0;
-        for (ListNode* n = dummy; n != nullptr; n = n-&gt;next) last[sum += n-&gt;val] = n;
+        for (ListNode* n = &amp;dummy; n != nullptr; n = n-&gt;next) last[sum += n-&gt;val] = n;
         sum = 0;
-        for (ListNode* n = dummy; n != nullptr; n = n-&gt;next) n-&gt;next = last.at(sum += n-&gt;val)-&gt;next;
-        return dummy-&gt;next;
+        for (ListNode* n = &amp;dummy; n != nullptr; n = n-&gt;next) n-&gt;next = last.at(sum += n-&gt;val)-&gt;next;
+        return dummy.next;
     }
 };
 </code></pre></details>

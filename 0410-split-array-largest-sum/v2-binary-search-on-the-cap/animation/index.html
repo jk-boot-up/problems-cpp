@@ -237,6 +237,7 @@ nums = [1,4,4],      k = 3 → 4</code></pre>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;algorithm&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class SplitArrayLargestSum {
@@ -248,7 +249,7 @@ public:
             hi += v;
         }
         while (lo &lt; hi) {
-            long long cap = lo + (hi - lo) / 2;
+            long long cap = std::midpoint(lo, hi);
             if (pieces(nums, cap) &lt;= k) hi = cap;
             else lo = cap + 1;
         }

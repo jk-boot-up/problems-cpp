@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class ZeroArrayTwo {
@@ -9,7 +10,7 @@ public:
         int lo = 0, hi = std::ssize(queries);
         if (!enough(nums, queries, hi)) return -1;
         while (lo < hi) {
-            int mid = (lo + hi) / 2;
+            int mid = std::midpoint(lo, hi);
             if (enough(nums, queries, mid)) hi = mid;
             else lo = mid + 1;
         }

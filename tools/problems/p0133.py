@@ -63,10 +63,14 @@ TEST(square) {
         expectEqual(neighborValues(node), neighborValues(copy));
         for (Node* neighbor : copy->neighbors) expectTrue(neighbor == b.at(neighbor->val));
     }
+    for (const auto& [value, node] : a) delete node;
+    for (const auto& [value, node] : b) delete node;
 }
 
 TEST(singleNodeAndEmpty) {
-    expectEqual(1, solution.cloneGraph(new Node(1))->val);
+    const auto original = std::make_unique<Node>(1);
+    const std::unique_ptr<Node> copy(solution.cloneGraph(original.get()));
+    expectEqual(1, copy->val);
     expectTrue(solution.cloneGraph(nullptr) == nullptr);
 }
 """,

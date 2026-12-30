@@ -1,26 +1,24 @@
 #pragma once
 
+#include <memory>
+#include <utility>
+
 class Skiplist {
     struct Node {
-        int val = 0;
-        Node* next = nullptr;
-
-        Node(int val, Node* next) : val(val), next(next) {}
+        int val = -1;
+        std::unique_ptr<Node> next;  // every node owns the next one
     };
 
-    Node* head = new Node(-1, nullptr);
+    Node head;
 
 public:
-    Skiplist() {}
+    Skiplist() = default;
 
-private:
-    Node* before(int num) {
-        Node* at = head;
-        while (at->next != nullptr && at->next->val < num) at = at->next;
-        return at;
+    /** Frees the nodes one by one; the default would recurse once per node, too deep for a long list. */
+    ~Skiplist() {
+        while (head.next != nullptr) head.next = std::move(head.next->next);
     }
 
-public:
     bool search(int target) {
         Node* p = before(target);
         return p->next != nullptr && p->next->val == target;
@@ -28,13 +26,24 @@ public:
 
     void add(int num) {
         Node* p = before(num);
-        p->next = new Node(num, p->next);
+        auto node = std::make_unique<Node>();
+        node->val = num;
+        node->next = std::move(p->next);
+        p->next = std::move(node);
     }
 
     bool erase(int num) {
         Node* p = before(num);
         if (p->next == nullptr || p->next->val != num) return false;
-        p->next = p->next->next;
+        p->next = std::move(p->next->next);  // frees the node in between
         return true;
+    }
+
+private:
+    /** The last node with a value smaller than num. */
+    Node* before(int num) {
+        Node* at = &head;
+        while (at->next != nullptr && at->next->val < num) at = at->next.get();
+        return at;
     }
 };

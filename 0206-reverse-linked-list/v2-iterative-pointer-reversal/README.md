@@ -25,7 +25,7 @@ Reverse a singly linked list and return the new head.
 * Time: **O(n)** — each node once.
 * Space: **O(1)** — three pointers.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

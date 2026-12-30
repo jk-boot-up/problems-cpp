@@ -18,7 +18,7 @@ public:
     int pickIndex() {
         int dart = std::uniform_int_distribution<int>(1, prefix.back())(random), lo = 0, hi = std::ssize(prefix) - 1;
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (prefix[mid] < dart) lo = mid + 1;
             else hi = mid;
         }

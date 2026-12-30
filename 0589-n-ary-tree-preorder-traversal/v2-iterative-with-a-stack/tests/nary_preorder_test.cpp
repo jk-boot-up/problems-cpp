@@ -1,13 +1,17 @@
 #include "../src/nary_preorder.hpp"
 
+#include <deque>
 #include <vector>
 
 #include "check.hpp"
 
 static NaryPreorder solution;
 
+/* The nodes live here, so nobody has to delete them; a deque never moves its elements. */
+static std::deque<NaryPreorder::Node> nodes;
+
 static NaryPreorder::Node* n(int v, const std::vector<NaryPreorder::Node*>& kids) {
-    return new NaryPreorder::Node(v, kids);
+    return &nodes.emplace_back(v, kids);
 }
 
 TEST(examples) {

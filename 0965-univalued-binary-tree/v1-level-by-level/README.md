@@ -24,7 +24,7 @@ Return whether all nodes of a binary tree have the same value.
 * Time: **O(n)** — each node at most once.
 * Space: **O(n)** — the queue.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

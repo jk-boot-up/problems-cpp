@@ -30,7 +30,7 @@ Output: 2
 * Time: **O(n)** — each node is visited once.
 * Space: **O(h)** — the recursion stack, where h is the tree height (O(n) when skewed).
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

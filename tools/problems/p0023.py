@@ -57,8 +57,8 @@ public:
         std::priority_queue<ListNode*, std::vector<ListNode*>, decltype(heapOrder)> heap(heapOrder);
         for (ListNode* l : lists)
             if (l != nullptr) heap.push(l);
-        ListNode* dummy = new ListNode(0);
-        ListNode* tail = dummy;
+        ListNode dummy(0);
+        ListNode* tail = &dummy;
         while (!heap.empty()) {
             ListNode* n = heap.top();
             heap.pop();
@@ -66,7 +66,7 @@ public:
             tail = n;
             if (n->next != nullptr) heap.push(n->next);
         }
-        return dummy->next;
+        return dummy.next;
     }
 };
 """,
@@ -101,7 +101,7 @@ and every node takes part in one merge per round.
 class MergeKSortedLists {
 public:
     ListNode* mergeKLists(const std::vector<ListNode*>& lists) {
-        if (std::ssize(lists) == 0) return nullptr;
+        if (lists.empty()) return nullptr;
         std::vector<ListNode*> a = lists;
         for (int step = 1; step < std::ssize(a); step *= 2) {
             for (int i = 0; i + step < std::ssize(a); i += 2 * step) {
@@ -113,8 +113,8 @@ public:
 
 private:
     static ListNode* merge(ListNode* x, ListNode* y) {
-        ListNode* dummy = new ListNode(0);
-        ListNode* tail = dummy;
+        ListNode dummy(0);
+        ListNode* tail = &dummy;
         while (x != nullptr && y != nullptr) {
             if (x->val <= y->val) {
                 tail->next = x;
@@ -126,7 +126,7 @@ private:
             tail = tail->next;
         }
         tail->next = x != nullptr ? x : y;
-        return dummy->next;
+        return dummy.next;
     }
 };
 """,

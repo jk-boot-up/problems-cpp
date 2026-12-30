@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class SearchRotatedArrayII {
@@ -243,7 +244,7 @@ public:
     bool search(const std::vector&lt;int&gt;&amp; nums, int target) {
         int lo = 0, hi = std::ssize(nums) - 1;
         while (lo &lt;= hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (nums[mid] == target) return true;
             if (nums[lo] == nums[mid] &amp;&amp; nums[mid] == nums[hi]) {
                 ++lo;

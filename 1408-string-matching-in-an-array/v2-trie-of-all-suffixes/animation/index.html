@@ -236,34 +236,36 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <div class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd>–<kbd>9</kbd> pick scenario · <kbd>N</kbd> narration on/off</div>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
+#include &lt;array&gt;
 #include &lt;iterator&gt;
+#include &lt;memory&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 
 class WordsInWords {
     struct Node {
-        std::vector&lt;Node*&gt; next = std::vector&lt;Node*&gt;(26);
+        std::array&lt;std::unique_ptr&lt;Node&gt;, 26&gt; next;
         int visits = 0;
     };
 
 public:
     std::vector&lt;std::string&gt; stringMatching(const std::vector&lt;std::string&gt;&amp; words) {
-        Node* root = new Node();
+        Node root;
         for (const std::string&amp; word : words) {
             for (int from = 0; from &lt; std::ssize(word); ++from) {
-                Node* node = root;
+                Node* node = &amp;root;
                 for (int i = from; i &lt; std::ssize(word); ++i) {
-                    int c = word[i] - &#x27;a&#x27;;
-                    if (node-&gt;next[c] == nullptr) node-&gt;next[c] = new Node();
-                    node = node-&gt;next[c];
+                    std::unique_ptr&lt;Node&gt;&amp; next = node-&gt;next[word[i] - &#x27;a&#x27;];
+                    if (next == nullptr) next = std::make_unique&lt;Node&gt;();
+                    node = next.get();
                     ++node-&gt;visits;
                 }
             }
         }
         std::vector&lt;std::string&gt; out;
         for (const std::string&amp; word : words) {
-            Node* node = root;
-            for (char c : word) node = node-&gt;next[c - &#x27;a&#x27;];
+            Node* node = &amp;root;
+            for (char c : word) node = node-&gt;next[c - &#x27;a&#x27;].get();
             if (node-&gt;visits &gt; 1) out.push_back(word);
         }
         return out;

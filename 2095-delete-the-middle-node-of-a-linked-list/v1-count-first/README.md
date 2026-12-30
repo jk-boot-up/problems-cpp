@@ -23,7 +23,7 @@ Delete the middle node (index `⌊n/2⌋`, 0-based) of a linked list and return 
 * Time: **O(n)** — one and a half passes.
 * Space: **O(1)**
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

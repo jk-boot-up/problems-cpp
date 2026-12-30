@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;cstdlib&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;stack&gt;
 #include &lt;vector&gt;
 
@@ -245,7 +246,7 @@ public:
     int minimumEffortPath(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; heights) {
         int low = 0, high = 1&#x27;000&#x27;000;
         while (low &lt; high) {
-            int limit = (low + high) / 2;
+            int limit = std::midpoint(low, high);
             if (reaches(heights, limit)) high = limit;
             else low = limit + 1;
         }

@@ -236,30 +236,33 @@ Output: [&quot;eat&quot;,&quot;oath&quot;]</code></pre>
     <div class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd>–<kbd>9</kbd> pick scenario · <kbd>N</kbd> narration on/off</div>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
+#include &lt;array&gt;
 #include &lt;iterator&gt;
+#include &lt;memory&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 
 class WordSearchII {
     struct Node {
-        std::vector&lt;Node*&gt; children = std::vector&lt;Node*&gt;(26);
+        std::array&lt;std::unique_ptr&lt;Node&gt;, 26&gt; children;
         std::string word;  // empty unless a word ends here
     };
 
 public:
     std::vector&lt;std::string&gt; findWords(std::vector&lt;std::string&gt; board, const std::vector&lt;std::string&gt;&amp; words) {
-        Node* root = new Node();
+        Node root;
         for (const std::string&amp; w : words) {
-            Node* n = root;
+            Node* n = &amp;root;
             for (char c : w) {
-                if (n-&gt;children[c - &#x27;a&#x27;] == nullptr) n-&gt;children[c - &#x27;a&#x27;] = new Node();
-                n = n-&gt;children[c - &#x27;a&#x27;];
+                std::unique_ptr&lt;Node&gt;&amp; child = n-&gt;children[c - &#x27;a&#x27;];
+                if (child == nullptr) child = std::make_unique&lt;Node&gt;();
+                n = child.get();
             }
             n-&gt;word = w;
         }
         std::vector&lt;std::string&gt; found;
         for (int r = 0; r &lt; std::ssize(board); ++r) {
-            for (int c = 0; c &lt; std::ssize(board[0]); ++c) dfs(board, r, c, root, found);
+            for (int c = 0; c &lt; std::ssize(board[0]); ++c) dfs(board, r, c, &amp;root, found);
         }
         return found;
     }
@@ -269,7 +272,7 @@ private:
         if (r &lt; 0 || c &lt; 0 || r &gt;= std::ssize(board) || c &gt;= std::ssize(board[0])) return;
         char ch = board[r][c];
         if (ch == &#x27;#&#x27; || parent-&gt;children[ch - &#x27;a&#x27;] == nullptr) return;
-        Node* node = parent-&gt;children[ch - &#x27;a&#x27;];
+        Node* node = parent-&gt;children[ch - &#x27;a&#x27;].get();
         if (!node-&gt;word.empty()) {
             found.push_back(node-&gt;word);
             node-&gt;word.clear();

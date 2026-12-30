@@ -1,39 +1,40 @@
 #pragma once
 
+#include <array>
+#include <memory>
 #include <string>
-#include <vector>
 
 class Trie {
     struct Node {
-        std::vector<Node*> children = std::vector<Node*>(26);
+        std::array<std::unique_ptr<Node>, 26> children;
         bool end = false;
     };
 
-    Node* root = new Node();
+    Node root;
 
 public:
     void insert(const std::string& word) {
-        Node* n = root;
+        Node* n = &root;
         for (char c : word) {
-            int i = c - 'a';
-            if (n->children[i] == nullptr) n->children[i] = new Node();
-            n = n->children[i];
+            std::unique_ptr<Node>& child = n->children[c - 'a'];
+            if (child == nullptr) child = std::make_unique<Node>();
+            n = child.get();
         }
         n->end = true;
     }
 
-    bool search(const std::string& word) {
-        Node* n = walk(word);
+    bool search(const std::string& word) const {
+        const Node* n = walk(word);
         return n != nullptr && n->end;
     }
 
-    bool startsWith(const std::string& prefix) { return walk(prefix) != nullptr; }
+    bool startsWith(const std::string& prefix) const { return walk(prefix) != nullptr; }
 
 private:
-    Node* walk(const std::string& s) {
-        Node* n = root;
+    const Node* walk(const std::string& s) const {
+        const Node* n = &root;
         for (char c : s) {
-            n = n->children[c - 'a'];
+            n = n->children[c - 'a'].get();
             if (n == nullptr) return nullptr;
         }
         return n;

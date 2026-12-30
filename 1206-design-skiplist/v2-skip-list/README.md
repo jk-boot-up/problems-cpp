@@ -26,8 +26,6 @@ adding and erasing.
 * Time: **O(log n)** — on average, per call.
 * Space: **O(n)** — two links per node on average.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

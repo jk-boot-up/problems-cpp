@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class SearchRotatedArray {
@@ -8,7 +9,7 @@ public:
     int search(const std::vector<int>& nums, int target) {
         int lo = 0, hi = std::ssize(nums) - 1;
         while (lo <= hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (nums[mid] == target) return mid;
             if (nums[lo] <= nums[mid]) {
                 if (nums[lo] <= target && target < nums[mid]) hi = mid - 1;

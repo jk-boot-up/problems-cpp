@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class KthProduct {
@@ -244,7 +245,7 @@ public:
     long long kthSmallestProduct(const std::vector&lt;int&gt;&amp; nums1, const std::vector&lt;int&gt;&amp; nums2, long long k) {
         long long lo = -10&#x27;000&#x27;000&#x27;000LL, hi = 10&#x27;000&#x27;000&#x27;000LL;
         while (lo &lt; hi) {
-            long long v = lo + (hi - lo) / 2;
+            long long v = std::midpoint(lo, hi);
             if (count(nums1, nums2, v) &gt;= k) hi = v;
             else lo = v + 1;
         }
@@ -257,7 +258,7 @@ private:
         for (long long a : nums1) {
             int lo = 0, hi = std::ssize(nums2);  // first index where &quot;product &lt;= v&quot; changes
             while (lo &lt; hi) {
-                int mid = (lo + hi) / 2;
+                int mid = std::midpoint(lo, hi);
                 if ((a * nums2[mid] &lt;= v) == (a &gt;= 0)) lo = mid + 1;
                 else hi = mid;
             }

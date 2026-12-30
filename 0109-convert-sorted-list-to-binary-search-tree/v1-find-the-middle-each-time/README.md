@@ -23,7 +23,7 @@ Convert a sorted singly linked list into a height-balanced BST.
 * Time: **O(n log n)** — all parts of one level have `n` nodes together, and there are `log n` levels.
 * Space: **O(log n)** — recursion depth.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

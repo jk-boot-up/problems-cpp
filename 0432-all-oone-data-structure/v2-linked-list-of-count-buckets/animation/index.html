@@ -235,8 +235,8 @@ inc(&quot;leet&quot;), getMaxKey() → &quot;hello&quot;, getMinKey() → &quot;
     <div class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd>–<kbd>9</kbd> pick scenario · <kbd>N</kbd> narration on/off</div>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
-#include &lt;climits&gt;
 #include &lt;iterator&gt;
+#include &lt;list&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 
@@ -266,61 +266,62 @@ class AllOne {
     struct Bucket {
         int count;
         KeySet keys;
-        Bucket* prev = nullptr;
-        Bucket* next = nullptr;
 
         explicit Bucket(int count) : count(count) {}
     };
 
-    Bucket* head = new Bucket(0);
-    Bucket* tail = new Bucket(INT_MAX);
-    MyHashMap&lt;std::string, Bucket*&gt; where;
+    using Position = std::list&lt;Bucket&gt;::iterator;
+
+    std::list&lt;Bucket&gt; buckets;  // a doubly linked list, lowest count first; its iterators stay valid while others change
+    MyHashMap&lt;std::string, Position&gt; where;
 
 public:
-    AllOne() {
-        head-&gt;next = tail;
-        tail-&gt;prev = head;
-    }
+    AllOne() = default;
+
+    // The map points into the list, so a copy would point into the original.
+    AllOne(const AllOne&amp;) = delete;
+    AllOne&amp; operator=(const AllOne&amp;) = delete;
 
     void inc(const std::string&amp; key) {
-        Bucket* b = where.getOrDefault(key, head);
-        move(key, b, b-&gt;next-&gt;count == b-&gt;count + 1 ? b-&gt;next : insertAfter(b, b-&gt;count + 1));
+        const Position* found = where.find(key);
+        if (found == nullptr) {
+            if (buckets.empty() || buckets.front().count != 1) buckets.emplace_front(1);
+            place(key, buckets.begin());
+            return;
+        }
+        const Position from = *found;
+        Position to = std::next(from);
+        if (to == buckets.end() || to-&gt;count != from-&gt;count + 1) to = buckets.emplace(to, from-&gt;count + 1);
+        place(key, to);
+        leave(key, from);
     }
 
     void dec(const std::string&amp; key) {
-        Bucket* b = where.at(key);
-        if (b-&gt;count == 1) move(key, b, nullptr);
-        else move(key, b, b-&gt;prev-&gt;count == b-&gt;count - 1 ? b-&gt;prev : insertAfter(b-&gt;prev, b-&gt;count - 1));
-    }
-
-    std::string getMaxKey() { return tail-&gt;prev == head ? &quot;&quot; : tail-&gt;prev-&gt;keys.items.front(); }
-
-    std::string getMinKey() { return head-&gt;next == tail ? &quot;&quot; : head-&gt;next-&gt;keys.items.front(); }
-
-private:
-    void move(const std::string&amp; key, Bucket* from, Bucket* to) {
-        if (to == nullptr) {
+        const Position from = where.at(key);
+        if (from-&gt;count == 1) {
             where.erase(key);
         } else {
-            to-&gt;keys.add(key);
-            where[key] = to;
+            Position to = from;
+            if (from == buckets.begin() || (--to)-&gt;count != from-&gt;count - 1) to = buckets.emplace(from, from-&gt;count - 1);
+            place(key, to);
         }
-        if (from == head) return;
-        from-&gt;keys.remove(key);
-        if (from-&gt;keys.items.empty()) {
-            from-&gt;prev-&gt;next = from-&gt;next;
-            from-&gt;next-&gt;prev = from-&gt;prev;
-            delete from;
-        }
+        leave(key, from);
     }
 
-    Bucket* insertAfter(Bucket* left, int count) {
-        auto* b = new Bucket(count);
-        b-&gt;prev = left;
-        b-&gt;next = left-&gt;next;
-        left-&gt;next-&gt;prev = b;
-        left-&gt;next = b;
-        return b;
+    std::string getMaxKey() { return buckets.empty() ? &quot;&quot; : buckets.back().keys.items.front(); }
+
+    std::string getMinKey() { return buckets.empty() ? &quot;&quot; : buckets.front().keys.items.front(); }
+
+private:
+    void place(const std::string&amp; key, Position bucket) {
+        bucket-&gt;keys.add(key);
+        where[key] = bucket;
+    }
+
+    /** Takes the key out of a bucket, and drops the bucket when it becomes empty. */
+    void leave(const std::string&amp; key, Position bucket) {
+        bucket-&gt;keys.remove(key);
+        if (bucket-&gt;keys.items.empty()) buckets.erase(bucket);
     }
 };
 </code></pre></details>

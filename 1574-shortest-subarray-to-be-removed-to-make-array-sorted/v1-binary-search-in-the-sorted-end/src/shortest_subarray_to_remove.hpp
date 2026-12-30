@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class ShortestSubarrayToRemove {
@@ -13,7 +14,7 @@ public:
         for (int left = 0; left < start && (left == 0 || arr[left - 1] <= arr[left]); ++left) {
             int lo = start, hi = n;
             while (lo < hi) {
-                int mid = (lo + hi) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (arr[mid] >= arr[left]) hi = mid;
                 else lo = mid + 1;
             }

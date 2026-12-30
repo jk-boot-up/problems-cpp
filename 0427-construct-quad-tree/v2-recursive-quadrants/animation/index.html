@@ -260,7 +260,9 @@ private:
         Node *bl = build(g, r + h, c, h), *br = build(g, r + h, c + h, h);
         if (tl-&gt;isLeaf &amp;&amp; tr-&gt;isLeaf &amp;&amp; bl-&gt;isLeaf &amp;&amp; br-&gt;isLeaf &amp;&amp; tl-&gt;val == tr-&gt;val &amp;&amp; tr-&gt;val == bl-&gt;val &amp;&amp;
             bl-&gt;val == br-&gt;val) {
-            return new Node{tl-&gt;val, true};
+            const bool val = tl-&gt;val;
+            for (Node* child : {tl, tr, bl, br}) delete child;  // one leaf replaces the four
+            return new Node{val, true};
         }
         return new Node{true, false, tl, tr, bl, br};
     }

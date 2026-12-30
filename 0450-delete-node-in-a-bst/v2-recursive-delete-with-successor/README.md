@@ -24,7 +24,7 @@ copies the smallest value of its right subtree (the in-order successor) and dele
 * Time: **O(h)** — one walk down, plus one walk to the successor.
 * Space: **O(h)** — the recursion stack.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

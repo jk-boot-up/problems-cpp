@@ -4,6 +4,7 @@
 #include <climits>
 #include <cstdlib>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class AllocateMailboxes {
@@ -22,7 +23,7 @@ private:
         for (int to = from; to < std::ssize(h); ++to) {
             int rest = serve(h, to + 1, k - 1);
             if (rest == INT_MAX) continue;
-            int median = h[(from + to) / 2];
+            int median = h[std::midpoint(from, to)];
             for (int i = from; i <= to; ++i) rest += std::abs(h[i] - median);
             best = std::min(best, rest);
         }

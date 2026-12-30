@@ -24,7 +24,7 @@ Given the head of a sorted linked list, delete duplicates so that each value app
 * Time: **O(n)** — every node once.
 * Space: **O(1)**
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

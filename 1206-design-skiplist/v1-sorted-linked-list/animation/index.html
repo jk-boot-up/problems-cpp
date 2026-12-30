@@ -236,27 +236,25 @@ erase(0) → false, erase(1) → true, search(1) → false</code></pre>
     <div class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd>–<kbd>9</kbd> pick scenario · <kbd>N</kbd> narration on/off</div>
     <details class="code card"><summary>C++ solution (v1)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
+#include &lt;memory&gt;
+#include &lt;utility&gt;
+
 class Skiplist {
     struct Node {
-        int val = 0;
-        Node* next = nullptr;
-
-        Node(int val, Node* next) : val(val), next(next) {}
+        int val = -1;
+        std::unique_ptr&lt;Node&gt; next;  // every node owns the next one
     };
 
-    Node* head = new Node(-1, nullptr);
+    Node head;
 
 public:
-    Skiplist() {}
+    Skiplist() = default;
 
-private:
-    Node* before(int num) {
-        Node* at = head;
-        while (at-&gt;next != nullptr &amp;&amp; at-&gt;next-&gt;val &lt; num) at = at-&gt;next;
-        return at;
+    /** Frees the nodes one by one; the default would recurse once per node, too deep for a long list. */
+    ~Skiplist() {
+        while (head.next != nullptr) head.next = std::move(head.next-&gt;next);
     }
 
-public:
     bool search(int target) {
         Node* p = before(target);
         return p-&gt;next != nullptr &amp;&amp; p-&gt;next-&gt;val == target;
@@ -264,14 +262,25 @@ public:
 
     void add(int num) {
         Node* p = before(num);
-        p-&gt;next = new Node(num, p-&gt;next);
+        auto node = std::make_unique&lt;Node&gt;();
+        node-&gt;val = num;
+        node-&gt;next = std::move(p-&gt;next);
+        p-&gt;next = std::move(node);
     }
 
     bool erase(int num) {
         Node* p = before(num);
         if (p-&gt;next == nullptr || p-&gt;next-&gt;val != num) return false;
-        p-&gt;next = p-&gt;next-&gt;next;
+        p-&gt;next = std::move(p-&gt;next-&gt;next);  // frees the node in between
         return true;
+    }
+
+private:
+    /** The last node with a value smaller than num. */
+    Node* before(int num) {
+        Node* at = &amp;head;
+        while (at-&gt;next != nullptr &amp;&amp; at-&gt;next-&gt;val &lt; num) at = at-&gt;next.get();
+        return at;
     }
 };
 </code></pre></details>

@@ -99,7 +99,7 @@ public:
             int job = order[i - 1], lo = 0, hi = i - 1;
             while (lo < hi) {
                 // count jobs ending at or before this start
-                int mid = lo + (hi - lo) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (ends[mid] <= startTime[job]) lo = mid + 1;
                 else hi = mid;
             }

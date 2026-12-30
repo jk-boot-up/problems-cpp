@@ -87,7 +87,7 @@ private:
     static int lower(const std::vector<int>& nums, long long x) {
         int lo = 0, hi = std::ssize(nums);
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (nums[mid] < x) lo = mid + 1;
             else hi = mid;
         }

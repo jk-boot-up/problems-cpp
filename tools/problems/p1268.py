@@ -97,7 +97,7 @@ public:
             std::string prefix = searchWord.substr(0, len);
             int lo = 0, hi = std::ssize(sorted);
             while (lo < hi) {
-                int mid = lo + (hi - lo) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (sorted[mid].compare(prefix) < 0) lo = mid + 1;
                 else hi = mid;
             }

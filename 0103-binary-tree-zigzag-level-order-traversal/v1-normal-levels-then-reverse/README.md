@@ -24,7 +24,7 @@ Output: [[3],[20,9],[15,7]]
 * Time: **O(n)** — each value is stored once and moved at most once.
 * Space: **O(n)** — recursion depth up to the height; the lists are the result.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

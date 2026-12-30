@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <climits>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class MedianOfTwoSortedArrays {
@@ -12,7 +13,7 @@ public:
         std::vector<int> b = a == nums1 ? nums2 : nums1;
         int m = std::ssize(a), n = std::ssize(b), half = (m + n + 1) / 2, lo = 0, hi = m;
         while (true) {
-            int i = lo + (hi - lo) / 2, j = half - i;
+            int i = std::midpoint(lo, hi), j = half - i;
             int aLeft = i == 0 ? INT_MIN : a[i - 1];
             int aRight = i == m ? INT_MAX : a[i];
             int bLeft = j == 0 ? INT_MIN : b[j - 1];

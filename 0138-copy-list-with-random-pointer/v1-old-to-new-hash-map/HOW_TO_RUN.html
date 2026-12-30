@@ -68,10 +68,13 @@ explorer.exe animation           # Windows (WSL): opens the folder</code></pre>
     expectEqual(spec, describe(copy));
     expectEqual(spec, describe(original));  // the original must be restored
     for (Node *a = original, *b = copy; a != nullptr; a = a-&gt;next, b = b-&gt;next) expectTrue(a != b);
+    freeList(original);
+    freeList(copy);
 }</code></pre>
 <h2>Step 6: Look for memory errors</h2>
 <p>This runs the same tests with the address and undefined behaviour sanitizers:</p>
 <pre class="sh"><code>make sanitize</code></pre>
+<p>On Linux, this also reports memory that is never freed. On macOS, the sanitizers do not check for that.</p>
 <h2>Step 7: Build in another way</h2>
 <p>With CMake 3.20 or newer (<code>brew install cmake</code> or <code>sudo apt install cmake</code>):</p>
 <pre class="sh"><code>cmake -B build

@@ -4,6 +4,7 @@
 #include <climits>
 #include <cstdlib>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class MinCostToEqualize {
@@ -15,7 +16,7 @@ public:
             hi = std::max(hi, x);
         }
         while (lo < hi) {
-            int mid = (lo + hi) / 2;
+            int mid = std::midpoint(lo, hi);
             if (total(nums, cost, mid) > total(nums, cost, mid + 1)) lo = mid + 1;
             else hi = mid;
         }

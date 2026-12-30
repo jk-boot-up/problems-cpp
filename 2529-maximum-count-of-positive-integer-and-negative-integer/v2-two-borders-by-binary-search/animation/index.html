@@ -238,6 +238,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;algorithm&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class PositiveNegativeCount {
@@ -250,7 +251,7 @@ private:
     int firstAtLeast(const std::vector&lt;int&gt;&amp; nums, int target) {
         int lo = 0, hi = std::ssize(nums);
         while (lo &lt; hi) {
-            int mid = (lo + hi) / 2;
+            int mid = std::midpoint(lo, hi);
             if (nums[mid] &gt;= target) hi = mid;
             else lo = mid + 1;
         }

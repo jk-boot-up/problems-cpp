@@ -25,7 +25,7 @@ with `"->"` appended. A `std::string` that is trimmed back after each call avoid
 * Time: **O(n · h)** — each leaf's path has up to `h` values to write.
 * Space: **O(h)** — the recursion and the builder.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

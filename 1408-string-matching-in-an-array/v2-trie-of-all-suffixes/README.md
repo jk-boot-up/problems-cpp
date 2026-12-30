@@ -25,8 +25,6 @@ Return all strings in `words` that are a substring of another word, in any order
 * Time: **O(n · L²)** — `L` is the length of a word; it has `L` suffixes.
 * Space: **O(n · L²)** — the nodes.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

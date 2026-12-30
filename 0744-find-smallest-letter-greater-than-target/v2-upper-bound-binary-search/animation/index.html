@@ -235,6 +235,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;string&gt;
 
 class SmallestLetterGreaterThanTarget {
@@ -242,7 +243,7 @@ public:
     char nextGreatestLetter(const std::string&amp; letters, char target) {
         int lo = 0, hi = std::ssize(letters);
         while (lo &lt; hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (letters[mid] &lt;= target) lo = mid + 1;
             else hi = mid;
         }

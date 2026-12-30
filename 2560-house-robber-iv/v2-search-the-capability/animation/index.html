@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;algorithm&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class HouseRobberFour {
@@ -245,7 +246,7 @@ public:
         int lo = 1, hi = 0;
         for (int x : nums) hi = std::max(hi, x);
         while (lo &lt; hi) {
-            int mid = lo + (hi - lo) / 2, houses = 0;
+            int mid = std::midpoint(lo, hi), houses = 0;
             for (int i = 0; i &lt; std::ssize(nums); ++i) {
                 if (nums[i] &gt; mid) continue;
                 ++houses;

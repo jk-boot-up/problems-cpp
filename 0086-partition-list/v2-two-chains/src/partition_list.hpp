@@ -5,10 +5,10 @@
 class PartitionList {
 public:
     ListNode* partition(ListNode* head, int x) {
-        ListNode* lessHead = new ListNode(0);
-        ListNode* restHead = new ListNode(0);
-        ListNode* less = lessHead;
-        ListNode* rest = restHead;
+        ListNode lessHead(0);
+        ListNode restHead(0);
+        ListNode* less = &lessHead;
+        ListNode* rest = &restHead;
         for (ListNode* n = head; n != nullptr; n = n->next) {
             if (n->val < x) {
                 less->next = n;
@@ -19,7 +19,7 @@ public:
             }
         }
         rest->next = nullptr;
-        less->next = restHead->next;
-        return lessHead->next;
+        less->next = restHead.next;
+        return lessHead.next;
     }
 };

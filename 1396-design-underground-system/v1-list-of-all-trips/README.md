@@ -30,8 +30,6 @@ getAverageTime("Leyton","Waterloo") → 11.0
 * Time: **O(P)** — for `checkOut` and `getAverageTime` with `P` trips so far; O(1) for `checkIn`.
 * Space: **O(P)** — all trips.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

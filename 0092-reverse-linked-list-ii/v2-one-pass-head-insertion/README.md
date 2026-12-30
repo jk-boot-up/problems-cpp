@@ -34,7 +34,7 @@ take the node after `cur` and insert it right after `prev`. Each move pushes one
 * Time: **O(n)** — one walk to `left`, then `right - left` constant-time moves.
 * Space: **O(1)** — a few pointers.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

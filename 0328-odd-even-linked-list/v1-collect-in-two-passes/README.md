@@ -25,7 +25,7 @@ Use O(1) extra space and O(n) time.
 * Time: **O(n)** — three passes.
 * Space: **O(n)** — the list of nodes.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

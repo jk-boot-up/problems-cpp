@@ -24,7 +24,7 @@ root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22
 * Time: **O(n · h)** — one copy of a path per node; `h` is the height.
 * Space: **O(n · h)** — the paths in the queue.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

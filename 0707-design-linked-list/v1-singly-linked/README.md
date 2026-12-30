@@ -24,8 +24,6 @@ get(1) → 2, deleteAtIndex(1), get(1) → 3
 * Time: **O(n)** — per access, also at the tail; O(1) at the head.
 * Space: **O(n)** — the nodes, with one pointer each.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

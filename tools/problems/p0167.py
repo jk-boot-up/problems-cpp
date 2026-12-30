@@ -52,7 +52,7 @@ public:
         for (int i = 0; i < std::ssize(numbers); ++i) {
             int want = target - numbers[i], lo = i + 1, hi = std::ssize(numbers) - 1;
             while (lo <= hi) {
-                int mid = lo + (hi - lo) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (numbers[mid] == want) return {i + 1, mid + 1};
                 if (numbers[mid] < want) lo = mid + 1;
                 else hi = mid - 1;

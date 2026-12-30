@@ -23,7 +23,7 @@ Return the level-order traversal from the **bottom** level up (each level left t
 * Time: **O(n)** — each node once.
 * Space: **O(w)** — the widest level.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

@@ -29,7 +29,7 @@ Advance to `right`.
 * Time: **O(n)** — each edge is walked a constant number of times.
 * Space: **O(1)** — no stack or list.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

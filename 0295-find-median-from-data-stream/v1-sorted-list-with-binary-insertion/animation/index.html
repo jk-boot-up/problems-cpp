@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v1)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class MedianFinder {
@@ -245,7 +246,7 @@ public:
     void addNum(int num) {
         int lo = 0, hi = std::ssize(sorted);
         while (lo &lt; hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (sorted[mid] &lt; num) lo = mid + 1;
             else hi = mid;
         }

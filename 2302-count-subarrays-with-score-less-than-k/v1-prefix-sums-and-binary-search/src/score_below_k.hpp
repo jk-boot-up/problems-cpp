@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class ScoreBelowK {
@@ -12,7 +13,7 @@ public:
             prefix[end] = prefix[end - 1] + nums[end - 1];
             int lo = 0, hi = end;
             while (lo < hi) {
-                int start = (lo + hi) / 2;
+                int start = std::midpoint(lo, hi);
                 if ((prefix[end] - prefix[start]) * (end - start) < k) hi = start;
                 else lo = start + 1;
             }

@@ -240,6 +240,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;algorithm&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class KWeakestRows {
@@ -258,7 +259,7 @@ private:
     int soldiers(const std::vector&lt;int&gt;&amp; row) {
         int lo = 0, hi = std::ssize(row);
         while (lo &lt; hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (row[mid] == 1) lo = mid + 1;
             else hi = mid;
         }

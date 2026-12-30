@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class SingleElementSorted {
@@ -243,7 +244,7 @@ public:
     int singleNonDuplicate(const std::vector&lt;int&gt;&amp; nums) {
         int lo = 0, hi = std::ssize(nums) - 1;
         while (lo &lt; hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (mid % 2 == 1) --mid;
             if (nums[mid] == nums[mid + 1]) lo = mid + 2;
             else hi = mid;

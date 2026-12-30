@@ -23,7 +23,7 @@ Remove the nodes from position `a` to `b` (0-based) of `list1` and put `list2` i
 * Time: **O(n + m)** — walking to `b` and to the end of `list2`.
 * Space: **O(1)**
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

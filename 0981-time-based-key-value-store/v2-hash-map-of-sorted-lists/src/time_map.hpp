@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iterator>
+#include <numeric>
 #include <string>
 #include <vector>
 
@@ -24,7 +25,7 @@ public:
         if (list == nullptr) return "";
         int lo = 0, hi = std::ssize(*list) - 1, found = -1;
         while (lo <= hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if ((*list)[mid].time <= timestamp) {
                 found = mid;
                 lo = mid + 1;

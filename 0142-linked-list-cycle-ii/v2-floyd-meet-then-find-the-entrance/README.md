@@ -28,7 +28,7 @@ the cycle start, exactly when a pointer from the head gets there.
 * Time: **O(n)** — two linear phases.
 * Space: **O(1)** — two pointers.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

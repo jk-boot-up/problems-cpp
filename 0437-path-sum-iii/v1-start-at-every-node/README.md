@@ -23,7 +23,7 @@ root = [10,5,-3,3,2,null,11,3,-2,null,1], targetSum = 8 → 3
 * Time: **O(n · h)** — each node is visited once for each ancestor; O(n²) for a chain.
 * Space: **O(h)** — recursion depth.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

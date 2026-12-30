@@ -9,7 +9,7 @@ public:
     int furthestBuilding(const std::vector<int>& heights, int bricks, int ladders) {
         int lo = 0, hi = std::ssize(heights) - 1;
         while (lo < hi) {
-            int mid = static_cast<int>(static_cast<unsigned>(lo + hi + 1) >> 1);
+            int mid = lo + (hi - lo + 1) / 2;
             if (reachable(heights, mid, bricks, ladders)) lo = mid;
             else hi = mid - 1;
         }

@@ -25,7 +25,7 @@ Change every node's value in a BST to the sum of its original value and all valu
 * Time: **O(n)** — traversal and one pass.
 * Space: **O(n)** — references to all nodes.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

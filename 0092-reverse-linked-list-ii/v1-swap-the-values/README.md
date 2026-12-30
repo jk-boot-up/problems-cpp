@@ -33,7 +33,7 @@ Output: 5
 * Time: **O(n)** — one pass and at most `n / 2` swaps.
 * Space: **O(n)** — the list of nodes.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

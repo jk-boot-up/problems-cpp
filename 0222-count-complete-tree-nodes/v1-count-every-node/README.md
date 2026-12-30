@@ -32,7 +32,7 @@ Output: 0
 * Time: **O(n)** — every node is visited.
 * Space: **O(log n)** — the recursion depth of a complete tree.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

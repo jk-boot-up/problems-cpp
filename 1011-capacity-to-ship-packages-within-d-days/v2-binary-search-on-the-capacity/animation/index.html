@@ -237,6 +237,7 @@ weights = [1,2,3,1,1],            days = 4 → 3</code></pre>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;algorithm&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class ShipWithinDays {
@@ -248,7 +249,7 @@ public:
             hi += w;
         }
         while (lo &lt; hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (daysNeeded(weights, mid) &lt;= days) hi = mid;
             else lo = mid + 1;
         }

@@ -86,6 +86,8 @@ This runs the same tests with the address and undefined behaviour sanitizers:
 make sanitize
 ```
 
+On Linux, this also reports memory that is never freed. On macOS, the sanitizers do not check for that.
+
 ## Step 7: Build in another way
 
 With CMake 3.20 or newer (`brew install cmake` or `sudo apt install cmake`):

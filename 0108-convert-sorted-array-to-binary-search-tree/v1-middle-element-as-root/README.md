@@ -26,7 +26,7 @@ and the right from `mid+1..hi`. Halving keeps the tree balanced.
 * Time: **O(n)** — each element becomes exactly one node.
 * Space: **O(log n)** — the recursion depth.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

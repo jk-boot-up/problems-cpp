@@ -246,11 +246,11 @@ public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
         int length = 0;
         for (ListNode* p = head; p != nullptr; p = p-&gt;next) ++length;
-        ListNode* dummy = new ListNode(0, head);
-        ListNode* prev = dummy;
+        ListNode dummy(0, head);
+        ListNode* prev = &amp;dummy;
         for (int i = 0; i &lt; length - n; ++i) prev = prev-&gt;next;
         prev-&gt;next = prev-&gt;next-&gt;next;
-        return dummy-&gt;next;
+        return dummy.next;
     }
 };
 </code></pre></details>

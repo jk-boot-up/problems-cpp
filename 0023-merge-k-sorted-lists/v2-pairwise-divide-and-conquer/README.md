@@ -25,7 +25,7 @@ and every node takes part in one merge per round.
 * Time: **O(N log k)** — log k rounds, each touching all N nodes.
 * Space: **O(1)** — nodes are re-linked in place.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

@@ -25,7 +25,7 @@ root = [1], target = 1, k = 3 → []
 * Time: **O(n)** — each node is visited at most twice, plus sorting the hits.
 * Space: **O(n)** — recursion depth up to the height.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

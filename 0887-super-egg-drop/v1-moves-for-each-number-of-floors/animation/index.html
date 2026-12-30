@@ -237,6 +237,7 @@ k = 3, n = 14 → 4</code></pre>
     <details class="code card"><summary>C++ solution (v1)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;algorithm&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class SuperEggDrop {
@@ -250,7 +251,7 @@ public:
             for (int f = 1; f &lt;= n; ++f) {
                 int lo = 1, hi = f;  // first floor where breaking is at least as bad
                 while (lo &lt; hi) {
-                    int x = (lo + hi) / 2;
+                    int x = std::midpoint(lo, hi);
                     if (fewer[x - 1] &gt;= moves[f - x]) hi = x;
                     else lo = x + 1;
                 }

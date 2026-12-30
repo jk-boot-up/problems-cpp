@@ -25,7 +25,7 @@ then pop the node.
 * Time: **O(n · h)** — each node is visited once; copying a path costs O(h).
 * Space: **O(h)** — the path and the recursion stack.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

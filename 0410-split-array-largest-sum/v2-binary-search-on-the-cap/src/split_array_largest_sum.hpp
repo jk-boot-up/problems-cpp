@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <numeric>
 #include <vector>
 
 class SplitArrayLargestSum {
@@ -12,7 +13,7 @@ public:
             hi += v;
         }
         while (lo < hi) {
-            long long cap = lo + (hi - lo) / 2;
+            long long cap = std::midpoint(lo, hi);
             if (pieces(nums, cap) <= k) hi = cap;
             else lo = cap + 1;
         }

@@ -20,13 +20,13 @@ public:
         for (Node* n = head; n != nullptr; n = n->next->next) {
             n->next->random = n->random == nullptr ? nullptr : n->random->next;
         }
-        Node* dummy = new Node(0);
-        Node* tail = dummy;
+        Node dummy(0);
+        Node* tail = &dummy;
         for (Node* n = head; n != nullptr; n = n->next) {
             tail->next = n->next;
             tail = tail->next;
             n->next = tail->next;
         }
-        return dummy->next;
+        return dummy.next;
     }
 };

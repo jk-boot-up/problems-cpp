@@ -76,6 +76,8 @@ TEST(deepCopy) {
     expectEqual(spec, describe(copy));
     expectEqual(spec, describe(original));  // the original must be restored
     for (Node *a = original, *b = copy; a != nullptr; a = a->next, b = b->next) expectTrue(a != b);
+    freeList(original);
+    freeList(copy);
 }
 ```
 
@@ -86,6 +88,8 @@ This runs the same tests with the address and undefined behaviour sanitizers:
 ```bash
 make sanitize
 ```
+
+On Linux, this also reports memory that is never freed. On macOS, the sanitizers do not check for that.
 
 ## Step 7: Build in another way
 

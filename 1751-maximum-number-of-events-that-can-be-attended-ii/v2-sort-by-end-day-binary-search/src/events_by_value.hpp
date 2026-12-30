@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <utility>
 #include <vector>
 
@@ -17,7 +18,7 @@ public:
         for (int i = 0; i < n; ++i) {
             int lo = 0, hi = i;
             while (lo < hi) {
-                int mid = (lo + hi) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (e[mid][1] < e[i][0]) lo = mid + 1;
                 else hi = mid;
             }

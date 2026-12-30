@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <numeric>
 #include <vector>
 
 class SellColoredBalls {
@@ -9,7 +10,7 @@ public:
         long long lo = 1, hi = 1;
         for (int x : inventory) hi = std::max(hi, x + 1LL);
         while (lo < hi) {
-            long long mid = (lo + hi) / 2, count = 0;
+            long long mid = std::midpoint(lo, hi), count = 0;
             for (int x : inventory) count += std::max<long long>(0, x - mid + 1);
             if (count <= orders) hi = mid;
             else lo = mid + 1;

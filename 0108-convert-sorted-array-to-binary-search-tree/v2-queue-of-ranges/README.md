@@ -25,7 +25,7 @@ Output: [0,-3,9,-10,null,5]   (one possible answer)
 * Time: **O(n)** — one step per node.
 * Space: **O(n)** — the queue can hold half of all nodes.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

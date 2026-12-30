@@ -27,7 +27,7 @@ attach the result to the tail of the rebuilt list. No recursion, so the extra me
 * Time: **O(n log n)** — log n rounds, each a linear pass.
 * Space: **O(1)** — only a few pointers.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

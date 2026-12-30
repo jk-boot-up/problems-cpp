@@ -15,7 +15,7 @@ public:
     int findLength(const std::vector<int>& nums1, const std::vector<int>& nums2) {
         int lo = 0, hi = std::ssize(nums1.size() < nums2.size() ? nums1 : nums2);
         while (lo < hi) {
-            int length = (lo + hi + 1) / 2;
+            int length = lo + (hi - lo + 1) / 2;
             if (common(nums1, nums2, length)) lo = length;
             else hi = length - 1;
         }

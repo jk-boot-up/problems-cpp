@@ -25,8 +25,6 @@ there; the greatest depth is the answer.
 * Time: **O((m + n) · D)** — `D` is at most 9 digits.
 * Space: **O(m · D)** — the trie nodes.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

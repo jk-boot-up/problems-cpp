@@ -31,7 +31,7 @@ head is the node after it. Break the ring there.
 * Time: **O(n)** — at most two passes.
 * Space: **O(1)** — pointers only.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

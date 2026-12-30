@@ -30,7 +30,7 @@ pushes the left spine of its right child.
 * Time: **O(1)** — amortized per call: each node is pushed and popped once over the whole iteration.
 * Space: **O(h)** — the stack holds at most one root-to-leaf path.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

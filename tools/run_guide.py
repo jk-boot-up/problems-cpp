@@ -101,6 +101,7 @@ def variant_guide(title, problem_dir, version_dir, name, tests, scenarios):
         ("h2", "Step 6: Look for memory errors"),
         ("p", "This runs the same tests with the address and undefined behaviour sanitizers:"),
         ("sh", "make sanitize"),
+        ("p", "On Linux, this also reports memory that is never freed. On macOS, the sanitizers do not check for that."),
     ]
     if slow:
         blocks.append(("p", "For this slow version, it takes more than a minute."))

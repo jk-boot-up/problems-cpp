@@ -244,10 +244,10 @@ public:
     ListNode* sortList(ListNode* head) {
         int length = 0;
         for (ListNode* p = head; p != nullptr; p = p-&gt;next) ++length;
-        ListNode* dummy = new ListNode(0, head);
+        ListNode dummy(0, head);
         for (int size = 1; size &lt; length; size &lt;&lt;= 1) {
-            ListNode* tail = dummy;
-            ListNode* cur = dummy-&gt;next;
+            ListNode* tail = &amp;dummy;
+            ListNode* cur = dummy.next;
             while (cur != nullptr) {
                 ListNode* left = cur;
                 ListNode* right = split(left, size);
@@ -255,7 +255,7 @@ public:
                 tail = merge(left, right, tail);
             }
         }
-        return dummy-&gt;next;
+        return dummy.next;
     }
 
 private:

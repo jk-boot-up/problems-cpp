@@ -8,31 +8,30 @@ class Skiplist {
     static constexpr int LEVELS = 16;
 
     struct Node {
-        int val = 0;
+        int val;
         std::vector<Node*> next;
 
-        Node(int val, int height) : val(val) { next = std::vector<Node*>(height); }
+        Node(int val, int height) : val(val), next(height) {}
     };
 
-    Node* head = new Node(-1, LEVELS);
+    Node head{-1, LEVELS};
     std::mt19937 random{std::random_device{}()};
 
 public:
-    Skiplist() {}
+    Skiplist() = default;
 
-private:
-    /** On every level, the last node with a value smaller than num. */
-    std::vector<Node*> before(int num) {
-        std::vector<Node*> path(LEVELS);
-        Node* at = head;
-        for (int l = LEVELS - 1; l >= 0; --l) {
-            while (at->next[l] != nullptr && at->next[l]->val < num) at = at->next[l];
-            path[l] = at;
+    // Level 0 links every node, so walking it reaches all of them.
+    ~Skiplist() {
+        for (Node* n = head.next[0]; n != nullptr;) {
+            Node* next = n->next[0];
+            delete n;
+            n = next;
         }
-        return path;
     }
 
-public:
+    Skiplist(const Skiplist&) = delete;
+    Skiplist& operator=(const Skiplist&) = delete;
+
     bool search(int target) {
         Node* n = before(target)[0]->next[0];
         return n != nullptr && n->val == target;
@@ -54,6 +53,19 @@ public:
         Node* n = path[0]->next[0];
         if (n == nullptr || n->val != num) return false;
         for (int l = 0; l < std::ssize(n->next); ++l) path[l]->next[l] = n->next[l];
+        delete n;
         return true;
+    }
+
+private:
+    /** On every level, the last node with a value smaller than num. */
+    std::vector<Node*> before(int num) {
+        std::vector<Node*> path(LEVELS);
+        Node* at = &head;
+        for (int l = LEVELS - 1; l >= 0; --l) {
+            while (at->next[l] != nullptr && at->next[l]->val < num) at = at->next[l];
+            path[l] = at;
+        }
+        return path;
     }
 };

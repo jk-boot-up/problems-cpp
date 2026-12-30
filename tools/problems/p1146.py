@@ -109,7 +109,7 @@ public:
         const std::vector<Version>& h = history[index];
         int lo = 0, hi = std::ssize(h) - 1;
         while (lo < hi) {
-            int mid = (lo + hi + 1) / 2;
+            int mid = lo + (hi - lo + 1) / 2;
             if (h[mid].snapId <= snap_id) lo = mid;
             else hi = mid - 1;
         }

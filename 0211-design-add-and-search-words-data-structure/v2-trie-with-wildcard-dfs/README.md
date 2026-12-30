@@ -27,8 +27,6 @@ recursively. Succeed at the end only if the node marks a word end.
 * Time: **O(L)** — per add; search is O(26^d · L) with d dots (here at most 2).
 * Space: **O(total letters)** — the trie nodes.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

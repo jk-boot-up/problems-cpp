@@ -30,7 +30,7 @@ public:
             const std::vector<int>& interval = intervals[order[i]];
             int lo = 0, hi = i;  // number of intervals that end before this one starts
             while (lo < hi) {
-                int mid = (lo + hi) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (intervals[order[mid]][1] < interval[0]) lo = mid + 1;
                 else hi = mid;
             }

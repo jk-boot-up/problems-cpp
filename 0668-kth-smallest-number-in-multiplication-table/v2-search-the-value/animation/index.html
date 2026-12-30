@@ -236,13 +236,14 @@ m = 2, n = 3, k = 6 → 6</code></pre>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;algorithm&gt;
+#include &lt;numeric&gt;
 
 class MultiplicationTable {
 public:
     int findKthNumber(int m, int n, int k) {
         int lo = 1, hi = m * n;
         while (lo &lt; hi) {
-            int v = (lo + hi) / 2, count = 0;
+            int v = std::midpoint(lo, hi), count = 0;
             for (int i = 1; i &lt;= m; ++i) count += std::min(v / i, n);
             if (count &gt;= k) hi = v;
             else lo = v + 1;

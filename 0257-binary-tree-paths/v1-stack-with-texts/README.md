@@ -24,7 +24,7 @@ Return all root-to-leaf paths of a binary tree, in any order, written as `"a->b-
 * Time: **O(n · h)** — one text of length up to `h` per node.
 * Space: **O(n · h)** — the texts on the stack.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

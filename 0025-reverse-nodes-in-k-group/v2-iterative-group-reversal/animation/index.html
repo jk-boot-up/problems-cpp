@@ -244,8 +244,8 @@ Output: 3 → 2 → 1 → 4 → 5</code></pre>
 class ReverseKGroup {
 public:
     ListNode* reverseKGroup(ListNode* head, int k) {
-        ListNode* dummy = new ListNode(0, head);
-        ListNode* groupPrev = dummy;
+        ListNode dummy(0, head);
+        ListNode* groupPrev = &amp;dummy;
         while (true) {
             ListNode* kth = groupPrev;
             for (int i = 0; i &lt; k &amp;&amp; kth != nullptr; ++i) kth = kth-&gt;next;
@@ -263,7 +263,7 @@ public:
             groupPrev-&gt;next = kth;
             groupPrev = oldHead;
         }
-        return dummy-&gt;next;
+        return dummy.next;
     }
 };
 </code></pre></details>

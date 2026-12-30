@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class PositiveNegativeCount {
@@ -14,7 +15,7 @@ private:
     int firstAtLeast(const std::vector<int>& nums, int target) {
         int lo = 0, hi = std::ssize(nums);
         while (lo < hi) {
-            int mid = (lo + hi) / 2;
+            int mid = std::midpoint(lo, hi);
             if (nums[mid] >= target) hi = mid;
             else lo = mid + 1;
         }

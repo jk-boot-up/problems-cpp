@@ -38,6 +38,7 @@ TEST(example) {
     solution.connect(root);
     expectEqual({"1", "2 3", "4 5 7"}, levels(root));
     expectTrue(n7->next == nullptr);
+    for (PopulatingNextRight::Node* n : {n4, n5, n7, root->left, root->right, root}) delete n;
 }
 
 TEST(empty) { expectTrue(solution.connect(nullptr) == nullptr); }

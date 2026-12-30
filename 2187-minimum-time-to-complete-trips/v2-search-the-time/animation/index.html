@@ -237,6 +237,7 @@ time = [2], totalTrips = 1     → 2</code></pre>
 
 #include &lt;algorithm&gt;
 #include &lt;climits&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class MinimumTripTime {
@@ -246,7 +247,7 @@ public:
         for (int t : time) fastest = std::min(fastest, t);
         long long lo = fastest, hi = static_cast&lt;long long&gt;(fastest) * totalTrips;
         while (lo &lt; hi) {
-            long long mid = (lo + hi) / 2, trips = 0;
+            long long mid = std::midpoint(lo, hi), trips = 0;
             for (int t : time) trips += mid / t;
             if (trips &gt;= totalTrips) hi = mid;
             else lo = mid + 1;

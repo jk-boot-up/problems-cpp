@@ -255,8 +255,8 @@ public:
 
 private:
     static ListNode* merge(ListNode* a, ListNode* b) {
-        ListNode* dummy = new ListNode(0);
-        ListNode* tail = dummy;
+        ListNode dummy(0);
+        ListNode* tail = &amp;dummy;
         while (a != nullptr &amp;&amp; b != nullptr) {
             if (a-&gt;val &lt;= b-&gt;val) {
                 tail-&gt;next = a;
@@ -268,7 +268,7 @@ private:
             tail = tail-&gt;next;
         }
         tail-&gt;next = a != nullptr ? a : b;
-        return dummy-&gt;next;
+        return dummy.next;
     }
 };
 </code></pre></details>

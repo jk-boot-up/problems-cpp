@@ -25,7 +25,7 @@ add them at the front. Flip the direction after each level.
 * Time: **O(n)** — each node is processed once.
 * Space: **O(w)** — the widest level.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

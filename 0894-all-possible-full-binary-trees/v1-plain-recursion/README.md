@@ -24,7 +24,7 @@ n = 3 → [[0,0,0]]
 * Time: **O(3^(n/2) + trees)** — repeated calls for equal sizes, plus the trees that are built.
 * Space: **O(2^n)** — the trees.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

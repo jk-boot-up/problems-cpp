@@ -108,7 +108,7 @@ public:
 private:
     void sort(std::vector<int>& a, std::vector<int>& buf, int lo, int hi) {
         if (lo >= hi) return;
-        int mid = lo + (hi - lo) / 2;
+        int mid = std::midpoint(lo, hi);
         sort(a, buf, lo, mid);
         sort(a, buf, mid + 1, hi);
         int i = lo, j = mid + 1, k = lo;

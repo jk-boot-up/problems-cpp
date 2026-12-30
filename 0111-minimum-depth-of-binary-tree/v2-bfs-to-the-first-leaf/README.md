@@ -26,7 +26,7 @@ children).
 * Time: **O(n)** — in the worst case all nodes are visited, but usually far fewer.
 * Space: **O(w)** — the widest level in the queue.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

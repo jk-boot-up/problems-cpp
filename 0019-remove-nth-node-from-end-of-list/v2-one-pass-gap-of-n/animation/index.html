@@ -244,16 +244,16 @@ Output: (empty)</code></pre>
 class RemoveNthFromEnd {
 public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
-        ListNode* dummy = new ListNode(0, head);
-        ListNode* fast = dummy;
-        ListNode* slow = dummy;
+        ListNode dummy(0, head);
+        ListNode* fast = &amp;dummy;
+        ListNode* slow = &amp;dummy;
         for (int i = 0; i &lt;= n; ++i) fast = fast-&gt;next;
         while (fast != nullptr) {
             fast = fast-&gt;next;
             slow = slow-&gt;next;
         }
         slow-&gt;next = slow-&gt;next-&gt;next;
-        return dummy-&gt;next;
+        return dummy.next;
     }
 };
 </code></pre></details>

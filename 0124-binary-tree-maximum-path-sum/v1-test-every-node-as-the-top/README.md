@@ -31,7 +31,7 @@ Output: 42   (15 → 20 → 7)
 * Time: **O(n · h)** — each node is visited once for each of its ancestors; O(n²) for a chain.
 * Space: **O(h)** — recursion depth, `h` is the height.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

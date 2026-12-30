@@ -5,8 +5,8 @@
 class MergeTwoSortedLists {
 public:
     ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
-        ListNode* dummy = new ListNode(0);
-        ListNode* tail = dummy;
+        ListNode dummy(0);
+        ListNode* tail = &dummy;
         while (list1 != nullptr && list2 != nullptr) {
             if (list1->val <= list2->val) {
                 tail->next = list1;
@@ -18,6 +18,6 @@ public:
             tail = tail->next;
         }
         tail->next = list1 != nullptr ? list1 : list2;
-        return dummy->next;
+        return dummy.next;
     }
 };

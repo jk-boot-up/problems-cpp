@@ -25,7 +25,7 @@ Remove every subtree that contains no 1 and return the root (or `null`).
 * Time: **O(n)** — each node once.
 * Space: **O(h)** — recursion depth; O(n) for a chain.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

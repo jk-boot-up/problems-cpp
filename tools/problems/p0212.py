@@ -111,24 +111,25 @@ Prune leaf nodes once they are exhausted.
             code=r"""
 class WordSearchII {
     struct Node {
-        std::vector<Node*> children = std::vector<Node*>(26);
+        std::array<std::unique_ptr<Node>, 26> children;
         std::string word;  // empty unless a word ends here
     };
 
 public:
     std::vector<std::string> findWords(std::vector<std::string> board, const std::vector<std::string>& words) {
-        Node* root = new Node();
+        Node root;
         for (const std::string& w : words) {
-            Node* n = root;
+            Node* n = &root;
             for (char c : w) {
-                if (n->children[c - 'a'] == nullptr) n->children[c - 'a'] = new Node();
-                n = n->children[c - 'a'];
+                std::unique_ptr<Node>& child = n->children[c - 'a'];
+                if (child == nullptr) child = std::make_unique<Node>();
+                n = child.get();
             }
             n->word = w;
         }
         std::vector<std::string> found;
         for (int r = 0; r < std::ssize(board); ++r) {
-            for (int c = 0; c < std::ssize(board[0]); ++c) dfs(board, r, c, root, found);
+            for (int c = 0; c < std::ssize(board[0]); ++c) dfs(board, r, c, &root, found);
         }
         return found;
     }
@@ -138,7 +139,7 @@ private:
         if (r < 0 || c < 0 || r >= std::ssize(board) || c >= std::ssize(board[0])) return;
         char ch = board[r][c];
         if (ch == '#' || parent->children[ch - 'a'] == nullptr) return;
-        Node* node = parent->children[ch - 'a'];
+        Node* node = parent->children[ch - 'a'].get();
         if (!node->word.empty()) {
             found.push_back(node->word);
             node->word.clear();

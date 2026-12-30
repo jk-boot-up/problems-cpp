@@ -247,23 +247,25 @@ class LRUCache {
         int value = 0;
         Node* prev = nullptr;
         Node* next = nullptr;
-
-        Node(int key, int value) : key(key), value(value) {}
     };
 
-    int capacity = 0;
-    MyHashMap&lt;int, Node*&gt; nodes;
-    Node* head = new Node(0, 0);  // sentinels
-    Node* tail = new Node(0, 0);
+    int capacity;
+    MyHashMap&lt;int, Node&gt; nodes;  // owns the nodes; they keep their address for as long as they are in the map
+    Node head;                   // sentinels
+    Node tail;
 
 public:
     explicit LRUCache(int capacity) : capacity(capacity) {
-        head-&gt;next = tail;
-        tail-&gt;prev = head;
+        head.next = &amp;tail;
+        tail.prev = &amp;head;
     }
 
+    // The nodes point to each other, so a copy would point into the original.
+    LRUCache(const LRUCache&amp;) = delete;
+    LRUCache&amp; operator=(const LRUCache&amp;) = delete;
+
     int get(int key) {
-        Node* n = nodes.getOrDefault(key, nullptr);
+        Node* n = nodes.find(key);
         if (n == nullptr) return -1;
         unlink(n);
         addFront(n);
@@ -271,20 +273,22 @@ public:
     }
 
     void put(int key, int value) {
-        Node* n = nodes.getOrDefault(key, nullptr);
+        Node* n = nodes.find(key);
         if (n != nullptr) {
             n-&gt;value = value;
             unlink(n);
             addFront(n);
             return;
         }
-        n = new Node(key, value);
-        nodes[key] = n;
+        n = &amp;nodes[key];
+        n-&gt;key = key;
+        n-&gt;value = value;
         addFront(n);
         if (std::ssize(nodes) &gt; capacity) {
-            Node* lru = tail-&gt;prev;
+            Node* lru = tail.prev;
             unlink(lru);
-            nodes.erase(lru-&gt;key);
+            const int oldest = lru-&gt;key;
+            nodes.erase(oldest);  // frees the node
         }
     }
 
@@ -295,10 +299,10 @@ private:
     }
 
     void addFront(Node* n) {
-        n-&gt;next = head-&gt;next;
-        n-&gt;prev = head;
-        head-&gt;next-&gt;prev = n;
-        head-&gt;next = n;
+        n-&gt;next = head.next;
+        n-&gt;prev = &amp;head;
+        head.next-&gt;prev = n;
+        head.next = n;
     }
 };
 </code></pre></details>

@@ -54,6 +54,7 @@ TEST(example) {
     solution.connect(root);
     expectEqual({"1", "2 3", "4 5 7"}, levels(root));
     expectTrue(n7->next == nullptr);
+    for (PopulatingNextRight::Node* n : {n4, n5, n7, root->left, root->right, root}) delete n;
 }
 
 TEST(empty) { expectTrue(solution.connect(nullptr) == nullptr); }
@@ -144,8 +145,8 @@ public:
     Node* connect(Node* root) {
         Node* levelStart = root;
         while (levelStart != nullptr) {
-            Node* dummy = new Node(0);
-            Node* tail = dummy;
+            Node dummy(0);
+            Node* tail = &dummy;
             for (Node* n = levelStart; n != nullptr; n = n->next) {
                 if (n->left != nullptr) {
                     tail->next = n->left;
@@ -156,7 +157,7 @@ public:
                     tail = tail->next;
                 }
             }
-            levelStart = dummy->next;
+            levelStart = dummy.next;
         }
         return root;
     }

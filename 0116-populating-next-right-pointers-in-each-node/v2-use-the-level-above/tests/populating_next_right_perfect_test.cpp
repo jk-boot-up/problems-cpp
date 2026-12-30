@@ -18,4 +18,5 @@ TEST(perfectTree) {
     expectTrue(n[6] == n[5]->next);
     expectTrue(n[7] == n[6]->next);
     expectTrue(n[7]->next == nullptr);
+    for (PopulatingNextRightPerfect::Node* node : n) delete node;
 }

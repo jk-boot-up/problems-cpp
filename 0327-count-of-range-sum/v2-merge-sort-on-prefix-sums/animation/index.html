@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;algorithm&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class CountRangeSums {
@@ -251,7 +252,7 @@ public:
 private:
     int sort(std::vector&lt;long long&gt;&amp; p, std::vector&lt;long long&gt;&amp; buffer, int from, int to, int lower, int upper) {
         if (to - from &lt; 2) return 0;
-        int mid = (from + to) / 2;
+        int mid = std::midpoint(from, to);
         int count = sort(p, buffer, from, mid, lower, upper) + sort(p, buffer, mid, to, lower, upper);
         for (int i = from, lo = mid, hi = mid; i &lt; mid; ++i) {
             while (lo &lt; to &amp;&amp; p[lo] - p[i] &lt; lower) ++lo;

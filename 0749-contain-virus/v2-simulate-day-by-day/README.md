@@ -24,8 +24,6 @@ Infected cells (1) spread every night to all neighbouring healthy cells (0) unle
 * Time: **O(d · m · n)** — `d` days, at most about `m + n`.
 * Space: **O(m · n)** — marks and lists of cells.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

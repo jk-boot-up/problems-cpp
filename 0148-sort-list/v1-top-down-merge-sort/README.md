@@ -26,7 +26,7 @@ Output: 1 → 2 → 3 → 4
 * Time: **O(n log n)** — log n levels of linear merging.
 * Space: **O(log n)** — the recursion stack.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

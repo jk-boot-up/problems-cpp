@@ -26,7 +26,12 @@ Each problem has its own folder, `NNNN-slug/`, with a README holding the stateme
 * Solutions do not use `std::unordered_map` or `std::unordered_set`; they use the hand-written `MyHashMap` and `MyHashSet`.
 * No undefined behaviour: arithmetic that can overflow uses `long long` or unsigned numbers, and the tests pass under the address and
   undefined behaviour sanitizers (`make sanitize`).
-* List and tree nodes are plain pointers, as on LeetCode, and are not freed.
+* **No memory leaks.** A class that creates nodes owns them, with `std::unique_ptr`, a container or a destructor, and helper nodes are local
+  variables. `ListNode` and `TreeNode` are plain pointers, as on LeetCode; the helper frees them when the program ends.
+  On Linux, `make sanitize` fails when memory leaks.
+* The code follows modern C++ practice rather than another language: standard containers and algorithms, `std::midpoint` for the middle of
+  two numbers, parameters by `const` reference, and no copies that are not needed.
+* READMEs of projects with the hand-written hash table show how to use `std::unordered_map` in an interview instead.
 * Tests cover the examples from the statement and edge cases. All variants of a problem pass the same tests.
 
 ### Complexity

@@ -236,6 +236,7 @@ arr = [1,2,3,4],    k = 2 → 6</code></pre>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class KthMissingPositive {
@@ -243,7 +244,7 @@ public:
     int findKthPositive(const std::vector&lt;int&gt;&amp; arr, int k) {
         int lo = 0, hi = std::ssize(arr);
         while (lo &lt; hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (arr[mid] - mid - 1 &lt; k) lo = mid + 1;
             else hi = mid;
         }

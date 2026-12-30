@@ -29,7 +29,7 @@ next() → 3, next() → 7, hasNext() → true, next() → 9, next() → 15, nex
 * Time: **O(1)** — per call after an O(n) constructor.
 * Space: **O(n)** — the full list of values.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

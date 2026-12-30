@@ -23,7 +23,7 @@ root = [4,2,7,1,3], val = 2 → [2,1,3],   val = 5 → null
 * Time: **O(h)** — one root-to-node path.
 * Space: **O(1)** — iterative.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

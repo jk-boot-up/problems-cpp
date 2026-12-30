@@ -24,7 +24,7 @@ Remove one edge of a binary tree. Return the largest product of the sums of both
 * Time: **O(n²)** — in a chain, all sums together take quadratic time; O(n log n) in a balanced tree.
 * Space: **O(n)** — recursion depth in the worst case.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

@@ -30,7 +30,7 @@ Output: 3
 * Time: **O(n)** — the whole tree is traversed even for small k.
 * Space: **O(n)** — the list.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

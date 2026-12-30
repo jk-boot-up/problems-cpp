@@ -61,7 +61,7 @@ private:
     int soldiers(const std::vector<int>& row) {
         int lo = 0, hi = std::ssize(row);
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (row[mid] == 1) lo = mid + 1;
             else hi = mid;
         }

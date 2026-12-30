@@ -24,7 +24,7 @@ pointer exactly to the middle value; create the root from it, advance, then buil
 * Time: **O(n)** — each list node becomes one tree node.
 * Space: **O(log n)** — the recursion depth of a balanced tree.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

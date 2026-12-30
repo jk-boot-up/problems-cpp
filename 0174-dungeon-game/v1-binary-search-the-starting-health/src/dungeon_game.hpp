@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class DungeonGame {
@@ -9,7 +10,7 @@ public:
     int calculateMinimumHP(const std::vector<std::vector<int>>& dungeon) {
         int lo = 1, hi = 1000 * (std::ssize(dungeon) + std::ssize(dungeon[0])) + 1;
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (survives(dungeon, mid)) hi = mid;
             else lo = mid + 1;
         }

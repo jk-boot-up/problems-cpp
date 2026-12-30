@@ -23,7 +23,7 @@ Sort a linked list using insertion sort and return its head.
 * Time: **O(n²)** — up to `i` moves for the value at `i`.
 * Space: **O(n)** — the values.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

@@ -78,6 +78,7 @@ TEST(example) {
     solution.connect(root);
     expectEqual({"1", "2 3", "4 5 7"}, levels(root));
     expectTrue(n7->next == nullptr);
+    for (PopulatingNextRight::Node* n : {n4, n5, n7, root->left, root->right, root}) delete n;
 }
 ```
 
@@ -88,6 +89,8 @@ This runs the same tests with the address and undefined behaviour sanitizers:
 ```bash
 make sanitize
 ```
+
+On Linux, this also reports memory that is never freed. On macOS, the sanitizers do not check for that.
 
 ## Step 7: Build in another way
 

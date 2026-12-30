@@ -23,7 +23,7 @@ Swap every two adjacent nodes of a linked list and return its head. Change the l
 * Time: **O(n)** — one call per pair.
 * Space: **O(n)** — recursion depth `n / 2`.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

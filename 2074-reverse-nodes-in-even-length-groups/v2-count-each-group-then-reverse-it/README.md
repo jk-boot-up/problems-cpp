@@ -25,7 +25,7 @@ The nodes are divided into groups of 1, 2, 3, … nodes; the last group may be i
 * Time: **O(n)** — each node is counted once and moved once.
 * Space: **O(1)**
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

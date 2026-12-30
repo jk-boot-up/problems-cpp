@@ -29,7 +29,7 @@ B: 5 → 6 → 1 ↗          → the node with value 8
 * Time: **O(m + n)** — each pointer walks both lists once.
 * Space: **O(1)** — two pointers.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

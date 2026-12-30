@@ -26,8 +26,6 @@ Output: an internal node with four leaves 0, 1, 1, 0
 * Time: **O(n² log n)** — each of the `log n` levels reads up to `n²` cells.
 * Space: **O(log n)** — recursion depth, besides the tree.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

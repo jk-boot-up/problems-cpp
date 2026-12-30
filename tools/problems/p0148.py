@@ -68,8 +68,8 @@ public:
 
 private:
     static ListNode* merge(ListNode* a, ListNode* b) {
-        ListNode* dummy = new ListNode(0);
-        ListNode* tail = dummy;
+        ListNode dummy(0);
+        ListNode* tail = &dummy;
         while (a != nullptr && b != nullptr) {
             if (a->val <= b->val) {
                 tail->next = a;
@@ -81,7 +81,7 @@ private:
             tail = tail->next;
         }
         tail->next = a != nullptr ? a : b;
-        return dummy->next;
+        return dummy.next;
     }
 };
 """,
@@ -119,10 +119,10 @@ public:
     ListNode* sortList(ListNode* head) {
         int length = 0;
         for (ListNode* p = head; p != nullptr; p = p->next) ++length;
-        ListNode* dummy = new ListNode(0, head);
+        ListNode dummy(0, head);
         for (int size = 1; size < length; size <<= 1) {
-            ListNode* tail = dummy;
-            ListNode* cur = dummy->next;
+            ListNode* tail = &dummy;
+            ListNode* cur = dummy.next;
             while (cur != nullptr) {
                 ListNode* left = cur;
                 ListNode* right = split(left, size);
@@ -130,7 +130,7 @@ public:
                 tail = merge(left, right, tail);
             }
         }
-        return dummy->next;
+        return dummy.next;
     }
 
 private:

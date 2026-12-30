@@ -9,7 +9,7 @@ public:
         int val = 0;
         std::vector<Node*> children;
 
-        Node(int val, const std::vector<Node*>& children) : val(val) { this->children = children; }
+        Node(int val, const std::vector<Node*>& children) : val(val), children(children) {}
     };
 
     int maxDepth(Node* root) {

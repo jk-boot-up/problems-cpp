@@ -46,6 +46,10 @@ static std::vector<std::vector<int>> describe(const Node* head) {
     return out;
 }
 
+static void freeList(Node* head) {
+    while (head != nullptr) delete std::exchange(head, head->next);
+}
+
 TEST(deepCopy) {
     const std::vector<std::vector<int>> spec = {{7, -1}, {13, 0}, {11, 4}, {10, 2}, {1, 0}};
     Node* original = build(spec);
@@ -53,6 +57,8 @@ TEST(deepCopy) {
     expectEqual(spec, describe(copy));
     expectEqual(spec, describe(original));  // the original must be restored
     for (Node *a = original, *b = copy; a != nullptr; a = a->next, b = b->next) expectTrue(a != b);
+    freeList(original);
+    freeList(copy);
 }
 
 TEST(empty) { expectTrue(solution.copyRandomList(nullptr) == nullptr); }
@@ -134,14 +140,14 @@ public:
         for (Node* n = head; n != nullptr; n = n->next->next) {
             n->next->random = n->random == nullptr ? nullptr : n->random->next;
         }
-        Node* dummy = new Node(0);
-        Node* tail = dummy;
+        Node dummy(0);
+        Node* tail = &dummy;
         for (Node* n = head; n != nullptr; n = n->next) {
             tail->next = n->next;
             tail = tail->next;
             n->next = tail->next;
         }
-        return dummy->next;
+        return dummy.next;
     }
 };
 """,

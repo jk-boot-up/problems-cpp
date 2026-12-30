@@ -24,7 +24,7 @@ Return the sum of all **left leaves**: leaves that are the left child of their p
 * Time: **O(n)** — every node once.
 * Space: **O(h)** — the stack holds at most one waiting node per level, up to `n`.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

@@ -21,11 +21,14 @@ A doubly linked list may have child lists, which may have children too. Bring al
     test=r"""
 static FlattenMultilevelList solution;
 
+/* The nodes live here, so nobody has to delete them; a deque never moves its elements. */
+static std::deque<FlattenMultilevelList::Node> nodes;
+
 static FlattenMultilevelList::Node* list(const std::vector<int>& values) {
     FlattenMultilevelList::Node* head = nullptr;
     FlattenMultilevelList::Node* last = nullptr;
     for (int v : values) {
-        FlattenMultilevelList::Node* n = new FlattenMultilevelList::Node(v);
+        FlattenMultilevelList::Node* n = &nodes.emplace_back(v);
         n->prev = last;
         if (last == nullptr) head = n;
         else last->next = n;

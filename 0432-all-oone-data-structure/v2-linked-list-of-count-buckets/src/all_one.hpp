@@ -1,7 +1,7 @@
 #pragma once
 
-#include <climits>
 #include <iterator>
+#include <list>
 #include <string>
 #include <vector>
 
@@ -31,60 +31,61 @@ class AllOne {
     struct Bucket {
         int count;
         KeySet keys;
-        Bucket* prev = nullptr;
-        Bucket* next = nullptr;
 
         explicit Bucket(int count) : count(count) {}
     };
 
-    Bucket* head = new Bucket(0);
-    Bucket* tail = new Bucket(INT_MAX);
-    MyHashMap<std::string, Bucket*> where;
+    using Position = std::list<Bucket>::iterator;
+
+    std::list<Bucket> buckets;  // a doubly linked list, lowest count first; its iterators stay valid while others change
+    MyHashMap<std::string, Position> where;
 
 public:
-    AllOne() {
-        head->next = tail;
-        tail->prev = head;
-    }
+    AllOne() = default;
+
+    // The map points into the list, so a copy would point into the original.
+    AllOne(const AllOne&) = delete;
+    AllOne& operator=(const AllOne&) = delete;
 
     void inc(const std::string& key) {
-        Bucket* b = where.getOrDefault(key, head);
-        move(key, b, b->next->count == b->count + 1 ? b->next : insertAfter(b, b->count + 1));
+        const Position* found = where.find(key);
+        if (found == nullptr) {
+            if (buckets.empty() || buckets.front().count != 1) buckets.emplace_front(1);
+            place(key, buckets.begin());
+            return;
+        }
+        const Position from = *found;
+        Position to = std::next(from);
+        if (to == buckets.end() || to->count != from->count + 1) to = buckets.emplace(to, from->count + 1);
+        place(key, to);
+        leave(key, from);
     }
 
     void dec(const std::string& key) {
-        Bucket* b = where.at(key);
-        if (b->count == 1) move(key, b, nullptr);
-        else move(key, b, b->prev->count == b->count - 1 ? b->prev : insertAfter(b->prev, b->count - 1));
-    }
-
-    std::string getMaxKey() { return tail->prev == head ? "" : tail->prev->keys.items.front(); }
-
-    std::string getMinKey() { return head->next == tail ? "" : head->next->keys.items.front(); }
-
-private:
-    void move(const std::string& key, Bucket* from, Bucket* to) {
-        if (to == nullptr) {
+        const Position from = where.at(key);
+        if (from->count == 1) {
             where.erase(key);
         } else {
-            to->keys.add(key);
-            where[key] = to;
+            Position to = from;
+            if (from == buckets.begin() || (--to)->count != from->count - 1) to = buckets.emplace(from, from->count - 1);
+            place(key, to);
         }
-        if (from == head) return;
-        from->keys.remove(key);
-        if (from->keys.items.empty()) {
-            from->prev->next = from->next;
-            from->next->prev = from->prev;
-            delete from;
-        }
+        leave(key, from);
     }
 
-    Bucket* insertAfter(Bucket* left, int count) {
-        auto* b = new Bucket(count);
-        b->prev = left;
-        b->next = left->next;
-        left->next->prev = b;
-        left->next = b;
-        return b;
+    std::string getMaxKey() { return buckets.empty() ? "" : buckets.back().keys.items.front(); }
+
+    std::string getMinKey() { return buckets.empty() ? "" : buckets.front().keys.items.front(); }
+
+private:
+    void place(const std::string& key, Position bucket) {
+        bucket->keys.add(key);
+        where[key] = bucket;
+    }
+
+    /** Takes the key out of a bucket, and drops the bucket when it becomes empty. */
+    void leave(const std::string& key, Position bucket) {
+        bucket->keys.remove(key);
+        if (bucket->keys.items.empty()) buckets.erase(bucket);
     }
 };

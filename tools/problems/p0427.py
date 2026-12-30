@@ -23,7 +23,7 @@ Output: an internal node with four leaves 0, 1, 1, 0
     test=r"""
 static ConstructQuadTree solution;
 
-/** Serializes like LeetCode: [isLeaf, val] per node in level order. */
+/** Serializes like LeetCode: [isLeaf, val] per node in level order. Frees the tree on the way. */
 static std::vector<std::string> serialize(ConstructQuadTree::Node* root) {
     std::vector<std::string> out;
     std::queue<ConstructQuadTree::Node*> queue;
@@ -32,9 +32,11 @@ static std::vector<std::string> serialize(ConstructQuadTree::Node* root) {
         ConstructQuadTree::Node* n = queue.front();
         queue.pop();
         out.push_back(n->isLeaf ? (n->val ? "[1,1]" : "[1,0]") : "[0,*]");
-        if (n->isLeaf) continue;
-        for (ConstructQuadTree::Node* child : {n->topLeft, n->topRight, n->bottomLeft, n->bottomRight})
-            queue.push(child);
+        if (!n->isLeaf) {
+            for (ConstructQuadTree::Node* child : {n->topLeft, n->topRight, n->bottomLeft, n->bottomRight})
+                queue.push(child);
+        }
+        delete n;
     }
     return out;
 }
@@ -137,7 +139,9 @@ private:
         Node *bl = build(g, r + h, c, h), *br = build(g, r + h, c + h, h);
         if (tl->isLeaf && tr->isLeaf && bl->isLeaf && br->isLeaf && tl->val == tr->val && tr->val == bl->val &&
             bl->val == br->val) {
-            return new Node{tl->val, true};
+            const bool val = tl->val;
+            for (Node* child : {tl, tr, bl, br}) delete child;  // one leaf replaces the four
+            return new Node{val, true};
         }
         return new Node{true, false, tl, tr, bl, br};
     }

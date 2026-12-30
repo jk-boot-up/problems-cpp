@@ -242,10 +242,10 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 class BalanceTree {
 public:
     TreeNode* balanceBST(TreeNode* root) {
-        TreeNode* top = new TreeNode(0);
-        top-&gt;right = root;
+        TreeNode top(0);
+        top.right = root;
         int size = 0;
-        for (TreeNode* tail = top; tail-&gt;right != nullptr;) {
+        for (TreeNode* tail = &amp;top; tail-&gt;right != nullptr;) {
             TreeNode* node = tail-&gt;right;
             TreeNode* left = node-&gt;left;
             if (left == nullptr) {
@@ -258,9 +258,9 @@ public:
             }
         }
         int full = static_cast&lt;int&gt;(std::bit_floor(static_cast&lt;unsigned&gt;(size + 1))) - 1;  // largest perfect tree
-        fold(top, size - full);
-        for (int count = full / 2; count &gt; 0; count /= 2) fold(top, count);
-        return top-&gt;right;
+        fold(&amp;top, size - full);
+        for (int count = full / 2; count &gt; 0; count /= 2) fold(&amp;top, count);
+        return top.right;
     }
 
 private:

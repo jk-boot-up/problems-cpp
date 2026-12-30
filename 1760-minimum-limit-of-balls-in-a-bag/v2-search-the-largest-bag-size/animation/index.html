@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;algorithm&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class MinimumBagLimit {
@@ -244,7 +245,7 @@ public:
         int lo = 1, hi = 1;
         for (int x : nums) hi = std::max(hi, x);
         while (lo &lt; hi) {
-            int limit = lo + (hi - lo) / 2;
+            int limit = std::midpoint(lo, hi);
             long long operations = 0;
             for (int x : nums) operations += (x - 1) / limit;
             if (operations &lt;= maxOperations) hi = limit;

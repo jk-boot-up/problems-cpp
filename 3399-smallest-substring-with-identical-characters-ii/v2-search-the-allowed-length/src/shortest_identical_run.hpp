@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <string>
 
 class ShortestIdenticalRun {
@@ -13,7 +14,7 @@ public:
         if (std::min(odd, n - odd) <= numOps) return 1;
         int lo = 2, hi = n;
         while (lo < hi) {
-            int length = (lo + hi) / 2;
+            int length = std::midpoint(lo, hi);
             if (flips(s, length) <= numOps) hi = length;
             else lo = length + 1;
         }

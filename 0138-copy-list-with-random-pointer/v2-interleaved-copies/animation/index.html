@@ -255,14 +255,14 @@ public:
         for (Node* n = head; n != nullptr; n = n-&gt;next-&gt;next) {
             n-&gt;next-&gt;random = n-&gt;random == nullptr ? nullptr : n-&gt;random-&gt;next;
         }
-        Node* dummy = new Node(0);
-        Node* tail = dummy;
+        Node dummy(0);
+        Node* tail = &amp;dummy;
         for (Node* n = head; n != nullptr; n = n-&gt;next) {
             tail-&gt;next = n-&gt;next;
             tail = tail-&gt;next;
             n-&gt;next = tail-&gt;next;
         }
-        return dummy-&gt;next;
+        return dummy.next;
     }
 };
 </code></pre></details>

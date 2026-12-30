@@ -28,8 +28,6 @@ children to a chain for the next level, using a `dummy` head and a `tail` pointe
 * Time: **O(n)** — each node is visited once.
 * Space: **O(1)** — a dummy node and two pointers.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

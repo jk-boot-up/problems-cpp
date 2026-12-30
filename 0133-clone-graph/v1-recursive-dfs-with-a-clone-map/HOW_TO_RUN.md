@@ -88,6 +88,8 @@ TEST(square) {
         expectEqual(neighborValues(node), neighborValues(copy));
         for (Node* neighbor : copy->neighbors) expectTrue(neighbor == b.at(neighbor->val));
     }
+    for (const auto& [value, node] : a) delete node;
+    for (const auto& [value, node] : b) delete node;
 }
 ```
 
@@ -98,6 +100,8 @@ This runs the same tests with the address and undefined behaviour sanitizers:
 ```bash
 make sanitize
 ```
+
+On Linux, this also reports memory that is never freed. On macOS, the sanitizers do not check for that.
 
 ## Step 7: Build in another way
 

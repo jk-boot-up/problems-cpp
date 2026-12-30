@@ -23,7 +23,7 @@ root = [5,3,6,2,4,null,7], k = 9 → true,   k = 28 → false
 * Time: **O(n · h)** — one search per node; O(n log n) in a balanced tree, O(n²) for a chain.
 * Space: **O(h)** — recursion depth, up to `n`.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

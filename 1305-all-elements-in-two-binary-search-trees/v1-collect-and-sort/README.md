@@ -24,7 +24,7 @@ root1 = [1,null,8], root2 = [8,1]  → [1,1,8,8]
 * Time: **O(n log n)** — for `n` nodes in both trees together.
 * Space: **O(n)** — the list.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

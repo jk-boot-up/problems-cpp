@@ -236,6 +236,7 @@ nums = [44,22,33,11,1], threshold = 5 → 44</code></pre>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;algorithm&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class SmallestDivisor {
@@ -244,7 +245,7 @@ public:
         int lo = 1, hi = 1;
         for (int v : nums) hi = std::max(hi, v);
         while (lo &lt; hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             long long sum = 0;
             for (int v : nums) sum += (v + mid - 1) / mid;
             if (sum &lt;= threshold) hi = mid;

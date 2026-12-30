@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;utility&gt;
 #include &lt;vector&gt;
 
@@ -256,7 +257,7 @@ public:
     int findInMountainArray(int target, const MountainArray&amp; mountainArr) {
         int lo = 0, hi = mountainArr.length() - 1;
         while (lo &lt; hi) {
-            int mid = (lo + hi) / 2;
+            int mid = std::midpoint(lo, hi);
             if (mountainArr.get(mid) &lt; mountainArr.get(mid + 1)) lo = mid + 1;
             else hi = mid;
         }
@@ -267,7 +268,7 @@ public:
 private:
     int search(const MountainArray&amp; a, int target, int lo, int hi, bool rising) {
         while (lo &lt;= hi) {
-            int mid = (lo + hi) / 2, value = a.get(mid);
+            int mid = std::midpoint(lo, hi), value = a.get(mid);
             if (value == target) return mid;
             if ((value &lt; target) == rising) lo = mid + 1;
             else hi = mid - 1;

@@ -32,7 +32,7 @@ either list has nodes or a carry remains. A dummy head keeps the code simple.
 * Time: **O(max(m, n))** — one step per digit.
 * Space: **O(1)** — apart from the output list.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

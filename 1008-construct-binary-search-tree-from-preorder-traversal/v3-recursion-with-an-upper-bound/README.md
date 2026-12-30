@@ -24,7 +24,7 @@ Build the binary search tree that has the given preorder traversal (root, left s
 * Time: **O(n)** — each value becomes a node once.
 * Space: **O(n)** — recursion depth for a chain.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

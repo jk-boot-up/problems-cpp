@@ -244,31 +244,30 @@ class Skiplist {
     static constexpr int LEVELS = 16;
 
     struct Node {
-        int val = 0;
+        int val;
         std::vector&lt;Node*&gt; next;
 
-        Node(int val, int height) : val(val) { next = std::vector&lt;Node*&gt;(height); }
+        Node(int val, int height) : val(val), next(height) {}
     };
 
-    Node* head = new Node(-1, LEVELS);
+    Node head{-1, LEVELS};
     std::mt19937 random{std::random_device{}()};
 
 public:
-    Skiplist() {}
+    Skiplist() = default;
 
-private:
-    /** On every level, the last node with a value smaller than num. */
-    std::vector&lt;Node*&gt; before(int num) {
-        std::vector&lt;Node*&gt; path(LEVELS);
-        Node* at = head;
-        for (int l = LEVELS - 1; l &gt;= 0; --l) {
-            while (at-&gt;next[l] != nullptr &amp;&amp; at-&gt;next[l]-&gt;val &lt; num) at = at-&gt;next[l];
-            path[l] = at;
+    // Level 0 links every node, so walking it reaches all of them.
+    ~Skiplist() {
+        for (Node* n = head.next[0]; n != nullptr;) {
+            Node* next = n-&gt;next[0];
+            delete n;
+            n = next;
         }
-        return path;
     }
 
-public:
+    Skiplist(const Skiplist&amp;) = delete;
+    Skiplist&amp; operator=(const Skiplist&amp;) = delete;
+
     bool search(int target) {
         Node* n = before(target)[0]-&gt;next[0];
         return n != nullptr &amp;&amp; n-&gt;val == target;
@@ -290,7 +289,20 @@ public:
         Node* n = path[0]-&gt;next[0];
         if (n == nullptr || n-&gt;val != num) return false;
         for (int l = 0; l &lt; std::ssize(n-&gt;next); ++l) path[l]-&gt;next[l] = n-&gt;next[l];
+        delete n;
         return true;
+    }
+
+private:
+    /** On every level, the last node with a value smaller than num. */
+    std::vector&lt;Node*&gt; before(int num) {
+        std::vector&lt;Node*&gt; path(LEVELS);
+        Node* at = &amp;head;
+        for (int l = LEVELS - 1; l &gt;= 0; --l) {
+            while (at-&gt;next[l] != nullptr &amp;&amp; at-&gt;next[l]-&gt;val &lt; num) at = at-&gt;next[l];
+            path[l] = at;
+        }
+        return path;
     }
 };
 </code></pre></details>

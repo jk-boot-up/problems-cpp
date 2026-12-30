@@ -87,37 +87,37 @@ recursively. Succeed at the end only if the node marks a word end.
             code=r"""
 class WordDictionary {
     struct Node {
-        std::vector<Node*> children = std::vector<Node*>(26);
+        std::array<std::unique_ptr<Node>, 26> children;
         bool end = false;
     };
 
-    Node* root = new Node();
+    Node root;
 
 public:
     void addWord(const std::string& word) {
-        Node* n = root;
+        Node* n = &root;
         for (char c : word) {
-            int i = c - 'a';
-            if (n->children[i] == nullptr) n->children[i] = new Node();
-            n = n->children[i];
+            std::unique_ptr<Node>& child = n->children[c - 'a'];
+            if (child == nullptr) child = std::make_unique<Node>();
+            n = child.get();
         }
         n->end = true;
     }
 
-    bool search(const std::string& word) { return search(word, 0, root); }
+    bool search(const std::string& word) const { return search(word, 0, root); }
 
 private:
-    bool search(const std::string& word, int i, Node* n) {
-        if (i == std::ssize(word)) return n->end;
+    bool search(const std::string& word, int i, const Node& n) const {
+        if (i == std::ssize(word)) return n.end;
         char c = word[i];
         if (c == '.') {
-            for (Node* child : n->children) {
-                if (child != nullptr && search(word, i + 1, child)) return true;
+            for (const std::unique_ptr<Node>& child : n.children) {
+                if (child != nullptr && search(word, i + 1, *child)) return true;
             }
             return false;
         }
-        Node* child = n->children[c - 'a'];
-        return child != nullptr && search(word, i + 1, child);
+        const std::unique_ptr<Node>& child = n.children[c - 'a'];
+        return child != nullptr && search(word, i + 1, *child);
     }
 };
 """,

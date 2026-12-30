@@ -87,6 +87,8 @@ This runs the same tests with the address and undefined behaviour sanitizers:
 make sanitize
 ```
 
+On Linux, this also reports memory that is never freed. On macOS, the sanitizers do not check for that.
+
 For this slow version, it takes more than a minute.
 
 ## Step 7: Build in another way

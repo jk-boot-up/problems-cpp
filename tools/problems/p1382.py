@@ -58,10 +58,10 @@ TEST(examples) {
 class BalanceTree {
 public:
     TreeNode* balanceBST(TreeNode* root) {
-        TreeNode* top = new TreeNode(0);
-        top->right = root;
+        TreeNode top(0);
+        top.right = root;
         int size = 0;
-        for (TreeNode* tail = top; tail->right != nullptr;) {
+        for (TreeNode* tail = &top; tail->right != nullptr;) {
             TreeNode* node = tail->right;
             TreeNode* left = node->left;
             if (left == nullptr) {
@@ -74,9 +74,9 @@ public:
             }
         }
         int full = static_cast<int>(std::bit_floor(static_cast<unsigned>(size + 1))) - 1;  // largest perfect tree
-        fold(top, size - full);
-        for (int count = full / 2; count > 0; count /= 2) fold(top, count);
-        return top->right;
+        fold(&top, size - full);
+        for (int count = full / 2; count > 0; count /= 2) fold(&top, count);
+        return top.right;
     }
 
 private:
@@ -131,7 +131,7 @@ private:
 
     TreeNode* build(const std::vector<TreeNode*>& sorted, int from, int to) {
         if (from > to) return nullptr;
-        int mid = (from + to) / 2;
+        int mid = std::midpoint(from, to);
         TreeNode* root = sorted[mid];
         root->left = build(sorted, from, mid - 1);
         root->right = build(sorted, mid + 1, to);

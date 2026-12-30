@@ -24,7 +24,7 @@ Return the largest value in each row of a binary tree, from top to bottom.
 * Time: **O(n)** — one visit per node.
 * Space: **O(h)** — recursion depth, up to `n`, besides the result.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

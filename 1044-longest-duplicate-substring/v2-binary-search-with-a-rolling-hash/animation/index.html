@@ -249,7 +249,7 @@ public:
     std::string longestDupSubstring(const std::string&amp; s) {
         int lo = 0, hi = std::ssize(s) - 1, start = 0;
         while (lo &lt; hi) {
-            int length = (lo + hi + 1) / 2, at = duplicate(s, length);
+            int length = lo + (hi - lo + 1) / 2, at = duplicate(s, length);
             if (at &lt; 0) {
                 hi = length - 1;
             } else {

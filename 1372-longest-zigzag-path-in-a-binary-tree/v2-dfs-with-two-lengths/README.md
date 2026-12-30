@@ -25,7 +25,7 @@ must go right). Going left continues `rightLen + 1` and resets the other to 0; g
 * Time: **O(n)** — each node once.
 * Space: **O(h)** — the recursion stack.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

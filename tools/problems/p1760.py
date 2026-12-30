@@ -83,7 +83,7 @@ public:
         int lo = 1, hi = 1;
         for (int x : nums) hi = std::max(hi, x);
         while (lo < hi) {
-            int limit = lo + (hi - lo) / 2;
+            int limit = std::midpoint(lo, hi);
             long long operations = 0;
             for (int x : nums) operations += (x - 1) / limit;
             if (operations <= maxOperations) hi = limit;

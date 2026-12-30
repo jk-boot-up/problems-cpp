@@ -8,10 +8,10 @@ public:
     ListNode* sortList(ListNode* head) {
         int length = 0;
         for (ListNode* p = head; p != nullptr; p = p->next) ++length;
-        ListNode* dummy = new ListNode(0, head);
+        ListNode dummy(0, head);
         for (int size = 1; size < length; size <<= 1) {
-            ListNode* tail = dummy;
-            ListNode* cur = dummy->next;
+            ListNode* tail = &dummy;
+            ListNode* cur = dummy.next;
             while (cur != nullptr) {
                 ListNode* left = cur;
                 ListNode* right = split(left, size);
@@ -19,7 +19,7 @@ public:
                 tail = merge(left, right, tail);
             }
         }
-        return dummy->next;
+        return dummy.next;
     }
 
 private:

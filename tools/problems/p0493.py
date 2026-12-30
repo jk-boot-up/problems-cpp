@@ -89,7 +89,7 @@ private:
     int firstAbove(const std::vector<int>& sorted, long long x) {
         int lo = 0, hi = std::ssize(sorted);
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (sorted[mid] > x) hi = mid;
             else lo = mid + 1;
         }
@@ -133,7 +133,7 @@ public:
 private:
     int sort(std::vector<int>& a, std::vector<int>& buffer, int from, int to) {
         if (to - from < 2) return 0;
-        int mid = from + (to - from) / 2;
+        int mid = std::midpoint(from, to);
         int pairs = sort(a, buffer, from, mid) + sort(a, buffer, mid, to);
         for (int i = from, j = mid; i < mid; ++i) {
             while (j < to && a[i] > 2LL * a[j]) ++j;

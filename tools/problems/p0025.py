@@ -88,8 +88,8 @@ the next group. Move `groupPrev` to that tail.
 class ReverseKGroup {
 public:
     ListNode* reverseKGroup(ListNode* head, int k) {
-        ListNode* dummy = new ListNode(0, head);
-        ListNode* groupPrev = dummy;
+        ListNode dummy(0, head);
+        ListNode* groupPrev = &dummy;
         while (true) {
             ListNode* kth = groupPrev;
             for (int i = 0; i < k && kth != nullptr; ++i) kth = kth->next;
@@ -107,7 +107,7 @@ public:
             groupPrev->next = kth;
             groupPrev = oldHead;
         }
-        return dummy->next;
+        return dummy.next;
     }
 };
 """,

@@ -46,7 +46,7 @@ public:
     int minimumEffortPath(const std::vector<std::vector<int>>& heights) {
         int low = 0, high = 1'000'000;
         while (low < high) {
-            int limit = (low + high) / 2;
+            int limit = std::midpoint(low, high);
             if (reaches(heights, limit)) high = limit;
             else low = limit + 1;
         }

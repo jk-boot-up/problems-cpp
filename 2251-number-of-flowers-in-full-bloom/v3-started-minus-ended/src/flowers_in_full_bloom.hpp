@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class FlowersInFullBloom {
@@ -26,7 +27,7 @@ private:
     int below(const std::vector<int>& sorted, int x) {
         int lo = 0, hi = std::ssize(sorted);
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (sorted[mid] < x) lo = mid + 1;
             else hi = mid;
         }

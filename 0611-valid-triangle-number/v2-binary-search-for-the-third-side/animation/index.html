@@ -237,6 +237,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;algorithm&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class ValidTriangleNumber {
@@ -248,7 +249,7 @@ public:
             for (int j = i + 1; j &lt; std::ssize(nums); ++j) {
                 int lo = j + 1, hi = std::ssize(nums);
                 while (lo &lt; hi) {
-                    int mid = lo + (hi - lo) / 2;
+                    int mid = std::midpoint(lo, hi);
                     if (nums[mid] &lt; nums[i] + nums[j]) lo = mid + 1;
                     else hi = mid;
                 }

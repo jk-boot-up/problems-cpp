@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class DistanceValue {
@@ -13,7 +14,7 @@ public:
         for (int x : arr1) {
             int lo = 0, hi = std::ssize(sorted);
             while (lo < hi) {
-                int mid = (lo + hi) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (sorted[mid] >= x - d) hi = mid;
                 else lo = mid + 1;
             }

@@ -102,7 +102,7 @@ public:
     int findInMountainArray(int target, const MountainArray& mountainArr) {
         int lo = 0, hi = mountainArr.length() - 1;
         while (lo < hi) {
-            int mid = (lo + hi) / 2;
+            int mid = std::midpoint(lo, hi);
             if (mountainArr.get(mid) < mountainArr.get(mid + 1)) lo = mid + 1;
             else hi = mid;
         }
@@ -113,7 +113,7 @@ public:
 private:
     int search(const MountainArray& a, int target, int lo, int hi, bool rising) {
         while (lo <= hi) {
-            int mid = (lo + hi) / 2, value = a.get(mid);
+            int mid = std::midpoint(lo, hi), value = a.get(mid);
             if (value == target) return mid;
             if ((value < target) == rising) lo = mid + 1;
             else hi = mid - 1;

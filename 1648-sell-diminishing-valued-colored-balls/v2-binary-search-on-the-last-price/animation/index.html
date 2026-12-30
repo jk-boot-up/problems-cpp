@@ -236,6 +236,7 @@ inventory = [3,5], orders = 6 → 19   (5 + 4 + 3 + 3 + 2 + 2)</code></pre>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;algorithm&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class SellColoredBalls {
@@ -244,7 +245,7 @@ public:
         long long lo = 1, hi = 1;
         for (int x : inventory) hi = std::max(hi, x + 1LL);
         while (lo &lt; hi) {
-            long long mid = (lo + hi) / 2, count = 0;
+            long long mid = std::midpoint(lo, hi), count = 0;
             for (int x : inventory) count += std::max&lt;long long&gt;(0, x - mid + 1);
             if (count &lt;= orders) hi = mid;
             else lo = mid + 1;

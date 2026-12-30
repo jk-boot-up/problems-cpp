@@ -27,6 +27,21 @@ happens.
 
 Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), instead of `std::unordered_map`.
 
+**In an interview**, use the hash table of the standard library. The algorithm stays the same:
+
+| Here | Standard library |
+|------|------------------|
+| `MyHashMap<K, V> map;` | `std::unordered_map<K, V> map;` |
+| `MyHashSet<T> set;` | `std::unordered_set<T> set;` |
+| `map[key]`, `map.at(key)`, `contains`, `erase`, `size`, `empty` | the same |
+| `std::optional<V> v = map.get(key);` | `auto it = map.find(key);`, then `it != map.end()` and `it->second` |
+| `V* v = map.find(key);` | the same `find`; it returns an iterator instead of a pointer |
+| `map.getOrDefault(key, x)` | `auto it = map.find(key);`, then `it == map.end() ? x : it->second` |
+| `map.putIfAbsent(key, value)` | `map.try_emplace(key, value).second` |
+| `for (const auto& e : map)` with `e.key`, `e.value` | `for (const auto& [key, value] : map)` |
+
+`std::unordered_map` has no ready-made hash for `std::vector` or `std::pair` keys; pass your own hash function, or use `std::map`.
+
 ## Project layout
 
 | Path | Contents |

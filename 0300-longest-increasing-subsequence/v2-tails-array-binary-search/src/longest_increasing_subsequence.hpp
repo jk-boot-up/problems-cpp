@@ -1,5 +1,6 @@
 #pragma once
 
+#include <numeric>
 #include <vector>
 
 class LongestIncreasingSubsequence {
@@ -10,7 +11,7 @@ public:
         for (int x : nums) {
             int lo = 0, hi = size;
             while (lo < hi) {
-                int mid = lo + (hi - lo) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (tails[mid] < x) lo = mid + 1;
                 else hi = mid;
             }

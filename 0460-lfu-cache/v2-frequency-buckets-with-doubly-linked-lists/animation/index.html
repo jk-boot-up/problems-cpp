@@ -238,36 +238,35 @@ put(4,4) evicts 1,  get(1) → -1, get(3) → 3, get(4) → 4</code></pre>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;memory&gt;
 
 #include &quot;my_hash_map.hpp&quot;
 
 class LFUCache {
     struct Node {
-        int key;
-        int value;
+        int key = 0;
+        int value = 0;
         int freq = 1;
         Node* prev = nullptr;
         Node* next = nullptr;
-
-        Node(int key, int value) : key(key), value(value) {}
     };
 
     /** A doubly linked list between two sentinels; the most recently used node is first. */
     struct Bucket {
-        Node* head = new Node(0, 0);
-        Node* tail = new Node(0, 0);
+        Node head;
+        Node tail;
         int size = 0;
 
         Bucket() {
-            head-&gt;next = tail;
-            tail-&gt;prev = head;
+            head.next = &amp;tail;
+            tail.prev = &amp;head;
         }
 
         void addFirst(Node* n) {
-            n-&gt;next = head-&gt;next;
-            n-&gt;prev = head;
-            head-&gt;next-&gt;prev = n;
-            head-&gt;next = n;
+            n-&gt;next = head.next;
+            n-&gt;prev = &amp;head;
+            head.next-&gt;prev = n;
+            head.next = n;
             ++size;
         }
 
@@ -279,54 +278,59 @@ class LFUCache {
     };
 
     int capacity;
-    MyHashMap&lt;int, Node*&gt; nodes;
-    MyHashMap&lt;int, Bucket*&gt; buckets;
+    MyHashMap&lt;int, Node&gt; nodes;                       // owns the nodes; they keep their address while in the map
+    MyHashMap&lt;int, std::unique_ptr&lt;Bucket&gt;&gt; buckets;  // frequency -&gt; its nodes
     int minFreq = 0;
 
 public:
     explicit LFUCache(int capacity) : capacity(capacity) {}
 
+    // The nodes point to each other, so a copy would point into the original.
+    LFUCache(const LFUCache&amp;) = delete;
+    LFUCache&amp; operator=(const LFUCache&amp;) = delete;
+
     int get(int key) {
-        Node* n = nodes.getOrDefault(key, nullptr);
+        Node* n = nodes.find(key);
         if (n == nullptr) return -1;
         touch(n);
         return n-&gt;value;
     }
 
     void put(int key, int value) {
-        Node* n = nodes.getOrDefault(key, nullptr);
+        Node* n = nodes.find(key);
         if (n != nullptr) {
             n-&gt;value = value;
             touch(n);
             return;
         }
         if (std::ssize(nodes) == capacity) {
-            Bucket* b = buckets.at(minFreq);
-            Node* victim = b-&gt;tail-&gt;prev;
-            b-&gt;remove(victim);
-            nodes.erase(victim-&gt;key);
-            delete victim;
+            Bucket&amp; b = bucket(minFreq);
+            Node* victim = b.tail.prev;
+            b.remove(victim);
+            const int evicted = victim-&gt;key;
+            nodes.erase(evicted);  // frees the node
         }
-        n = new Node(key, value);
-        nodes[key] = n;
-        bucket(1)-&gt;addFirst(n);
+        n = &amp;nodes[key];
+        n-&gt;key = key;
+        n-&gt;value = value;
+        bucket(1).addFirst(n);
         minFreq = 1;
     }
 
 private:
     void touch(Node* n) {
-        Bucket* b = buckets.at(n-&gt;freq);
-        b-&gt;remove(n);
-        if (b-&gt;size == 0 &amp;&amp; minFreq == n-&gt;freq) ++minFreq;
+        Bucket&amp; b = bucket(n-&gt;freq);
+        b.remove(n);
+        if (b.size == 0 &amp;&amp; minFreq == n-&gt;freq) ++minFreq;
         ++n-&gt;freq;
-        bucket(n-&gt;freq)-&gt;addFirst(n);
+        bucket(n-&gt;freq).addFirst(n);
     }
 
     /** The bucket of this frequency, created on first use. */
-    Bucket* bucket(int freq) {
-        Bucket*&amp; b = buckets[freq];
-        if (b == nullptr) b = new Bucket();
-        return b;
+    Bucket&amp; bucket(int freq) {
+        std::unique_ptr&lt;Bucket&gt;&amp; b = buckets[freq];
+        if (b == nullptr) b = std::make_unique&lt;Bucket&gt;();
+        return *b;
     }
 };
 </code></pre></details>

@@ -83,7 +83,7 @@ public:
                 const std::vector<int>& list = places[word[k] - 'a'];
                 int lo = 0, hi = std::ssize(list);
                 while (lo < hi) {
-                    int mid = (lo + hi) / 2;
+                    int mid = std::midpoint(lo, hi);
                     if (list[mid] > last) hi = mid;
                     else lo = mid + 1;
                 }

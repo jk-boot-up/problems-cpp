@@ -24,7 +24,7 @@ Return `true` if a binary tree is **height-balanced**: for every node, the heigh
 * Time: **O(n log n)** — in a balanced tree, each node is visited once per ancestor; an unbalanced node ends the check, so the worst case O(n · h) is rarely reached.
 * Space: **O(h)** — recursion depth, up to `n`.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

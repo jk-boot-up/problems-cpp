@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class ValidTriangleNumber {
@@ -13,7 +14,7 @@ public:
             for (int j = i + 1; j < std::ssize(nums); ++j) {
                 int lo = j + 1, hi = std::ssize(nums);
                 while (lo < hi) {
-                    int mid = lo + (hi - lo) / 2;
+                    int mid = std::midpoint(lo, hi);
                     if (nums[mid] < nums[i] + nums[j]) lo = mid + 1;
                     else hi = mid;
                 }

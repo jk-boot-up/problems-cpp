@@ -24,7 +24,7 @@ A zigzag path alternates between left and right child moves. Its length is the n
 * Time: **O(n · h)** — two ways per node; O(n²) for one long zigzag.
 * Space: **O(h)** — recursion depth, up to `n`.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

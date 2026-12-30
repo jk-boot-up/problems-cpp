@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <climits>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class DaysForBouquets {
@@ -15,7 +16,7 @@ public:
             hi = std::max(hi, d);
         }
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (bouquets(bloomDay, mid, k) >= m) hi = mid;
             else lo = mid + 1;
         }

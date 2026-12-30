@@ -50,7 +50,7 @@ public:
         if (arrives(grid, fire, cells)) return 1'000'000'000;
         int lo = -1, hi = cells - 1;
         while (lo < hi) {
-            int mid = (lo + hi + 1) >> 1;
+            int mid = lo + (hi - lo + 1) / 2;
             if (arrives(grid, fire, mid)) lo = mid;
             else hi = mid - 1;
         }

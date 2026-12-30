@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v1)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class ZeroArrayTwo {
@@ -244,7 +245,7 @@ public:
         int lo = 0, hi = std::ssize(queries);
         if (!enough(nums, queries, hi)) return -1;
         while (lo &lt; hi) {
-            int mid = (lo + hi) / 2;
+            int mid = std::midpoint(lo, hi);
             if (enough(nums, queries, mid)) hi = mid;
             else lo = mid + 1;
         }

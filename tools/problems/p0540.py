@@ -72,7 +72,7 @@ public:
     int singleNonDuplicate(const std::vector<int>& nums) {
         int lo = 0, hi = std::ssize(nums) - 1;
         while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (mid % 2 == 1) --mid;
             if (nums[mid] == nums[mid + 1]) lo = mid + 2;
             else hi = mid;

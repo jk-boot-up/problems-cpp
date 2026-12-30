@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v1)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class CountNegatives {
@@ -245,7 +246,7 @@ public:
         for (const std::vector&lt;int&gt;&amp; row : grid) {
             int low = 0, high = std::ssize(row);
             while (low &lt; high) {
-                int mid = (low + high) / 2;
+                int mid = std::midpoint(low, high);
                 if (row[mid] &lt; 0) high = mid;
                 else low = mid + 1;
             }

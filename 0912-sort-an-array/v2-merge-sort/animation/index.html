@@ -235,6 +235,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;algorithm&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class SortAnArray {
@@ -249,7 +250,7 @@ public:
 private:
     void sort(std::vector&lt;int&gt;&amp; a, std::vector&lt;int&gt;&amp; buf, int lo, int hi) {
         if (lo &gt;= hi) return;
-        int mid = lo + (hi - lo) / 2;
+        int mid = std::midpoint(lo, hi);
         sort(a, buf, lo, mid);
         sort(a, buf, mid + 1, hi);
         int i = lo, j = mid + 1, k = lo;

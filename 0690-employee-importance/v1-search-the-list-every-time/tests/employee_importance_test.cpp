@@ -1,13 +1,17 @@
 #include "../src/employee_importance.hpp"
 
+#include <deque>
 #include <vector>
 
 #include "check.hpp"
 
 static EmployeeImportance solution;
 
+/* The employees live here, so nobody has to delete them; a deque never moves its elements. */
+static std::deque<EmployeeImportance::Employee> staff;
+
 static EmployeeImportance::Employee* employee(int id, int importance, const std::vector<int>& below) {
-    return new EmployeeImportance::Employee(id, importance, below);
+    return &staff.emplace_back(id, importance, below);
 }
 
 TEST(examples) {

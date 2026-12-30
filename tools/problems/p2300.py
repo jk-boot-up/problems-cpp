@@ -80,7 +80,7 @@ public:
             long long need = (success + spells[i] - 1) / spells[i];
             int lo = 0, hi = std::ssize(p);
             while (lo < hi) {
-                int mid = lo + (hi - lo) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (p[mid] < need) lo = mid + 1;
                 else hi = mid;
             }

@@ -113,7 +113,7 @@ private:
     void sort(const std::vector<int>& nums, std::vector<int>& idx, std::vector<int>& buf, std::vector<int>& count,
               int lo, int hi) {
         if (lo >= hi) return;
-        int mid = lo + (hi - lo) / 2;
+        int mid = std::midpoint(lo, hi);
         sort(nums, idx, buf, count, lo, mid);
         sort(nums, idx, buf, count, mid + 1, hi);
         int i = lo, j = mid + 1, k = lo;

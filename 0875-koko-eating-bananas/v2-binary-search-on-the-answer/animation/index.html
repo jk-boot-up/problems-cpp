@@ -235,6 +235,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;algorithm&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class KokoEatingBananas {
@@ -242,7 +243,7 @@ public:
     int minEatingSpeed(const std::vector&lt;int&gt;&amp; piles, int h) {
         int lo = 1, hi = *std::max_element(piles.begin(), piles.end());
         while (lo &lt; hi) {
-            int k = lo + (hi - lo) / 2;
+            int k = std::midpoint(lo, hi);
             long long hours = 0;
             for (int p : piles) hours += (p - 1) / k + 1;  // ceil(p / k) without overflow
             if (hours &lt;= h) hi = k;

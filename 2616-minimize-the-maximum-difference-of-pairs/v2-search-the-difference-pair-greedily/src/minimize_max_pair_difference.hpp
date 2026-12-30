@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class MinimizeMaxPairDifference {
@@ -10,7 +11,7 @@ public:
         std::sort(nums.begin(), nums.end());
         int lo = 0, hi = nums.back() - nums[0];
         while (lo < hi) {
-            int limit = lo + (hi - lo) / 2, pairs = 0;
+            int limit = std::midpoint(lo, hi), pairs = 0;
             for (int i = 1; i < std::ssize(nums); ++i) {
                 if (nums[i] - nums[i - 1] > limit) continue;
                 ++pairs;

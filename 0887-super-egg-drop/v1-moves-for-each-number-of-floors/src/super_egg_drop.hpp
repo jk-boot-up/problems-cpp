@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <numeric>
 #include <vector>
 
 class SuperEggDrop {
@@ -14,7 +15,7 @@ public:
             for (int f = 1; f <= n; ++f) {
                 int lo = 1, hi = f;  // first floor where breaking is at least as bad
                 while (lo < hi) {
-                    int x = (lo + hi) / 2;
+                    int x = std::midpoint(lo, hi);
                     if (fewer[x - 1] >= moves[f - x]) hi = x;
                     else lo = x + 1;
                 }

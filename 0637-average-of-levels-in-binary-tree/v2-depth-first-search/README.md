@@ -24,7 +24,7 @@ Output: [3.00000,14.50000,11.00000]
 * Time: **O(n)** — one visit per node.
 * Space: **O(h)** — recursion and one entry per level, up to `n`.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

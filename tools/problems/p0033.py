@@ -54,7 +54,7 @@ public:
     int search(const std::vector<int>& nums, int target) {
         int n = std::ssize(nums), lo = 0, hi = n - 1;
         while (lo < hi) {
-            int mid = (lo + hi) / 2;
+            int mid = std::midpoint(lo, hi);
             if (nums[mid] > nums[hi]) lo = mid + 1;
             else hi = mid;
         }
@@ -62,7 +62,7 @@ public:
         lo = 0;
         hi = n - 1;
         while (lo <= hi) {
-            int mid = (lo + hi) / 2, index = (start + mid) % n;
+            int mid = std::midpoint(lo, hi), index = (start + mid) % n;
             if (nums[index] == target) return index;
             if (nums[index] < target) lo = mid + 1;
             else hi = mid - 1;
@@ -98,7 +98,7 @@ public:
     int search(const std::vector<int>& nums, int target) {
         int lo = 0, hi = std::ssize(nums) - 1;
         while (lo <= hi) {
-            int mid = lo + (hi - lo) / 2;
+            int mid = std::midpoint(lo, hi);
             if (nums[mid] == target) return mid;
             if (nums[lo] <= nums[mid]) {
                 if (nums[lo] <= target && target < nums[mid]) hi = mid - 1;

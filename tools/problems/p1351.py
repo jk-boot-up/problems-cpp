@@ -46,7 +46,7 @@ public:
         for (const std::vector<int>& row : grid) {
             int low = 0, high = std::ssize(row);
             while (low < high) {
-                int mid = (low + high) / 2;
+                int mid = std::midpoint(low, high);
                 if (row[mid] < 0) high = mid;
                 else low = mid + 1;
             }

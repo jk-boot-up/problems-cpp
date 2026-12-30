@@ -238,6 +238,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;algorithm&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;string&gt;
 
 class ShortestIdenticalRun {
@@ -249,7 +250,7 @@ public:
         if (std::min(odd, n - odd) &lt;= numOps) return 1;
         int lo = 2, hi = n;
         while (lo &lt; hi) {
-            int length = (lo + hi) / 2;
+            int length = std::midpoint(lo, hi);
             if (flips(s, length) &lt;= numOps) hi = length;
             else lo = length + 1;
         }

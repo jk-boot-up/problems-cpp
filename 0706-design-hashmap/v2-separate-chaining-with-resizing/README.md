@@ -28,8 +28,6 @@ keeps chains short.
 * Time: **O(1)** — average per operation.
 * Space: **O(n)** — one node per key plus the bucket array.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

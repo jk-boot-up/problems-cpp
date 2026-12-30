@@ -245,7 +245,7 @@ Output: 9</code></pre>
 class LongestConsecutiveSequence {
 public:
     int longestConsecutive(const std::vector&lt;int&gt;&amp; nums) {
-        if (std::ssize(nums) == 0) return 0;
+        if (nums.empty()) return 0;
         std::vector&lt;int&gt; a = nums;
         std::sort(a.begin(), a.end());
         int best = 1, run = 1;

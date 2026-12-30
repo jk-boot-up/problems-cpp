@@ -27,7 +27,7 @@ Output: [1,null,2,null,3,null,4,null,5,null,6]
 * Time: **O(n)** — one traversal and one relinking pass.
 * Space: **O(n)** — the list of nodes.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

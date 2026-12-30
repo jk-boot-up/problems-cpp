@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 
@@ -251,7 +252,7 @@ public:
                 const std::vector&lt;int&gt;&amp; list = places[word[k] - &#x27;a&#x27;];
                 int lo = 0, hi = std::ssize(list);
                 while (lo &lt; hi) {
-                    int mid = (lo + hi) / 2;
+                    int mid = std::midpoint(lo, hi);
                     if (list[mid] &gt; last) hi = mid;
                     else lo = mid + 1;
                 }

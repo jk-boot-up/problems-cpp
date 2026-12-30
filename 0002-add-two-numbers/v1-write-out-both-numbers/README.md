@@ -31,7 +31,7 @@ Output: 8 → 9 → 0 → 0 → 1
 * Time: **O(n²)** — converting long numbers to and from decimal text; `n` is the longer length.
 * Space: **O(n)** — texts and numbers.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

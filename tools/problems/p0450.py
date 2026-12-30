@@ -70,7 +70,7 @@ private:
 
     TreeNode* build(const std::vector<int>& values, int from, int end) {
         if (from == end) return nullptr;
-        int middle = (from + end) / 2;
+        int middle = std::midpoint(from, end);
         TreeNode* node = new TreeNode(values[middle]);
         node->left = build(values, from, middle);
         node->right = build(values, middle + 1, end);

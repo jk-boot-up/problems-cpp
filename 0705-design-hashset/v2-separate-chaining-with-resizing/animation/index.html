@@ -237,15 +237,17 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;cstddef&gt;
 #include &lt;cstdint&gt;
 #include &lt;iterator&gt;
+#include &lt;memory&gt;
+#include &lt;utility&gt;
 #include &lt;vector&gt;
 
 class DesignHashSet {
     struct Node {
         int key;
-        Node* next;
+        std::unique_ptr&lt;Node&gt; next;  // every node owns the next one in its bucket
     };
 
-    std::vector&lt;Node*&gt; buckets = std::vector&lt;Node*&gt;(16);
+    std::vector&lt;std::unique_ptr&lt;Node&gt;&gt; buckets{16};
     int size = 0;
 
     static std::size_t index(int key, std::size_t capacity) {
@@ -257,12 +259,12 @@ public:
     void add(int key) {
         if (contains(key)) return;
         std::size_t i = index(key, buckets.size());
-        buckets[i] = new Node{key, buckets[i]};
+        buckets[i].reset(new Node{key, std::move(buckets[i])});
         if (++size &gt; std::ssize(buckets) * 3 / 4) resize();
     }
 
     bool contains(int key) {
-        for (Node* n = buckets[index(key, buckets.size())]; n != nullptr; n = n-&gt;next) {
+        for (Node* n = buckets[index(key, buckets.size())].get(); n != nullptr; n = n-&gt;next.get()) {
             if (n-&gt;key == key) return true;
         }
         return false;
@@ -270,11 +272,9 @@ public:
 
     void remove(int key) {
         // link is the pointer that leads to the current node: a bucket or some node&#x27;s next
-        for (Node** link = &amp;buckets[index(key, buckets.size())]; *link != nullptr; link = &amp;(*link)-&gt;next) {
+        for (std::unique_ptr&lt;Node&gt;* link = &amp;buckets[index(key, buckets.size())]; *link != nullptr; link = &amp;(*link)-&gt;next) {
             if ((*link)-&gt;key == key) {
-                Node* removed = *link;
-                *link = removed-&gt;next;
-                delete removed;
+                *link = std::move((*link)-&gt;next);  // frees the removed node
                 --size;
                 return;
             }
@@ -283,15 +283,15 @@ public:
 
 private:
     void resize() {
-        std::vector&lt;Node*&gt; old = buckets;
-        buckets.assign(old.size() * 2, nullptr);
-        for (Node* head : old) {
-            for (Node* n = head; n != nullptr;) {
-                Node* next = n-&gt;next;
-                std::size_t i = index(n-&gt;key, buckets.size());
-                n-&gt;next = buckets[i];
-                buckets[i] = n;
-                n = next;
+        std::vector&lt;std::unique_ptr&lt;Node&gt;&gt; old(buckets.size() * 2);
+        std::swap(old, buckets);
+        for (std::unique_ptr&lt;Node&gt;&amp; head : old) {
+            while (head != nullptr) {
+                std::unique_ptr&lt;Node&gt; n = std::move(head);
+                head = std::move(n-&gt;next);
+                std::unique_ptr&lt;Node&gt;&amp; bucket = buckets[index(n-&gt;key, buckets.size())];
+                n-&gt;next = std::move(bucket);
+                bucket = std::move(n);
             }
         }
     }

@@ -30,7 +30,7 @@ Output: 0
 * Time: **O(m + n)** — each node is attached once.
 * Space: **O(1)** — nodes are re-linked, not copied.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

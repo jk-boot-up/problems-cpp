@@ -458,6 +458,22 @@ Open any of them on its own: it has its own build files, README, tests and anima
 """
 
 
+INTERVIEW = """**In an interview**, use the hash table of the standard library. The algorithm stays the same:
+
+| Here | Standard library |
+|------|------------------|
+| `MyHashMap<K, V> map;` | `std::unordered_map<K, V> map;` |
+| `MyHashSet<T> set;` | `std::unordered_set<T> set;` |
+| `map[key]`, `map.at(key)`, `contains`, `erase`, `size`, `empty` | the same |
+| `std::optional<V> v = map.get(key);` | `auto it = map.find(key);`, then `it != map.end()` and `it->second` |
+| `V* v = map.find(key);` | the same `find`; it returns an iterator instead of a pointer |
+| `map.getOrDefault(key, x)` | `auto it = map.find(key);`, then `it == map.end() ? x : it->second` |
+| `map.putIfAbsent(key, value)` | `map.try_emplace(key, value).second` |
+| `for (const auto& e : map)` with `e.key`, `e.value` | `for (const auto& [key, value] : map)` |
+
+`std::unordered_map` has no ready-made hash for `std::vector` or `std::pair` keys; pass your own hash function, or use `std::map`."""
+
+
 def variant_readme(p, vs, v):
     others = [o for o in vs if o is not v]
     see_also = ("\n## Other approaches\n\n" + "\n".join(f"* [{o['dir']}](../{o['dir']}/README.md): {o['name']} (`{o['cx']['time']}` time, `{o['cx']['space']}` space)" for o in others) + "\n") if others else ""
@@ -466,8 +482,9 @@ def variant_readme(p, vs, v):
     if "my_hash_map" in hs:
         notes.append("Hash lookups use `MyHashMap` / `MyHashSet`, our own hash table (bucket array, chaining, resizing), "
                      "instead of `std::unordered_map`.")
-    if re.search(r"\bnew \w", code_only(v["code"])) or "list_node" in hs or "tree_node" in hs:
-        notes.append("Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.")
+        notes.append(INTERVIEW)
+    if "list_node" in hs or "tree_node" in hs:
+        notes.append("Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.")
     notes = "".join(f"\n{n}\n" for n in notes)
     rows = "".join(f"| `src/{h}.hpp` | {HELPER_TEXT[h]} |\n" for h in hs)
     hash_row = "| `tests/my_hash_map_test.cpp` | Tests of the hash table |\n" if "my_hash_map" in hs else ""

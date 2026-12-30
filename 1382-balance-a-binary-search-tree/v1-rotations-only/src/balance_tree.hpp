@@ -7,10 +7,10 @@
 class BalanceTree {
 public:
     TreeNode* balanceBST(TreeNode* root) {
-        TreeNode* top = new TreeNode(0);
-        top->right = root;
+        TreeNode top(0);
+        top.right = root;
         int size = 0;
-        for (TreeNode* tail = top; tail->right != nullptr;) {
+        for (TreeNode* tail = &top; tail->right != nullptr;) {
             TreeNode* node = tail->right;
             TreeNode* left = node->left;
             if (left == nullptr) {
@@ -23,9 +23,9 @@ public:
             }
         }
         int full = static_cast<int>(std::bit_floor(static_cast<unsigned>(size + 1))) - 1;  // largest perfect tree
-        fold(top, size - full);
-        for (int count = full / 2; count > 0; count /= 2) fold(top, count);
-        return top->right;
+        fold(&top, size - full);
+        for (int count = full / 2; count > 0; count /= 2) fold(&top, count);
+        return top.right;
     }
 
 private:

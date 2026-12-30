@@ -25,7 +25,7 @@ Return the **inorder** traversal (left, node, right) of a binary tree's values.
 * Time: **O(n)** — each node is pushed and popped once.
 * Space: **O(h)** — the stack.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

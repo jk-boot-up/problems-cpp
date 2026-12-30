@@ -27,8 +27,6 @@ leaves with the same value, merge them into one leaf, else return an internal no
 * Time: **O(n²)** — every cell is visited once, and each internal node does O(1) merging work.
 * Space: **O(log n)** — the recursion depth (plus the tree itself).
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
-
 ## Project layout
 
 | Path | Contents |

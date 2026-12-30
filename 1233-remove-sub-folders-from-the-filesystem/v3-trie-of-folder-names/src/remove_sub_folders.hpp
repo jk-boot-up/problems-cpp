@@ -1,5 +1,6 @@
 #pragma once
 
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -8,19 +9,19 @@
 
 class RemoveSubFolders {
     struct Node {
-        MyHashMap<std::string, Node*> children;
+        MyHashMap<std::string, std::unique_ptr<Node>> children;
         std::string path;  // empty unless a folder ends here
     };
 
 public:
     std::vector<std::string> removeSubfolders(const std::vector<std::string>& folder) {
-        Node* root = new Node();
+        Node root;
         for (const std::string& f : folder) {
-            Node* at = root;
+            Node* at = &root;
             for (const std::string& name : split(f.substr(1), '/')) {
-                Node*& child = at->children[name];
-                if (child == nullptr) child = new Node();
-                at = child;
+                std::unique_ptr<Node>& child = at->children[name];
+                if (child == nullptr) child = std::make_unique<Node>();
+                at = child.get();
             }
             at->path = f;
         }
@@ -30,11 +31,11 @@ public:
     }
 
 private:
-    void collect(Node* node, std::vector<std::string>& out) {
-        if (!node->path.empty()) {
-            out.push_back(node->path);
+    void collect(const Node& node, std::vector<std::string>& out) {
+        if (!node.path.empty()) {
+            out.push_back(node.path);
             return;
         }
-        for (const auto& child : node->children) collect(child.value, out);
+        for (const auto& child : node.children) collect(*child.value, out);
     }
 };

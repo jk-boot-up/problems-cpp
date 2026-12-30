@@ -25,7 +25,7 @@ root = [3,0,4,null,2,null,null,1], low = 1, high = 3 → [3,2,null,1]
 * Time: **O(n)** — each node once.
 * Space: **O(h)** — the recursion stack.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

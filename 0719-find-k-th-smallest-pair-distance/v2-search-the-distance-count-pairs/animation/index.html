@@ -238,6 +238,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;algorithm&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class KthSmallestPairDistance {
@@ -246,7 +247,7 @@ public:
         std::sort(nums.begin(), nums.end());
         int lo = 0, hi = nums.back() - nums[0];
         while (lo &lt; hi) {
-            int limit = (lo + hi) / 2, pairs = 0;
+            int limit = std::midpoint(lo, hi), pairs = 0;
             for (int l = 0, r = 1; r &lt; std::ssize(nums); ++r) {
                 while (nums[r] - nums[l] &gt; limit) ++l;
                 pairs += r - l;

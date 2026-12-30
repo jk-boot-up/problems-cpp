@@ -23,7 +23,7 @@ All values are different. Build a binary tree from its `preorder` and `postorder
 * Time: **O(n²)** — search and copies in every call, if the tree is a chain.
 * Space: **O(n²)** — the copied arrays of all open calls, if the tree is a chain.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

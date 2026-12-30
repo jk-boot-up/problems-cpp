@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include <numeric>
 #include <vector>
 
 class CountRangeSums {
@@ -16,7 +17,7 @@ public:
 private:
     int sort(std::vector<long long>& p, std::vector<long long>& buffer, int from, int to, int lower, int upper) {
         if (to - from < 2) return 0;
-        int mid = (from + to) / 2;
+        int mid = std::midpoint(from, to);
         int count = sort(p, buffer, from, mid, lower, upper) + sort(p, buffer, mid, to, lower, upper);
         for (int i = from, lo = mid, hi = mid; i < mid; ++i) {
             while (lo < to && p[lo] - p[i] < lower) ++lo;

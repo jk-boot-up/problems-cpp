@@ -30,7 +30,7 @@ Output: [-1]
 * Time: **O(n²)** — a search and copies for each node of a chain; O(n log n) for a balanced tree.
 * Space: **O(n²)** — the copies on all levels of a chain.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

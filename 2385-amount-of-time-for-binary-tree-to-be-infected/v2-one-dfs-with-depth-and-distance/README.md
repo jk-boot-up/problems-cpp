@@ -25,7 +25,7 @@ minutes, with `d` measured from the child. At the start itself, the time is its 
 * Time: **O(n)** — every node once.
 * Space: **O(h)** — recursion depth, the height of the tree.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

@@ -1,42 +1,46 @@
 #pragma once
 
+#include <memory>
+#include <utility>
+
 class MyCircularQueue {
     struct Node {
-        int value = 0;
-        Node* next = nullptr;
+        int value;
+        std::unique_ptr<Node> next;
 
         explicit Node(int value) : value(value) {}
     };
 
-    int capacity = 0;
-    Node* head = nullptr;
+    int capacity;
+    std::unique_ptr<Node> head;  // every node owns the next one
     Node* tail = nullptr;
     int size = 0;
 
 public:
-    explicit MyCircularQueue(int k) { capacity = k; }
+    explicit MyCircularQueue(int k) : capacity(k) {}
 
     bool enQueue(int value) {
         if (isFull()) return false;
-        Node* node = new Node(value);
-        if (size++ == 0) head = node;
-        else tail->next = node;
-        tail = node;
+        auto node = std::make_unique<Node>(value);
+        Node* last = node.get();
+        if (size++ == 0) head = std::move(node);
+        else tail->next = std::move(node);
+        tail = last;
         return true;
     }
 
     bool deQueue() {
         if (isEmpty()) return false;
-        head = head->next;
+        head = std::move(head->next);  // frees the old head
         --size;
         return true;
     }
 
-    int Front() { return isEmpty() ? -1 : head->value; }
+    int Front() const { return isEmpty() ? -1 : head->value; }
 
-    int Rear() { return isEmpty() ? -1 : tail->value; }
+    int Rear() const { return isEmpty() ? -1 : tail->value; }
 
-    bool isEmpty() { return size == 0; }
+    bool isEmpty() const { return size == 0; }
 
-    bool isFull() { return size == capacity; }
+    bool isFull() const { return size == capacity; }
 };

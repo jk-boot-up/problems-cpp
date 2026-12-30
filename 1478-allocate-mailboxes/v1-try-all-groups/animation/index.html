@@ -239,6 +239,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 #include &lt;climits&gt;
 #include &lt;cstdlib&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class AllocateMailboxes {
@@ -257,7 +258,7 @@ private:
         for (int to = from; to &lt; std::ssize(h); ++to) {
             int rest = serve(h, to + 1, k - 1);
             if (rest == INT_MAX) continue;
-            int median = h[(from + to) / 2];
+            int median = h[std::midpoint(from, to)];
             for (int i = from; i &lt;= to; ++i) rest += std::abs(h[i] - median);
             best = std::min(best, rest);
         }

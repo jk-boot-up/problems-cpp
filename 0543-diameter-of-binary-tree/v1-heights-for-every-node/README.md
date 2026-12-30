@@ -23,7 +23,7 @@ Return the **diameter** of a binary tree: the number of edges on the longest pat
 * Time: **O(n · h)** — each node is visited once per ancestor; O(n²) for a chain.
 * Space: **O(h)** — recursion depth, `h` is the height.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

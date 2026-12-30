@@ -30,7 +30,7 @@ Output: [-1]
 * Time: **O(n²)** — a skewed tree makes each scan linear.
 * Space: **O(h)** — the recursion stack.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

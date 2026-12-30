@@ -238,6 +238,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
 
 #include &lt;algorithm&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class ShortestSubarrayToRemove {
@@ -249,7 +250,7 @@ public:
         for (int left = 0; left &lt; start &amp;&amp; (left == 0 || arr[left - 1] &lt;= arr[left]); ++left) {
             int lo = start, hi = n;
             while (lo &lt; hi) {
-                int mid = (lo + hi) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (arr[mid] &gt;= arr[left]) hi = mid;
                 else lo = mid + 1;
             }

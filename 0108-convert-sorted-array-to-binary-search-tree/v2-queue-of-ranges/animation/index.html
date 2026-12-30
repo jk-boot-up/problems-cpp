@@ -235,7 +235,6 @@ Output: [0,-3,9,-10,null,5]   (one possible answer)</code></pre>
     <div class="kbd"><kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd>–<kbd>9</kbd> pick scenario · <kbd>N</kbd> narration on/off</div>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
-#include &lt;iterator&gt;
 #include &lt;queue&gt;
 #include &lt;utility&gt;
 #include &lt;vector&gt;
@@ -251,7 +250,7 @@ class SortedArrayToBST {
 
 public:
     TreeNode* sortedArrayToBST(const std::vector&lt;int&gt;&amp; nums) {
-        if (std::ssize(nums) == 0) return nullptr;
+        if (nums.empty()) return nullptr;
         TreeNode* root = new TreeNode(0);
         std::queue&lt;Part&gt; queue;
         queue.push(Part{root, 0, static_cast&lt;int&gt;(nums.size()) - 1});

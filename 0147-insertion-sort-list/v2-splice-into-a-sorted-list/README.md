@@ -24,7 +24,7 @@ restart the walk only when the new value is smaller than the previous insertion 
 * Time: **O(n²)** — each insertion may walk the whole sorted part.
 * Space: **O(1)** — nodes are re-linked.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

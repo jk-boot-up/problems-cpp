@@ -24,7 +24,7 @@ subtree from the part after it, recursively.
 * Time: **O(n²)** — worst case; O(n log n) if the parts are about equal.
 * Space: **O(n)** — recursion depth in the worst case.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

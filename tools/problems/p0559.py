@@ -22,8 +22,11 @@ The tree uses `NaryMaxDepth.Node`, which has `val` and `children`.
     test=r"""
 static NaryMaxDepth solution;
 
+/* The nodes live here, so nobody has to delete them; a deque never moves its elements. */
+static std::deque<NaryMaxDepth::Node> nodes;
+
 static NaryMaxDepth::Node* n(int v, const std::vector<NaryMaxDepth::Node*>& kids) {
-    return new NaryMaxDepth::Node(v, kids);
+    return &nodes.emplace_back(v, kids);
 }
 
 TEST(examples) {
@@ -51,7 +54,7 @@ public:
         int val = 0;
         std::vector<Node*> children;
 
-        Node(int val, const std::vector<Node*>& children) : val(val) { this->children = children; }
+        Node(int val, const std::vector<Node*>& children) : val(val), children(children) {}
     };
 
     int maxDepth(Node* root) {

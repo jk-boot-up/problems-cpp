@@ -244,26 +244,25 @@ public:
         std::vector&lt;std::vector&lt;int&gt;&gt; g(isInfected.size());
         for (int r = 0; r &lt; std::ssize(g); ++r) g[r] = isInfected[r];
         for (int total = 0;;) {
-            std::vector&lt;Region*&gt; regions;
+            std::vector&lt;Region&gt; regions;
             std::vector&lt;std::vector&lt;bool&gt;&gt; seen(g.size(), std::vector&lt;bool&gt;(g[0].size()));
             std::vector&lt;std::vector&lt;int&gt;&gt; stamp(g.size(), std::vector&lt;int&gt;(g[0].size()));
             for (int r = 0; r &lt; std::ssize(g); ++r) {
                 for (int c = 0; c &lt; std::ssize(g[0]); ++c) {
                     if (g[r][c] != 1 || seen[r][c]) continue;
-                    Region* region = new Region();
-                    regions.push_back(region);
+                    Region&amp; region = regions.emplace_back();
                     explore(g, r, c, seen, stamp, static_cast&lt;int&gt;(regions.size()), region);
                 }
             }
-            Region* worst = nullptr;
-            for (Region* x : regions)
-                if (worst == nullptr || std::ssize(x-&gt;threatened) &gt; std::ssize(worst-&gt;threatened)) worst = x;
+            const Region* worst = nullptr;
+            for (const Region&amp; x : regions)
+                if (worst == nullptr || x.threatened.size() &gt; worst-&gt;threatened.size()) worst = &amp;x;
             if (worst == nullptr || worst-&gt;threatened.empty()) return total;
             total += worst-&gt;walls;
             for (const std::vector&lt;int&gt;&amp; p : worst-&gt;cells) g[p[0]][p[1]] = -1;
-            for (Region* x : regions)
-                if (x != worst)
-                    for (const std::vector&lt;int&gt;&amp; p : x-&gt;threatened) g[p[0]][p[1]] = 1;
+            for (const Region&amp; x : regions)
+                if (&amp;x != worst)
+                    for (const std::vector&lt;int&gt;&amp; p : x.threatened) g[p[0]][p[1]] = 1;
         }
     }
 
@@ -275,17 +274,17 @@ private:
     };
 
     void explore(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; g, int r, int c, std::vector&lt;std::vector&lt;bool&gt;&gt;&amp; seen,
-                 std::vector&lt;std::vector&lt;int&gt;&gt;&amp; stamp, int id, Region* region) {
+                 std::vector&lt;std::vector&lt;int&gt;&gt;&amp; stamp, int id, Region&amp; region) {
         if (r &lt; 0 || c &lt; 0 || r == std::ssize(g) || c == std::ssize(g[0]) || g[r][c] == -1) return;
         if (g[r][c] == 0) {
-            ++region-&gt;walls;
-            if (stamp[r][c] != id) region-&gt;threatened.push_back({r, c});
+            ++region.walls;
+            if (stamp[r][c] != id) region.threatened.push_back({r, c});
             stamp[r][c] = id;
             return;
         }
         if (seen[r][c]) return;
         seen[r][c] = true;
-        region-&gt;cells.push_back({r, c});
+        region.cells.push_back({r, c});
         explore(g, r + 1, c, seen, stamp, id, region);
         explore(g, r - 1, c, seen, stamp, id, region);
         explore(g, r, c + 1, seen, stamp, id, region);

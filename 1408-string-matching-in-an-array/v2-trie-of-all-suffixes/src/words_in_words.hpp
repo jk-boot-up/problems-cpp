@@ -1,33 +1,35 @@
 #pragma once
 
+#include <array>
 #include <iterator>
+#include <memory>
 #include <string>
 #include <vector>
 
 class WordsInWords {
     struct Node {
-        std::vector<Node*> next = std::vector<Node*>(26);
+        std::array<std::unique_ptr<Node>, 26> next;
         int visits = 0;
     };
 
 public:
     std::vector<std::string> stringMatching(const std::vector<std::string>& words) {
-        Node* root = new Node();
+        Node root;
         for (const std::string& word : words) {
             for (int from = 0; from < std::ssize(word); ++from) {
-                Node* node = root;
+                Node* node = &root;
                 for (int i = from; i < std::ssize(word); ++i) {
-                    int c = word[i] - 'a';
-                    if (node->next[c] == nullptr) node->next[c] = new Node();
-                    node = node->next[c];
+                    std::unique_ptr<Node>& next = node->next[word[i] - 'a'];
+                    if (next == nullptr) next = std::make_unique<Node>();
+                    node = next.get();
                     ++node->visits;
                 }
             }
         }
         std::vector<std::string> out;
         for (const std::string& word : words) {
-            Node* node = root;
-            for (char c : word) node = node->next[c - 'a'];
+            Node* node = &root;
+            for (char c : word) node = node->next[c - 'a'].get();
             if (node->visits > 1) out.push_back(word);
         }
         return out;

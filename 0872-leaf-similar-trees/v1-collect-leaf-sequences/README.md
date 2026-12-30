@@ -25,7 +25,7 @@ are leaf-similar.
 * Time: **O(n + m)** — both trees once.
 * Space: **O(n + m)** — the leaf lists and recursion.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 

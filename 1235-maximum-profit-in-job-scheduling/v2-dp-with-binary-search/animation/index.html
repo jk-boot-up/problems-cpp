@@ -238,6 +238,7 @@ start = [1,1,1],     end = [2,3,4],      profit = [5,6,4]             → 6</cod
 
 #include &lt;algorithm&gt;
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class JobScheduling {
@@ -255,7 +256,7 @@ public:
             int job = order[i - 1], lo = 0, hi = i - 1;
             while (lo &lt; hi) {
                 // count jobs ending at or before this start
-                int mid = lo + (hi - lo) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (ends[mid] &lt;= startTime[job]) lo = mid + 1;
                 else hi = mid;
             }

@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class PeakInGrid {
@@ -243,7 +244,7 @@ public:
     std::vector&lt;int&gt; findPeakGrid(const std::vector&lt;std::vector&lt;int&gt;&gt;&amp; mat) {
         int lo = 0, hi = std::ssize(mat[0]) - 1;
         while (true) {
-            int c = (lo + hi) / 2, r = 0;
+            int c = std::midpoint(lo, hi), r = 0;
             for (int i = 1; i &lt; std::ssize(mat); ++i)
                 if (mat[i][c] &gt; mat[r][c]) r = i;
             if (c &gt; lo &amp;&amp; mat[r][c - 1] &gt; mat[r][c]) hi = c - 1;

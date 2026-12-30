@@ -239,6 +239,7 @@ Output: [1,2]</code></pre>
     <details class="code card"><summary>C++ solution (v1)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;stdexcept&gt;
 #include &lt;vector&gt;
 
@@ -248,7 +249,7 @@ public:
         for (int i = 0; i &lt; std::ssize(numbers); ++i) {
             int want = target - numbers[i], lo = i + 1, hi = std::ssize(numbers) - 1;
             while (lo &lt;= hi) {
-                int mid = lo + (hi - lo) / 2;
+                int mid = std::midpoint(lo, hi);
                 if (numbers[mid] == want) return {i + 1, mid + 1};
                 if (numbers[mid] &lt; want) lo = mid + 1;
                 else hi = mid - 1;

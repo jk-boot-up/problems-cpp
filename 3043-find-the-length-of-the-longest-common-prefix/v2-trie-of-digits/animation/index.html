@@ -236,30 +236,33 @@ arr1 = [1,2,3],    arr2 = [4,4,4] → 0</code></pre>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;memory&gt;
 #include &lt;string&gt;
 #include &lt;vector&gt;
 
 class LongestCommonPrefixOfNumbers {
     struct Node {
-        std::vector&lt;Node*&gt; next = std::vector&lt;Node*&gt;(10);
+        std::array&lt;std::unique_ptr&lt;Node&gt;, 10&gt; next;
     };
 
 public:
     int longestCommonPrefix(const std::vector&lt;int&gt;&amp; arr1, const std::vector&lt;int&gt;&amp; arr2) {
-        Node* root = new Node();
+        Node root;
         for (int x : arr1) {
-            Node* at = root;
+            Node* at = &amp;root;
             for (char c : std::to_string(x)) {
-                if (at-&gt;next[c - &#x27;0&#x27;] == nullptr) at-&gt;next[c - &#x27;0&#x27;] = new Node();
-                at = at-&gt;next[c - &#x27;0&#x27;];
+                std::unique_ptr&lt;Node&gt;&amp; next = at-&gt;next[c - &#x27;0&#x27;];
+                if (next == nullptr) next = std::make_unique&lt;Node&gt;();
+                at = next.get();
             }
         }
         int best = 0;
         for (int y : arr2) {
-            Node* at = root;
+            Node* at = &amp;root;
             int depth = 0;
             for (char c : std::to_string(y)) {
-                at = at-&gt;next[c - &#x27;0&#x27;];
+                at = at-&gt;next[c - &#x27;0&#x27;].get();
                 if (at == nullptr) break;
                 ++depth;
             }

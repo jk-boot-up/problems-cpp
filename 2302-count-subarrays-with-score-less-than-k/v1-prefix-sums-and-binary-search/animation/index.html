@@ -236,6 +236,7 @@ table.cmp tr.on td{background:var(--panel2);font-weight:700}
     <details class="code card"><summary>C++ solution (v1)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;iterator&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class ScoreBelowK {
@@ -247,7 +248,7 @@ public:
             prefix[end] = prefix[end - 1] + nums[end - 1];
             int lo = 0, hi = end;
             while (lo &lt; hi) {
-                int start = (lo + hi) / 2;
+                int start = std::midpoint(lo, hi);
                 if ((prefix[end] - prefix[start]) * (end - start) &lt; k) hi = start;
                 else lo = start + 1;
             }

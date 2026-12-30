@@ -236,6 +236,7 @@ ranks = [5,1,8], cars = 6    → 16</code></pre>
     <details class="code card"><summary>C++ solution (v2)</summary><pre class="cpp"><code id="cppcode">#pragma once
 
 #include &lt;cmath&gt;
+#include &lt;numeric&gt;
 #include &lt;vector&gt;
 
 class RepairCars {
@@ -243,7 +244,7 @@ public:
     long long repairCars(const std::vector&lt;int&gt;&amp; ranks, int cars) {
         long long lo = 1, hi = static_cast&lt;long long&gt;(ranks[0]) * cars * cars;
         while (lo &lt; hi) {
-            long long time = (lo + hi) / 2, repaired = 0;
+            long long time = std::midpoint(lo, hi), repaired = 0;
             for (int r : ranks) repaired += static_cast&lt;long long&gt;(std::sqrt(static_cast&lt;double&gt;(time / r)));
             if (repaired &gt;= cars) hi = time;
             else lo = time + 1;

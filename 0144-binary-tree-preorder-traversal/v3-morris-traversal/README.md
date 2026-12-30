@@ -23,7 +23,7 @@ Return the **preorder** traversal (node, left, right) of a binary tree's values.
 * Time: **O(n)** — each edge is walked at most a constant number of times.
 * Space: **O(1)** — besides the result; the tree is restored.
 
-Nodes are plain pointers, as on LeetCode. They are not freed, to keep the code about the algorithm.
+Nodes are plain pointers, as on LeetCode, where nobody frees them. Here they are freed when the program ends.
 
 ## Project layout
 
