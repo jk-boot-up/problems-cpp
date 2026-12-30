@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to run: 295. Find Median from Data Stream</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1d2433;--soft:#5b6579;--line:#d9dfeb;--code:#f2f5fb;--accent:#3257d6}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1524;--fg:#e6eaf4;--soft:#9aa6bd;--line:#2b3550;--code:#1a2338;--accent:#8aa5ff}}
+body{margin:0 auto;padding:2rem 1.2rem 4rem;max-width:46rem;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+h1{font-size:1.7rem;line-height:1.25}h2{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:1.2rem}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--code);border-radius:6px}
+code{padding:.1em .35em}pre{padding:.8rem 1rem;overflow-x:auto;border:1px solid var(--line);line-height:1.5}pre code{padding:0;font-size:1em}
+pre.sh{border-left:4px solid var(--accent)}a{color:var(--accent)}.formats{color:var(--soft)}
+@media print{:root{color-scheme:light}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<h1>How to run: 295. Find Median from Data Stream</h1>
+<p class="formats">Also as <a href="HOW_TO_RUN.pdf">PDF</a> and <a href="HOW_TO_RUN.md">Markdown</a></p>
+<p><strong>Version:</strong> v1, Sorted list with binary insertion</p>
+<p>This folder is a complete project of its own. Follow the steps from top to bottom; steps 5 to 8 are optional.</p>
+<h2>Step 1: Check the tools</h2>
+<p>You need a C++ compiler with C++20 support (GCC 11, Clang 14 or newer) and <code>make</code>. Nothing else has to be installed.</p>
+<ul>
+<li><strong>macOS:</strong> <code>xcode-select --install</code></li>
+<li><strong>Ubuntu / Debian:</strong> <code>sudo apt install g++ make</code></li>
+<li><strong>Windows:</strong> run <code>wsl --install</code> once, open Ubuntu, and continue there as on Ubuntu.</li>
+</ul>
+<p>Check that both are available:</p>
+<pre class="sh"><code>c++ --version
+make --version</code></pre>
+<h2>Step 2: Open the project folder</h2>
+<p>Get the collection once, if you do not have it yet:</p>
+<pre class="sh"><code>git clone https://github.com/jk-boot-up/problems-cpp.git
+cd problems-cpp</code></pre>
+<p>From the main folder of the collection, go to this project:</p>
+<pre class="sh"><code>cd 0295-find-median-from-data-stream
+cd v1-sorted-list-with-binary-insertion</code></pre>
+<h2>Step 3: Build and run the tests</h2>
+<pre class="sh"><code>make</code></pre>
+<p>The first run shows the compiler commands. After them, you should see:</p>
+<pre class="out"><code>median_finder_test:
+  PASSED  example
+  PASSED  unsortedStream
+2 of 2 tests passed</code></pre>
+<h2>Step 4: Watch the animation</h2>
+<p>Open <code>animation/index.html</code> in a browser, by double click or with one of these commands:</p>
+<pre class="sh"><code>open animation/index.html        # macOS
+xdg-open animation/index.html    # Linux
+explorer.exe animation           # Windows (WSL): opens the folder</code></pre>
+<p>Choose the <strong>Walkthrough</strong> tab, pick the scenario and press <strong>Play</strong>. It works offline. Space plays or pauses, the arrow keys go step by step, and N turns the voice on or off.</p>
+<h2>Step 5: Try your own input</h2>
+<p>Open <code>tests/median_finder_test.cpp</code>, add a test with a new name and your own values, and run <code>make</code> again.</p>
+<p>The first test of the file shows how it is done:</p>
+<pre class="cpp"><code>TEST(example) {
+    MedianFinder m;
+    m.addNum(1);
+    m.addNum(2);
+    expectEqual(1.5, m.findMedian());
+    m.addNum(3);
+    expectEqual(2.0, m.findMedian());
+}</code></pre>
+<h2>Step 6: Look for memory errors</h2>
+<p>This runs the same tests with the address and undefined behaviour sanitizers:</p>
+<pre class="sh"><code>make sanitize</code></pre>
+<h2>Step 7: Build in another way</h2>
+<p>With CMake 3.20 or newer (<code>brew install cmake</code> or <code>sudo apt install cmake</code>):</p>
+<pre class="sh"><code>cmake -B build
+cmake --build build
+ctest --test-dir build --output-on-failure</code></pre>
+<p>Or with the compiler alone:</p>
+<pre class="sh"><code>mkdir -p build
+c++ -std=c++20 -O2 tests/median_finder_test.cpp \
+    -o build/median_finder_test
+./build/median_finder_test</code></pre>
+<h2>Step 8: Clean up</h2>
+<p>This removes the <code>build</code> folder:</p>
+<pre class="sh"><code>make clean</code></pre>
+<h2>If something does not work</h2>
+<ul>
+<li><strong><code>c++: command not found</code> or <code>make: command not found</code>:</strong> install the tools from step 1 and open a new terminal.</li>
+<li><strong>An error about <code>-std=c++20</code>, or <code>std::ssize</code> is unknown:</strong> the compiler is too old. Name a newer one, for example <code>make clean</code> and then <code>make CXX=g++-13</code>.</li>
+<li><strong><code>No rule to make target</code> or <code>No targets specified</code>:</strong> the terminal is in the wrong folder. Go back to step 2.</li>
+<li><strong>A test says <code>FAILED</code>:</strong> the line above it shows the file, the line, the expected and the actual value.</li>
+</ul>
+</body>
+</html>

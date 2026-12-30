@@ -7,7 +7,7 @@ override CXXFLAGS += -std=c++20 -Wall -Wextra -Wno-char-subscripts
 BUILD ?= build
 
 HEADERS := $(wildcard src/*.hpp tests/*.hpp)
-TESTS := $(patsubst tests/%.cpp,$(BUILD)/%,$(wildcard tests/*_test.cpp))
+TESTS := $(patsubst tests/%.cpp,$(BUILD)/%,$(sort $(wildcard tests/*_test.cpp)))
 
 .PHONY: test sanitize clean
 

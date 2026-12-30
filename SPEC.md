@@ -17,7 +17,7 @@ Each problem has its own folder, `NNNN-slug/`, with a README holding the stateme
 
 * Different solutions are separate variants, ordered from the simplest to the most efficient, at most five.
 * A second variant is added wherever a genuinely different approach exists. Variants are not invented just to have more of them.
-* Every variant is a standalone C++ project: solution, tests, README, animation, `Makefile` and `CMakeLists.txt`.
+* Every variant is a standalone C++ project: solution, tests, README, guide on how to run it, animation, `Makefile` and `CMakeLists.txt`.
 
 ### Code
 
@@ -34,6 +34,16 @@ Each problem has its own folder, `NNNN-slug/`, with a README holding the stateme
 * **Both time and space complexity are given for every variant**, with a short reason where it is not obvious.
 * They appear in the README, in the Complexity tab with a growth chart, in the last step of the animation (also spoken), and in the index.
 * When a problem has several variants, their costs are shown side by side.
+
+### How to run
+
+* **Every variant has a step-by-step guide on how to run it, in three formats with the same content**: `HOW_TO_RUN.md`, `HOW_TO_RUN.html` and
+  `HOW_TO_RUN.pdf`.
+* It uses the exact commands of that project and covers: the tools needed on macOS, Linux and Windows, opening the folder, building and running
+  the tests with the output to expect, watching the animation, trying your own input, the sanitizers, CMake, cleaning up, and common problems.
+* Steps that do not apply to a variant are left out, and special cases, such as slow tests, are mentioned.
+* The main folder has the same guide, also in the three formats, for running one version, one problem or the whole collection.
+* The READMEs link to the guides. The guides are generated, so they always match the project.
 
 ## 3. Animation
 
@@ -62,6 +72,7 @@ Every variant has `animation/index.html`, a single file that works offline.
 | Learning stages | `STAGES` in `tools/generate.py` |
 | Hash table, list and tree nodes, test framework | `tools/helpers/` |
 | Animation player and themes | `tools/engine/` |
+| Guides on how to run the projects | `tools/run_guide.py` |
 
 ```bash
 python3 tools/generate.py                      # rebuild every project and both indexes
@@ -70,7 +81,8 @@ python3 tools/test_all.py --target sanitize    # the same with the sanitizers
 node tools/check_animations.js                 # play every step of every animation (needs Playwright)
 ```
 
-A problem is done when its tests pass, every step of its animations plays without errors, and every variant states its time and space complexity.
+A problem is done when its tests pass, every step of its animations plays without errors, every variant states its time and space complexity, and its
+`HOW_TO_RUN` guide exists in all three formats.
 
 ## 6. Git
 

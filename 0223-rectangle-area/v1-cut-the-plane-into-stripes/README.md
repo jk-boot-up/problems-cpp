@@ -33,8 +33,11 @@ ax1=-2, ay1=-2, ax2=2, ay2=2, bx1=-2, by1=-2, bx2=2, by2=2 → 16
 | `tests/rectangle_area_test.cpp` | Tests |
 | `tests/check.hpp` | Small test framework, no installation needed |
 | `animation/index.html` | Animated walkthrough with spoken narration |
+| `HOW_TO_RUN.md`, `.html`, `.pdf` | How to run this project, step by step |
 
 ## Build and test
+
+Step-by-step guide: [Markdown](HOW_TO_RUN.md), [HTML](HOW_TO_RUN.html) or [PDF](HOW_TO_RUN.pdf).
 
 This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
 

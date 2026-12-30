@@ -19,7 +19,8 @@ Letters are case-sensitive (`"Aa"` is not a palindrome).
 ## Solutions
 
 Each folder below is a separate, self-contained C++ project, ordered from the simplest idea to the most efficient one.
-Open any of them on its own: it has its own build files, README, tests and animation.
+Open any of them on its own: it has its own build files, README, tests and animation, and a step-by-step guide on how to run it
+(`HOW_TO_RUN.md`, `.html` and `.pdf`).
 
 | Project | Approach | Time | Space | Animation |
 |---------|----------|------|-------|-----------|

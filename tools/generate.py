@@ -17,6 +17,8 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 TOOLS = Path(__file__).resolve().parent
+sys.path.insert(0, str(TOOLS))
+import run_guide  # noqa: E402
 ROOT = TOOLS.parent
 STANDARD = 20
 MAX_VERSIONS = 5
@@ -87,7 +89,7 @@ override CXXFLAGS += -std=c++20 -Wall -Wextra -Wno-char-subscripts
 BUILD ?= build
 
 HEADERS := $(wildcard src/*.hpp tests/*.hpp)
-TESTS := $(patsubst tests/%.cpp,$(BUILD)/%,$(wildcard tests/*_test.cpp))
+TESTS := $(patsubst tests/%.cpp,$(BUILD)/%,$(sort $(wildcard tests/*_test.cpp)))
 
 .PHONY: test sanitize clean
 
@@ -239,11 +241,11 @@ def dir_name(p):
 
 def write(path, text):
     """Writes only what changed, so that unchanged projects need no new build."""
-    text = text.strip("\n") + "\n"
-    if path.exists() and path.read_text(encoding="utf-8") == text:
+    data = text if isinstance(text, bytes) else (text.strip("\n") + "\n").encode("utf-8")
+    if path.exists() and path.read_bytes() == data:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    path.write_bytes(data)
 
 
 def inline_md(t):
@@ -449,7 +451,8 @@ def problem_readme(p, vs):
 ## Solutions
 
 {"Each folder below is a separate, self-contained C++ project, ordered from the simplest idea to the most efficient one." if len(vs) > 1 else "The folder below is a self-contained C++ project."}
-Open any of them on its own: it has its own build files, README, tests and animation.
+Open any of them on its own: it has its own build files, README, tests and animation, and a step-by-step guide on how to run it
+(`HOW_TO_RUN.md`, `.html` and `.pdf`).
 
 {variants_table(p, vs)}
 """
@@ -490,8 +493,11 @@ def variant_readme(p, vs, v):
 {rows}| `tests/{v['file']}_test.cpp` | Tests |
 {hash_row}| `tests/check.hpp` | Small test framework, no installation needed |
 | `animation/index.html` | Animated walkthrough with spoken narration |
+| `HOW_TO_RUN.md`, `.html`, `.pdf` | How to run this project, step by step |
 
 ## Build and test
+
+Step-by-step guide: [Markdown](HOW_TO_RUN.md), [HTML](HOW_TO_RUN.html) or [PDF](HOW_TO_RUN.pdf).
 
 This folder is a standalone project. It needs only a compiler with C++{STANDARD} support (GCC 11, Clang 14 or newer).
 
@@ -539,6 +545,9 @@ def generate_project(path):
             f[f"src/{h}.hpp"] = HELPERS[h]
         if "my_hash_map" in helpers_for(v):
             f["tests/my_hash_map_test.cpp"] = HASH_TEST
+        tests = {Path(name).stem: text for name, text in f.items() if name.endswith("_test.cpp")}
+        f.update(run_guide.files(run_guide.variant_guide(f"{p['num']}. {p['title']}", dir_name(p), v["dir"], v["name"], tests,
+                                                         v["trace"].count("A.scenario("))))
         files.update({f"{v['dir']}/{name}": text for name, text in f.items()})
     for name, text in files.items():
         write(d / name, text)
@@ -581,6 +590,9 @@ def generate_root(probs):
     write(ROOT / "index.html", page.replace("__DATA__", json.dumps(data)).replace("__STAGES__", json.dumps([s[:2] for s in STAGES])))
     write(ROOT / "Makefile", ROOT_MAKEFILE)
     write(ROOT / ".gitignore", GITIGNORE)
+    write(ROOT / ".gitattributes", "*.pdf binary\n")
+    for name, text in run_guide.files(run_guide.root_guide(len(probs), sum(len(p["versions"]) for p in probs))).items():
+        write(ROOT / name, text)
     head = ("| # | LeetCode | Problem | Difficulty | Companies | Approaches (time, space) |\n"
             "|---|----------|---------|------------|-----------|--------------------------|")
     rows, stage = [], -1
@@ -604,6 +616,7 @@ Every solution approach is its own standalone C++ project:
 ├── README.md                      problem statement and an index of the approaches
 ├── v1-brute-force/                standalone project: simplest approach
 │   ├── README.md                  problem statement + this approach
+│   ├── HOW_TO_RUN.md, .html, .pdf  how to run this project, step by step
 │   ├── Makefile, CMakeLists.txt   build with either of them
 │   ├── src/two_sum.hpp            C++{STANDARD} solution
 │   ├── tests/two_sum_test.cpp     tests (check.hpp is a small test framework, nothing to install)
@@ -630,7 +643,10 @@ Open [`index.html`](index.html) in a browser for a searchable, filterable index 
 approach project and every animation. It can also be sorted by company count or LeetCode number. The table at the end of this
 file lists the same links.
 
-## Build
+## How to run
+
+Step-by-step guide for the whole collection: [Markdown](HOW_TO_RUN.md), [HTML](HOW_TO_RUN.html) or [PDF](HOW_TO_RUN.pdf).
+Every version has its own guide in the same three formats, with its exact commands and the output to expect. In short:
 
 A compiler with C++{STANDARD} support is all you need: GCC 11, Clang 14 (Xcode 14) or newer.
 

@@ -10,6 +10,7 @@ Every solution approach is its own standalone C++ project:
 ├── README.md                      problem statement and an index of the approaches
 ├── v1-brute-force/                standalone project: simplest approach
 │   ├── README.md                  problem statement + this approach
+│   ├── HOW_TO_RUN.md, .html, .pdf  how to run this project, step by step
 │   ├── Makefile, CMakeLists.txt   build with either of them
 │   ├── src/two_sum.hpp            C++20 solution
 │   ├── tests/two_sum_test.cpp     tests (check.hpp is a small test framework, nothing to install)
@@ -36,7 +37,10 @@ Open [`index.html`](index.html) in a browser for a searchable, filterable index 
 approach project and every animation. It can also be sorted by company count or LeetCode number. The table at the end of this
 file lists the same links.
 
-## Build
+## How to run
+
+Step-by-step guide for the whole collection: [Markdown](HOW_TO_RUN.md), [HTML](HOW_TO_RUN.html) or [PDF](HOW_TO_RUN.pdf).
+Every version has its own guide in the same three formats, with its exact commands and the output to expect. In short:
 
 A compiler with C++20 support is all you need: GCC 11, Clang 14 (Xcode 14) or newer.
 

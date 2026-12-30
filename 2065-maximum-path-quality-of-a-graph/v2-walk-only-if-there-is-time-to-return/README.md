@@ -31,8 +31,11 @@ values = [0,32,10,43], [[0,1,10],[1,2,15],[0,3,10]], maxTime = 49 → 75
 | `tests/maximum_path_quality_test.cpp` | Tests |
 | `tests/check.hpp` | Small test framework, no installation needed |
 | `animation/index.html` | Animated walkthrough with spoken narration |
+| `HOW_TO_RUN.md`, `.html`, `.pdf` | How to run this project, step by step |
 
 ## Build and test
+
+Step-by-step guide: [Markdown](HOW_TO_RUN.md), [HTML](HOW_TO_RUN.html) or [PDF](HOW_TO_RUN.pdf).
 
 This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
 

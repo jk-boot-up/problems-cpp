@@ -34,8 +34,11 @@ n = 1, ["0:start:0","0:start:2","0:end:5","0:start:6","0:end:6","0:end:7"] → [
 | `tests/exclusive_time_test.cpp` | Tests |
 | `tests/check.hpp` | Small test framework, no installation needed |
 | `animation/index.html` | Animated walkthrough with spoken narration |
+| `HOW_TO_RUN.md`, `.html`, `.pdf` | How to run this project, step by step |
 
 ## Build and test
+
+Step-by-step guide: [Markdown](HOW_TO_RUN.md), [HTML](HOW_TO_RUN.html) or [PDF](HOW_TO_RUN.pdf).
 
 This folder is a standalone project. It needs only a compiler with C++20 support (GCC 11, Clang 14 or newer).
 

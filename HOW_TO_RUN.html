@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to run the C++ LeetCode collection</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1d2433;--soft:#5b6579;--line:#d9dfeb;--code:#f2f5fb;--accent:#3257d6}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1524;--fg:#e6eaf4;--soft:#9aa6bd;--line:#2b3550;--code:#1a2338;--accent:#8aa5ff}}
+body{margin:0 auto;padding:2rem 1.2rem 4rem;max-width:46rem;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+h1{font-size:1.7rem;line-height:1.25}h2{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:1.2rem}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--code);border-radius:6px}
+code{padding:.1em .35em}pre{padding:.8rem 1rem;overflow-x:auto;border:1px solid var(--line);line-height:1.5}pre code{padding:0;font-size:1em}
+pre.sh{border-left:4px solid var(--accent)}a{color:var(--accent)}.formats{color:var(--soft)}
+@media print{:root{color-scheme:light}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<h1>How to run the C++ LeetCode collection</h1>
+<p class="formats">Also as <a href="HOW_TO_RUN.pdf">PDF</a> and <a href="HOW_TO_RUN.md">Markdown</a></p>
+<p>The collection has 1,100 problems with 2,266 versions. Every version (<code>v1-…</code>, <code>v2-…</code>) is a project of its own and has its own guide, <code>HOW_TO_RUN.md</code>, <code>.html</code> and <code>.pdf</code>, with its exact commands and the output to expect. This guide shows how to run any of them.</p>
+<h2>Step 1: Check the tools</h2>
+<p>You need a C++ compiler with C++20 support (GCC 11, Clang 14 or newer) and <code>make</code>. Nothing else has to be installed.</p>
+<ul>
+<li><strong>macOS:</strong> <code>xcode-select --install</code></li>
+<li><strong>Ubuntu / Debian:</strong> <code>sudo apt install g++ make</code></li>
+<li><strong>Windows:</strong> run <code>wsl --install</code> once, open Ubuntu, and continue there as on Ubuntu.</li>
+</ul>
+<p>Check that both are available:</p>
+<pre class="sh"><code>c++ --version
+make --version</code></pre>
+<h2>Step 2: Get the collection</h2>
+<pre class="sh"><code>git clone https://github.com/jk-boot-up/problems-cpp.git
+cd problems-cpp</code></pre>
+<h2>Step 3: Choose a problem</h2>
+<p>Open <code>index.html</code> in a browser. You can search it, filter it and follow the best order for learning. Each version links to its project and to its animation (the triangle).</p>
+<pre class="sh"><code>open index.html        # macOS
+xdg-open index.html    # Linux
+explorer.exe .         # Windows (WSL): opens the folder</code></pre>
+<h2>Step 4: Run one version</h2>
+<p>Go to the folder of the version and start <code>make</code>. It builds and runs the tests:</p>
+<pre class="sh"><code>cd 0001-two-sum/v2-one-pass-hash-map
+make</code></pre>
+<p>Every test is listed with <code>PASSED</code> or <code>FAILED</code>. Go back to the main folder:</p>
+<pre class="sh"><code>cd ../..</code></pre>
+<h2>Step 5: Run all versions of a problem</h2>
+<p>In the main folder, name one or more problems by their number (needs Python 3):</p>
+<pre class="sh"><code>make test ONLY='0001-*'
+make test ONLY='0001-* 0015-*'</code></pre>
+<p>The last line shows how many projects passed, for example <code>2 of 2 projects passed</code>. The output of a project is shown only if it fails.</p>
+<h2>Step 6: Run everything</h2>
+<pre class="sh"><code>make test</code></pre>
+<p>This takes about 20 minutes on a laptop with 8 cores. <code>make test JOBS=4</code> leaves some of them free.</p>
+<h2>Step 7: Look for memory errors</h2>
+<p>Run <code>make sanitize</code> in the folder of a version, or test whole problems from the main folder:</p>
+<pre class="sh"><code>python3 tools/test_all.py --target sanitize '0001-*'</code></pre>
+<h2>Step 8: Check the animations</h2>
+<p>To watch an animation, open <code>animation/index.html</code> of any version. To play all steps of several animations automatically, install Node.js and then Playwright once:</p>
+<pre class="sh"><code>npm install --no-save playwright
+npx playwright install chromium
+node tools/check_animations.js 0001-two-sum/v*</code></pre>
+<h2>Step 9: Change or add a problem</h2>
+<p>Edit its definition in <code>tools/problems/</code>, not the problem folder, and generate the projects again:</p>
+<pre class="sh"><code>python3 tools/generate.py 1
+make test ONLY='0001-*'</code></pre>
+<h2>Step 10: Clean up</h2>
+<p>This removes the build output of all projects:</p>
+<pre class="sh"><code>make clean</code></pre>
+<h2>If something does not work</h2>
+<ul>
+<li><strong><code>c++: command not found</code> or <code>make: command not found</code>:</strong> install the tools from step 1 and open a new terminal.</li>
+<li><strong>An error about <code>-std=c++20</code>, or <code>std::ssize</code> is unknown:</strong> the compiler is too old. Name a newer one, for example <code>make clean</code> and then <code>make CXX=g++-13</code>.</li>
+<li><strong><code>No rule to make target</code> or <code>No targets specified</code>:</strong> the terminal is in the wrong folder. Go back to step 2.</li>
+<li><strong>A test says <code>FAILED</code>:</strong> the line above it shows the file, the line, the expected and the actual value.</li>
+</ul>
+</body>
+</html>
